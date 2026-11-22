@@ -8,8 +8,9 @@
 <meta name="description" content="Playwright 기반 MLOps E2E 회귀 검증 시스템 1인 설계·구축·운영 기록.">
 <link rel="alternate" hreflang="ko" href="automation.html">
 <link rel="alternate" hreflang="ja" href="jp/automation.html">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
@@ -71,13 +72,13 @@
   <summary>병렬 실행 — 단일 계정 실서버에서 성립시키기<span class="meta">핵심 난제</span></summary>
   <div class="det">
     <div class="grid g3">
-      <div class="card"><h3>🔑 worker별 User-Agent 분리</h3>
+      <div class="card"><h3>worker별 User-Agent 분리</h3>
         <p>SSO가 “같은 UA 동시 로그인 = 같은 기기 재로그인”으로 앞 세션을 끊는 것을
           <strong>실험으로 규명</strong>하고, worker마다 UA 토큰을 부여해 <strong>3-worker 동시 로그인</strong> 성립.</p></div>
-      <div class="card"><h3>⚡ 파일 내 병렬</h3>
+      <div class="card"><h3>파일 내 병렬</h3>
         <p>단일 직렬 전처리 스위트를 3그룹으로 분할, 각 그룹이 전용 프로젝트를 갖고 worker에 분산.<br>
           <strong>19.3분 → 11.8분 (-39%)</strong></p></div>
-      <div class="card"><h3>🧮 서버 정합</h3>
+      <div class="card"><h3>서버 정합</h3>
         <p>서버 <strong>동시 작업 상한(3)</strong>에 맞춰 worker 수와 대기 정책을 정합,
           완료 대기 한도를 “최장 학습 잔여 + 여유”로 산정해 큐 대기 오탐 제거.</p></div>
     </div>
@@ -108,7 +109,7 @@
         <p>“재현 안 되는 flaky”를 전체 테스트의 시작/종료 시각으로 서버 슬롯 점유를 재구성해 규명 —
           코드 버그가 아니라 <strong>구조적 대기</strong>. flaky를 “운”이 아니라 원인 있는 결함으로 다뤘습니다.</p></div>
       <div class="card" style="background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)">
-        <h3>🔍 공통 접근</h3>
+        <h3>공통 접근</h3>
         <ul style="margin-bottom:0">
           <li>trace DOM 스냅샷 시점별 추적</li><li>리포트 타임라인 재구성</li>
           <li>요청 페이로드 가로채기</li><li>단독 재현 스크립트 제작</li>

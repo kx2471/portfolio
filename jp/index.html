@@ -10,7 +10,9 @@
 <link rel="alternate" hreflang="ja" href="index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/report.css">
 </head>
 <body>
@@ -25,14 +27,15 @@
 
 <header class="rpt" id="top">
   <div class="wrap">
+    <div class="rpt-sheet">
     <div class="rpt-hero">
       <div class="rpt-text">
         <div class="rpt-meta">
-          <span><b>Report</b> SW QA Engineer</span>
-          <span><b>Period</b> 2023.02 — 現在</span>
-          <span><b>Domain</b> 自動車 → 公共・教育 → 産業AI</span>
+          <span><b>職種</b>SW QA Engineer</span>
+          <span><b>期間</b>2023.02 — 現在</span>
+          <span><b>領域</b>自動車 → 公共・教育 → 産業AI</span>
         </div>
-        <h1>AX時代のQAエンジニア：<br>AIで速く、人の目で正確に</h1>
+        <h1><span class="h1-a">AX時代のQAエンジニア</span><span class="h1-b">AIで速く、<br>人の目で正確に</span></h1>
         <div class="sub">キム・サンオク · Kim Sang-Ok</div>
         <p class="lede">
           人が<strong>何を見るべきか</strong>を決め、<strong>素早く、正しく確認できる</strong>仕組みをつくるQAエンジニアです。
@@ -44,13 +47,14 @@
           ルールはトラッカーの自動化に、判定はデータに、検証は誰でも回せるツールに組み込みます。
         </p>
       </div>
-      <figure class="rpt-photo"><img src="../assets/img/profile.jpg" alt="キム・サンオクのプロフィール写真" width="720" height="953"></figure>
+      <figure class="rpt-photo"><img src="../assets/img/profile.jpg" alt="キム・サンオクのプロフィール写真" width="720" height="953"><div class="seal" aria-hidden="true"><span class="s1">検印</span><span class="s2">キム</span><span class="s3">SW QA</span></div></figure>
     </div>
     <div class="summary" id="summary">
       <div class="pass"><div class="n">4年目</div><div class="k">SW QA経験 · 3つのドメイン</div></div>
       <div class="pass"><div class="n">0 → 1</div><div class="k">QAプロセスがない環境で体制を構築</div></div>
       <div class="pass"><div class="n">1日 → 1.5時間</div><div class="k">リリース回帰テスト · 自動化テストケース502件を無人実行</div></div>
       <div class="pass"><div class="n">6</div><div class="k">産業AIプロジェクトの検証 · 自社1 · 受託5</div></div>
+    </div>
     </div>
   </div>
 </header>
@@ -77,7 +81,7 @@
           <div>同期 <b>平日09:00 無人</b></div>
           <div>外部書き込み <b>人の承認後のみ</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="askbot.html">
@@ -94,7 +98,7 @@
           <div>権限 <b>読み取り専用</b></div>
           <div>お知らせ <b>毎朝チームチャンネルへ</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="process.html">
@@ -111,7 +115,7 @@
           <div>デプロイゲート <b>NO-GOによる差し止め権</b></div>
           <div>Exit Criteria <b>Pass 97.3%で判定</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="automation.html">
@@ -129,7 +133,7 @@
           <div>並列 <b>3 worker</b></div>
           <div>RC <b>1日に2回検証</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="runner.html">
@@ -148,13 +152,13 @@
           <div>前提テスト <b>自動で解決</b></div>
           <div>次の課題 <b>チーム全体への展開</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="agent.html">
         <div class="case-top">
           <span class="case-id">CASE-06</span>
-          <span class="chip-st st-pass">社内展開 → CASE-01へ発展</span>
+          <span class="chip-st st-pass">社内展開 → <span style="white-space:nowrap">CASE-01へ</span>発展</span>
         </div>
         <h3>AI Agent — Regression TC Creator</h3>
         <p>私が記入を必須化したRoot Causeの記録を読み取り、回帰テストケースを設計してシート・チケットまで連携するClaude Agentです。
@@ -166,7 +170,7 @@
           <div>回帰資産 <b>Related TC 45件</b></div>
           <div>他チーム <b>改善事例として共有</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
       <a class="case" href="practice.html">
@@ -182,7 +186,7 @@
           <div>API <b>サーバー側検証の欠如・XSSを発見</b></div>
           <div>トレーサビリティ <b>要件 ↔ TC ↔ 不具合</b></div>
         </div>
-        <span class="go">→ 詳細を見る</span>
+        <span class="go">詳細を見る</span>
       </a>
 
     </div>
@@ -246,11 +250,11 @@
       人がすべてを確認すれば人が新たなボトルネックになり、結局レビューは形だけの承認になります。
       だから私は、同じ基準を二つの方向に使います。</p>
     <div class="grid g2">
-      <div class="card"><h3>🧪 AIプロダクトを検証する</h3>
+      <div class="card"><h3>AIプロダクトを検証する</h3>
         <p>正解が一つに定まらない出力を判定する基準を定めます。
           LLMマッチングのデータセット正解率（%）による判定、ビジョン検出の可否の根拠、異常検知指標の集計基準がそれにあたります。
           <span class="nb">（<a href="#career">職歴</a>）</span></p></div>
-      <div class="card"><h3>🤖 AIで検証する</h3>
+      <div class="card"><h3>AIで検証する</h3>
         <p>AIと自動化に作業を任せつつ、その結果を人が検証できる形で残します。
           根拠リンク付きの回答、下書き → レビュー → 承認の関門、判定の根拠を残すレポートがそれにあたります。
           <span class="nb">（<a href="vault.html">CASE-01</a> · <a href="askbot.html">CASE-02</a> · <a href="automation.html">CASE-04</a> · <a href="agent.html">CASE-06</a>）</span></p></div>
@@ -277,24 +281,24 @@
     <p class="sec-sub">基準は成功よりも失敗から多く変わりました。
       失敗を運や個人のミスで済ませず、<strong>原因を証拠で確定し、同じ失敗が仕組み上繰り返されない</strong>ところまで進めることを原則にしています。</p>
     <div class="grid g2">
-      <div class="card"><h3>🟥 通過したテストが犯人だった</h3>
+      <div class="card"><h3>通過したテストが犯人だった</h3>
         <p><b>何が間違っていたか</b> — 学習の完了を画面のトーストで判定していたため、負荷がかかった日に6分かかる学習が26秒で「通過」しました。</p>
         <p><b>どう確定したか</b> — レポートのタイムラインを再構成し、DOMスナップショットを時点ごとに突き合わせました。</p>
         <p style="margin-bottom:0"><b>何を変えたか</b> — 判定の根拠をノードの状態・ダウンロードファイル・リクエストのペイロードに移し、
           レポートには通過した項目も検証ポイントと画面を残すようにしました。<span class="nb">（<a href="automation.html">CASE-04</a> · <a href="runner.html">CASE-05</a>）</span></p></div>
-      <div class="card"><h3>🟧 原因がわからないままつくった回避策</h3>
+      <div class="card"><h3>原因がわからないままつくった回避策</h3>
         <p><b>何が間違っていたか</b> — 並列実行時にセッションが切れる問題を避けるためにタブorchestration構造をつくりましたが、それ自体が単一障害点になりました。</p>
         <p><b>どう確定したか</b> — 「アカウントごとに単一セッション」というもっともらしい仮説と「手動ではできる」という事実が矛盾していたので実験を続け、セッションがデバイス（User-Agent）単位だと突き止めました。</p>
         <p style="margin-bottom:0"><b>何を変えたか</b> — workerごとにUAを分けて並列を1 → 3 workerに復旧し、すでにつくった回避策は廃棄しました。<span class="nb">（<a href="automation.html">CASE-04</a>）</span></p></div>
-      <div class="card"><h3>⬛ 静かに失敗した無人同期</h3>
+      <div class="card"><h3>静かに失敗した無人同期</h3>
         <p><b>何が間違っていたか</b> — 無人実行中にログインが期限切れになったのに終了コードが伝わらず、同期が失敗したことにも気づけませんでした。</p>
         <p style="margin-bottom:0"><b>何を変えたか</b> — 終了コードの伝達、リトライ、失敗マーカーを残し、再ログインされたら15分以内に自動で再実行されるようにしました。
           自動化は<strong>失敗が見えて</strong>こそ完成です。<span class="nb">（<a href="vault.html">CASE-01</a>）</span></p></div>
-      <div class="card"><h3>⬜ 同じ言葉、違う範囲</h3>
+      <div class="card"><h3>同じ言葉、違う範囲</h3>
         <p><b>何が間違っていたか</b> — 「前処理」がノード一つなのか学習準備の段階全体なのかを確認せずに測定し、異なる範囲を前提に数字を突き合わせることになりました。</p>
         <p style="margin-bottom:0"><b>何を変えたか</b> — 用語が曖昧なら<strong>測定の前に範囲を確認する</strong>よう、手順とエージェントのルールに組み込みました。
           数字が正確でも範囲が違えば誤った報告です。<span class="nb">（<a href="vault.html">CASE-01</a>）</span></p></div>
-      <div class="card"><h3>🟩 インシデントを仕組みに戻す</h3>
+      <div class="card"><h3>インシデントを仕組みに戻す</h3>
         <p><b>何があったか</b> — 未検証のビルドが顧客の現場にデプロイされました。</p>
         <p><b>当時の判断</b> — 誰がミスしたかではなく、なぜミスが起こり得たのかを見ました。デプロイ対象の確認がバージョンラベル基準で、QAの完了とデプロイの決定の間につながりがありませんでした。</p>
         <p style="margin-bottom:0"><b>何を変えたか</b> — ビルド番号基準のデプロイゲートとQAのNO-GO差し止め権、緊急デプロイ用の非常レーンをつくりました。<span class="nb">（<a href="process.html">CASE-03</a>）</span></p></div>
@@ -417,7 +421,7 @@
           <div class="det">
             <div class="pgrp"><span class="pgrp-t">自社プロダクト</span><span class="pgrp-d">自社製品 — 品質の仕組みを一から設計し、継続して運用</span></div>
             <div class="grid g3">
-            <div class="card own"><h3>🏭 Daisy AI Ops Platform</h3>
+            <div class="card own"><h3>Daisy AI Ops Platform</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.02 ~ 現在 · QA Engineer</p>
               <p>スマートファクトリー向けAIビジョン検査プラットフォーム。機能検証・リリースQAに加え、<strong>QAプロセスをゼロから構築</strong>。</p>
               <ul style="margin-bottom:7px">
@@ -431,34 +435,34 @@
             </div>
             <div class="pgrp"><span class="pgrp-t">受託プロジェクト</span><span class="pgrp-d">顧客案件 — 要件と判定基準を顧客の現場に合わせて策定</span></div>
             <div class="grid g3">
-            <div class="card"><h3>🛢️ 大韓送油管公社 — AI漏油検知</h3>
+            <div class="card"><h3>大韓送油管公社 — AI漏油検知</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.04 ~ · 検証担当</p>
               <ul style="margin-bottom:0">
                 <li><strong>指標の数え方から確認</strong> — 漏油検知率・誤報率の1分単位の集計基準を検証</li>
                 <li>圧力データ<strong>毎秒1,000件</strong>の時系列処理、TCPソケットによる準リアルタイム収集の連携</li>
                 <li>通信の切断・再接続時の<strong>データ欠損</strong>シナリオを検証</li>
               </ul></div>
-            <div class="card"><h3>🧵 富川 — フィルター生地の不良検出</h3>
+            <div class="card"><h3>富川 — フィルター生地の不良検出</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.05 ~ 2026.07 · 3ライン</p>
               <ul style="margin-bottom:0">
                 <li><strong>設備が実際に止まるかまでを検証範囲に</strong> — 撮影 → 検知 → 停止トリガー → 再稼働のE2E</li>
                 <li>3ライン同時稼働のリアルタイム処理を検証</li>
                 <li>照明・光学系の変化による<strong>検出ばらつき</strong>を確認</li>
               </ul></div>
-            <div class="card"><h3>🔧 起亜自動車 — トルク検査ABS</h3>
+            <div class="card"><h3>起亜自動車 — トルク検査ABS</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.06 ~ 2026.08 · PoC</p>
               <ul style="margin-bottom:0">
                 <li><strong>目的に合った判定基準を策定</strong> — 合否ではなく<em>可否の根拠</em>を成果物に</li>
                 <li>撮影角度・照明・距離ごとの判別可否を検証</li>
                 <li>誤判定ケースを分類し、既存の順序ベースの保存方式の限界を特定</li>
               </ul></div>
-            <div class="card"><h3>🔗 LG U+ — KLKオントロジー</h3>
+            <div class="card"><h3>LG U+ — KLKオントロジー</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.06 ~ · 検証担当</p>
               <ul style="margin-bottom:0">
                 <li><strong>1か所を変えたとき、つながるものが追従するか</strong> — オントロジー反映の整合性</li>
                 <li>データ・メタデータ・ビジネス用語の関係マッピングを検証</li>
               </ul></div>
-            <div class="card"><h3>🛒 ニューパーマーケット — LLM ERPマッチング</h3>
+            <div class="card"><h3>ニューパーマーケット — LLM ERPマッチング</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.02 ~ 2026.04 · QA Engineer</p>
               <ul style="margin-bottom:0">
                 <li><strong>データセットによる正解率判定</strong> — 検証用データセットをテストケースとして投入し、応答の正解率を%で数値化して<strong>基準値以上ならPASS</strong></li>
@@ -480,21 +484,21 @@
         <details class="prj">
           <summary>プロジェクト3件<span class="meta">コネクテッドカーCCU · 大田 自動運転 · 空間情報振興院 LMS</span></summary>
           <div class="det"><div class="grid g3">
-            <div class="card"><h3>📡 コネクテッドカーCCU 国家プロジェクト</h3>
+            <div class="card"><h3>コネクテッドカーCCU 国家プロジェクト</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.08 ~ 2026.01</p>
               <ul style="margin-bottom:0">
                 <li><strong>KOLAS認定のソフトウェア信頼性試験に合格</strong></li>
                 <li>CANoeによるHILSネットワークの送受信、DCM連携のCAN通信を検証</li>
                 <li>Linuxベースのセキュリティテスト・サイバーセキュリティ検証手順書を作成</li>
               </ul></div>
-            <div class="card"><h3>🚌 大田（テジョン）自動運転 商用化地区</h3>
+            <div class="card"><h3>大田（テジョン）自動運転 商用化地区</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.06 ~ 2026.01 · ETRI主管</p>
               <ul style="margin-bottom:0">
                 <li><strong>実車検証に直接参加</strong> — 現場で品質課題に対応</li>
                 <li>CAN通信・ETRIサーバープロトコルの送受信を検証</li>
                 <li>Jiraによる不具合・テスト管理の仕組みを構築・運用</li>
               </ul></div>
-            <div class="card"><h3>🏫 空間情報振興院 LMS</h3>
+            <div class="card"><h3>空間情報振興院 LMS</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.06 ~ 2026.01 · QA</p>
               <p><strong>初めて自動化を導入したプロジェクト</strong>です。</p>
               <ul style="margin-bottom:0">
@@ -515,7 +519,7 @@
         <details class="prj">
           <summary>プロジェクト1件<span class="meta">TMAP AUTO for Mercedes-Benz</span></summary>
           <div class="det"><div class="grid g3">
-            <div class="card"><h3>🚗 TMAP AUTO for Mercedes-Benz</h3>
+            <div class="card"><h3>TMAP AUTO for Mercedes-Benz</h3>
               <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2023.03 ~ 2025.06 · Test Engineer</p>
               <ul style="margin-bottom:0">
                 <li><strong>ASPICE Level 1（SWE.6）認証の取得に貢献</strong></li>
@@ -537,7 +541,7 @@
       業務上の成果ではありませんが、前述の業務ツールがどこから生まれたかを示すために載せています。</p>
     <div class="grid g2">
       <div class="card">
-        <h3>📈 NASDAQ AUTO — Multi-Agent AI</h3>
+        <h3>NASDAQ AUTO — Multi-Agent AI</h3>
         <p style="font-size:12px;color:var(--faint);margin-bottom:8px">TypeScript · Node.js</p>
         <p>3種類のAIモデル（GPT・Gemini・Claude）がそれぞれ分析し、<strong>Manager Agentが統合して結論を出す</strong>
           Multi-Agent構成。22モジュールからなる自動化パイプライン。</p>
@@ -547,7 +551,7 @@
         <p style="margin-bottom:0"><a href="https://github.com/kx2471/NASDAQ_AUTO" target="_blank" rel="noopener">github.com/kx2471/NASDAQ_AUTO →</a></p>
       </div>
       <div class="card">
-        <h3>🔍 OCRを活用したマクロ</h3>
+        <h3>OCRを活用したマクロ</h3>
         <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Python · pytesseract</p>
         <p>OCRに興味を持ってつくったツール。指定領域を定期的にキャプチャしてテキストを抽出し、
           キャプチャ画像を保存して<strong>失敗時に原因をさかのぼれるように</strong>しました。</p>
@@ -556,7 +560,7 @@
           <em>OCRを使った非定型UIテスト</em>のアイデアもここから得ました。</div>
       </div>
       <div class="card" id="side-clip">
-        <h3>🌐 Clipboard Translate</h3>
+        <h3>Clipboard Translate</h3>
         <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Python · Tesseract OCR</p>
         <p>クリップボードに画像やテキストが入るとリアルタイムで検知し、<strong>OCR + 翻訳</strong>まで一度に処理します。
           OCRで分断された改行を<strong>文末を基準に結合し直し</strong>、
@@ -574,9 +578,9 @@
   <div class="wrap narrow">
     <div class="sec-head"><span class="sec-id">CONTACT</span><h2 class="sec">連絡先</h2></div>
     <div class="grid g2">
-      <div class="card"><h3>✉️ Email</h3>
+      <div class="card"><h3>Email</h3>
         <p style="margin-bottom:0"><a href="mailto:kx2471@gmail.com">kx2471@gmail.com</a></p></div>
-      <div class="card"><h3>💻 GitHub</h3>
+      <div class="card"><h3>GitHub</h3>
         <p style="margin-bottom:0"><a href="https://github.com/kx2471" target="_blank" rel="noopener">github.com/kx2471</a></p></div>
     </div>
   </div>
@@ -584,8 +588,7 @@
 
 <footer>
   <div class="wrap">
-    <p style="font-family:var(--mono);font-size:12px;color:var(--faint)">
-      END OF REPORT · キム・サンオク · SW QA Engineer</p>
+    <p class="foot-sign">キム・サンオク · SW QA Engineer</p>
     <p class="disclaimer">本ポートフォリオの資料と画面は実際の業務経験をもとに再構成・加工したものです。
       企業機密の保護のため、顧客名・担当者名・バージョン・内部アドレスなどの機密情報は匿名化しています。
       画面キャプチャと動画は韓国語のUIのまま掲載しています。</p>

@@ -10,7 +10,9 @@
 <link rel="alternate" hreflang="ja" href="automation.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/report.css">
 </head>
 <body>
@@ -72,13 +74,13 @@
   <summary>並列実行 — 単一アカウントの実サーバーで成り立たせる<span class="meta">最大の難所</span></summary>
   <div class="det">
     <div class="grid g3">
-      <div class="card"><h3>🔑 workerごとにUser-Agentを分離</h3>
+      <div class="card"><h3>workerごとにUser-Agentを分離</h3>
         <p>SSOが「同じUAでの同時ログイン = 同じ端末での再ログイン」とみなして前のセッションを切ることを
           <strong>実験で突き止め</strong>、workerごとにUAトークンを付与して<strong>3 workerの同時ログイン</strong>を実現。</p></div>
-      <div class="card"><h3>⚡ ファイル内での並列化</h3>
+      <div class="card"><h3>ファイル内での並列化</h3>
         <p>直列だった前処理スイートを3グループに分割し、各グループが専用プロジェクトを持ってworkerに分散。<br>
           <strong>19.3分 → 11.8分（-39%）</strong></p></div>
-      <div class="card"><h3>🧮 サーバーとの整合</h3>
+      <div class="card"><h3>サーバーとの整合</h3>
         <p>サーバーの<strong>同時処理の上限（3）</strong>にworker数と待機ポリシーを合わせ、
           完了待ちの上限を「最長の学習残り時間 + 余裕」で算出して、キュー待ちによる誤検知をなくしました。</p></div>
     </div>
@@ -109,7 +111,7 @@
         <p>「再現しないflaky」を、全テストの開始・終了時刻からサーバーのスロット占有を再構成して解明 —
           コードの不具合ではなく<strong>構造的な待ち</strong>でした。flakyを「運」ではなく、原因のある欠陥として扱いました。</p></div>
       <div class="card" style="background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)">
-        <h3>🔍 共通のアプローチ</h3>
+        <h3>共通のアプローチ</h3>
         <ul style="margin-bottom:0">
           <li>trace DOMスナップショットを時点ごとに追跡</li><li>レポートのタイムラインを再構成</li>
           <li>リクエストペイロードをインターセプト</li><li>単独の再現スクリプトを作成</li>

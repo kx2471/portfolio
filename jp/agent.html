@@ -10,7 +10,9 @@
 <link rel="alternate" hreflang="ja" href="agent.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/report.css">
 </head>
 <body>
@@ -133,18 +135,18 @@
     </ul>
     <h4 class="h">実装中に直面した実際の問題</h4>
     <div class="grid g2">
-      <div class="card"><h3>🐞 Sheets APIが誤った位置に行を挿入する問題</h3>
+      <div class="card"><h3>Sheets APIが誤った位置に行を挿入する問題</h3>
         <p>プルダウン・条件付き書式が設定された空の領域があると、APIがその領域までを「テーブル」と認識し、
           <strong>最後のデータ行から10〜20行離れた場所に行を入れてしまいました。</strong></p>
         <p style="margin-bottom:0"><strong>→</strong> <code>add_rows</code>の使用をやめ、
           最後のデータ行 + 1から始まる<strong>明示的なセル範囲</strong>を計算して直接書き込むよう設計を変更。</p></div>
-      <div class="card"><h3>📝 コメントがMarkdownを表示しない問題</h3>
+      <div class="card"><h3>コメントがMarkdownを表示しない問題</h3>
         <p>Markdownで書くと<code>**強調**</code>・<code>## 見出し</code>・<code>- 箇条書き</code>が
           すべて<em>記号のまま</em>表示されていました。</p>
         <p style="margin-bottom:0"><strong>→</strong> Markdownを全面禁止にルールを変え、
           見出しは角括弧、箇条書きは中黒、強調は<code>ALL CAPS:</code>のパターンで、
           <strong>プレーンテキストでも見た目の構造が残るよう</strong>設計し直しました。</p></div>
-      <div class="card"><h3>🔢 TC_IDの体系を「推測」しない</h3>
+      <div class="card"><h3>TC_IDの体系を「推測」しない</h3>
         <p>シートの最終行のTC_IDを<strong>先に読み取り</strong>、その形式を保ったまま連番だけを増やします。
           数字だけなら+1、接頭辞があれば接頭辞を維持。
           <strong>Agentが出どころや形式を勝手につくらないよう制約する</strong>ことが要点でした。</p></div>

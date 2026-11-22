@@ -8,8 +8,9 @@
 <meta name="description" content="흩어진 QA 지식을 서로 링크된 하나의 지식 저장소로 모으고, AI 에이전트가 매일 무인으로 최신화하도록 만든 지식관리시스템 구축 기록.">
 <link rel="alternate" hreflang="ko" href="vault.html">
 <link rel="alternate" hreflang="ja" href="jp/vault.html">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
@@ -152,10 +153,10 @@
     <p>리포트의 제안 아래에 <strong>형식 없이 자유롭게</strong> 답을 적으면, 다음 동기화가
       <strong>지난 커밋과 비교해 사람이 바꾼 줄만</strong> 찾아 의도를 판단하고 처리합니다.</p>
     <div class="grid g2">
-      <div class="card"><h3>🛡️ 프롬프트 주입 방지</h3>
+      <div class="card"><h3>프롬프트 주입 방지</h3>
         <p style="margin-bottom:0">리포트에 인용된 외부 댓글은 비교 기준에 이미 포함되어 있어 <strong>지시로 읽히지 않습니다</strong>.
           다른 사람의 커밋이 섞이면 외부 쓰기를 하지 않습니다.</p></div>
-      <div class="card"><h3>✍️ 쓰기 범위 제한</h3>
+      <div class="card"><h3>쓰기 범위 제한</h3>
         <p style="margin-bottom:0">외부 쓰기는 허용 범위(TC 생성 · 수정, 관계 연결)로만 제한하고,
           <strong>변경 전 · 후 값을 남겨</strong> 언제든 되돌릴 수 있게 했습니다.</p></div>
     </div>
@@ -206,19 +207,19 @@
 
     <h4 class="h">구현 중 마주친 실제 문제들</h4>
     <div class="grid g2">
-      <div class="card"><h3>🔇 동기화가 조용히 실패</h3>
+      <div class="card"><h3>동기화가 조용히 실패</h3>
         <p>무인 실행 중 OAuth가 만료됐는데 <strong>종료 코드가 전달되지 않아</strong> 실패한 줄도 몰랐습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 종료 코드 전달, 재시도, 실패 표식 + 다시 로그인되면 <strong>15분 안에 자동 재실행</strong>.</p></div>
-      <div class="card"><h3>🎨 Figma 구조가 일부만 보임</h3>
+      <div class="card"><h3>Figma 구조가 일부만 보임</h3>
         <p>MCP 메타데이터 도구의 한계와 호출 한도 때문에 컴포넌트 안 문구를 못 읽었습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> REST API로 전체 텍스트 수집 + 스냅샷 비교로 전환.</p></div>
-      <div class="card"><h3>📖 같은 용어를 다르게 해석</h3>
+      <div class="card"><h3>같은 용어를 다르게 해석</h3>
         <p>“전처리”가 노드인지 학습 준비 단계인지 모호해 엉뚱한 범위를 측정했습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 용어가 모호하면 <strong>측정 전에 범위를 확인</strong>하도록 절차 · 메모리에 반영.</p></div>
-      <div class="card"><h3>🔗 문서 링크를 칩으로 못 만듦</h3>
+      <div class="card"><h3>문서 링크를 칩으로 못 만듦</h3>
         <p>문서 API가 태스크 멘션을 지원하지 않는다는 걸 직접 시험해 확인했습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> “번호+제목” 링크로 표준화, 화면에서 바꾼 서식이 덮어쓰기로 지워지지 않게 <strong>덧붙이기 우선</strong>.</p></div>
-      <div class="card"><h3>📐 다이어그램이 화면에서 잘림</h3>
+      <div class="card"><h3>다이어그램이 화면에서 잘림</h3>
         <p>Obsidian 표시 폭을 넘는 다이어그램이 잘려 보였습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 렌더링해 폭을 측정하고 600px 이하로 재설계.</p></div>
     </div>

@@ -8,8 +8,9 @@
 <meta name="description" content="Root Cause 기록을 읽어 회귀 TC를 설계하고 시트·티켓까지 연결하는 Claude Agent 구현 기록.">
 <link rel="alternate" hreflang="ko" href="agent.html">
 <link rel="alternate" hreflang="ja" href="jp/agent.html">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
@@ -132,18 +133,18 @@
     </ul>
     <h4 class="h">구현 중 마주친 실제 문제들</h4>
     <div class="grid g2">
-      <div class="card"><h3>🐞 Sheets API가 잘못된 위치에 행을 넣는 문제</h3>
+      <div class="card"><h3>Sheets API가 잘못된 위치에 행을 넣는 문제</h3>
         <p>드롭다운·조건부 서식이 걸린 빈 영역이 있으면 API가 그 영역까지를 “테이블”로 인식해
           <strong>마지막 데이터 행에서 10~20행 떨어진 곳에 행을 박아버렸습니다.</strong></p>
         <p style="margin-bottom:0"><strong>→</strong> <code>add_rows</code>를 포기하고,
           마지막 데이터 행 + 1부터 시작하는 <strong>명시적 셀 범위</strong>를 계산해 직접 쓰도록 설계 변경.</p></div>
-      <div class="card"><h3>📝 코멘트가 마크다운을 렌더링하지 않는 문제</h3>
+      <div class="card"><h3>코멘트가 마크다운을 렌더링하지 않는 문제</h3>
         <p>마크다운으로 쓰면 <code>**강조**</code>·<code>## 헤더</code>·<code>- 불릿</code>이
           모두 <em>글자 그대로</em> 노출되었습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 마크다운 전면 금지로 규칙을 바꿔,
           제목은 대괄호, 불릿은 가운데점, 강조는 <code>ALL CAPS:</code> 패턴으로
           <strong>plain text에서도 시각 구조가 남도록</strong> 재설계.</p></div>
-      <div class="card"><h3>🔢 TC_ID 체계를 “추측”하지 않음</h3>
+      <div class="card"><h3>TC_ID 체계를 “추측”하지 않음</h3>
         <p>시트 마지막 행의 TC_ID를 <strong>먼저 읽고</strong>, 그 형식을 유지한 채 일련번호만 증가시킵니다.
           순수 숫자면 +1, 접두어가 있으면 접두어 유지.
           <strong>Agent가 출처·형식을 마음대로 만들지 않도록 제약</strong>하는 것이 핵심이었습니다.</p></div>

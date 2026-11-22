@@ -8,8 +8,9 @@
 <meta name="description" content="QA 지식 저장소를 근거로 개발·기획 누구나 Slack에서 정책을 물어볼 수 있게 만든 읽기 전용 Claude 질문 에이전트 구축 기록.">
 <link rel="alternate" hreflang="ko" href="askbot.html">
 <link rel="alternate" hreflang="ja" href="jp/askbot.html">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
@@ -73,16 +74,16 @@
   <div class="det">
     <p>누구나 말을 걸 수 있는 봇이기 때문에, <strong>무엇을 할 수 있는지보다 무엇을 못 하게 할지</strong>를 먼저 정했습니다.</p>
     <div class="grid g2">
-      <div class="card"><h3>🔒 읽기 전용</h3>
+      <div class="card"><h3>읽기 전용</h3>
         <p style="margin-bottom:0">파일 수정 · 외부 쓰기 · 커넥터를 <strong>모두 차단</strong>하고, 조회 스크립트 <strong>하나만</strong> 허용했습니다.
           누가 무엇을 요청해도 저장소와 ClickUp은 바뀌지 않습니다.</p></div>
-      <div class="card"><h3>🙅 작업 요청은 거절</h3>
+      <div class="card"><h3>작업 요청은 거절</h3>
         <p style="margin-bottom:0">“티켓 만들어줘”, “TC 고쳐줘” 같은 요청은 🙅로 거절하고 담당자를 안내합니다.
           쓰기는 승인 흐름이 있는 <a href="vault.html">동기화 쪽</a>에서만 일어납니다.</p></div>
-      <div class="card"><h3>🔑 인증 분리</h3>
+      <div class="card"><h3>인증 분리</h3>
         <p style="margin-bottom:0">ClickUp · Figma는 <strong>API 토큰</strong>으로 조회해 AI 계정 인증과 분리했습니다.
           AI 세션이 만료돼도 조회는 계속됩니다.</p></div>
-      <div class="card"><h3>⚡ 경량 모델</h3>
+      <div class="card"><h3>경량 모델</h3>
         <p style="margin-bottom:0">질문 응답은 판단보다 조회와 요약이 중심이라 <strong>Haiku</strong>를 써서 약 15초 안에 답하게 했습니다.</p></div>
     </div>
     <div class="why"><b>왜 이렇게</b>
@@ -121,10 +122,10 @@
     </ul>
     <h4 class="h">구현 중 마주친 실제 문제들</h4>
     <div class="grid g2">
-      <div class="card"><h3>🐧 서버에서 봇이 바로 종료</h3>
+      <div class="card"><h3>서버에서 봇이 바로 종료</h3>
         <p>서버 Python 3.8에 없는 문법을 써서 봇이 뜨자마자 죽었습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 호환 수정 + <strong>CI에 최소 버전 검사 추가</strong>로 재발 방지.</p></div>
-      <div class="card"><h3>🎨 서버 봇이 Figma 조회를 못 함</h3>
+      <div class="card"><h3>서버 봇이 Figma 조회를 못 함</h3>
         <p>Linux에는 <code>python</code> 명령이 없었고, 라이브러리는 가상환경에만 있었습니다.</p>
         <p style="margin-bottom:0"><strong>→</strong> 실행 환경별 명령을 봇이 결정해 AI에 전달하고, 허용 목록에 추가.</p></div>
     </div>
