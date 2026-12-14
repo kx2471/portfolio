@@ -72,14 +72,18 @@
   #hero-h .h1-c { font-family: "Yuji Syuku", cursive; font-weight: 400; font-size: .78em; line-height: 1.1; letter-spacing: 0; margin-top: .18em; }
   /* career: one row per job on the page's 12 columns: period | company · title | what was done (from column 7, the page's split line) */
   .car { list-style: none; margin: 0; padding: 0; }
-  .car > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-2); align-items: baseline; padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+  .car > li { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-2); align-items: baseline; padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
   .car > li:first-child { padding-top: 0; }
   .car__when { grid-column: 1 / span 2; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .car__who { grid-column: 3 / span 4; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
   .car__role { color: var(--muted); font-weight: 400; }
-  .car__what { grid-column: 7 / -1; color: var(--ink); }
+  .car__what { grid-column: 7 / span 4; color: var(--ink); }
+  .car__go { grid-column: 11 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 500; }
+  .car__go::before { content: ""; position: absolute; inset: 0; }
+  .car > li:hover .car__who { color: var(--accent); }
+  .car > li:hover .car__go { text-decoration: underline; text-underline-offset: 3px; }
   #career .t-small { margin-top: var(--s-6); }
-  @media (max-width: 1023px) { .car__when { grid-column: 1 / -1; } .car__who, .car__what { grid-column: 1 / -1; } }
+  @media (max-width: 1023px) { .car__when, .car__who, .car__what { grid-column: 1 / -1; } .car__go { grid-column: 1 / -1; justify-self: start; } }
   /* the close: the statement, then a card that is plainly a link to the long read */
   #view .mo-wh__text { max-width: none; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.22; }
   @media (max-width: 767px) { #view .mo-wh__text br { display: none; } }
@@ -185,11 +189,11 @@
     <div class="wrap">
       <div class="section-head"><h2 id="career-h">3社、3つのドメイン</h2><p>自動車の組み込みから公共・教育のWebを経て、産業AIに来ました。入ってから取り組んだ順序は同じでした。</p></div>
       <ul class="car">
-        <li><span class="car__when">2026.02 – 現在</span><h3 class="car__who">AHHA Labs <span class="car__role">· QA Engineer</span></h3><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p></li>
-        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who">ソディス 技術研究所 <span class="car__role">· 主任研究員</span></h3><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p></li>
-        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who">ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></h3><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p></li>
+        <li><span class="car__when">2026.02 – 現在</span><h3 class="car__who">AHHA Labs <span class="car__role">· QA Engineer</span></h3><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p><a class="car__go" href="about.html#ahalabs">プロジェクト6件 →</a></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who">ソディス 技術研究所 <span class="car__role">· 主任研究員</span></h3><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p><a class="car__go" href="about.html#sodis">プロジェクト3件 →</a></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who">ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></h3><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p><a class="car__go" href="about.html#widenet">プロジェクト1件 →</a></li>
       </ul>
-      <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">プロジェクト別の経歴と仕事の進め方を読む</a></p>
+      <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">プロジェクト別の経歴を読む</a></p>
     </div>
   </section>
 
@@ -215,8 +219,8 @@
       </div>
       <div class="about-card">
         <span class="about-card__body">
-          <h2 id="close-h">プロジェクト別の経歴と仕事の進め方</h2>
-          <ul class="about-card__chips"><li>仕事の基準 6つ</li><li>失敗から直したこと 5件</li><li>成長してきた方法</li><li>プロジェクト別の経歴</li></ul>
+          <h2 id="close-h">プロジェクト別の経歴</h2>
+          <ul class="about-card__chips"><li>プロジェクト 10件</li><li>失敗から直したこと 5件</li><li>技術スタック・資格</li></ul>
         </span>
         <a class="btn btn--primary about-card__go" href="about.html">読む<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
@@ -229,7 +233,7 @@
         </div>
         <div class="span-2 footer__col"><h3>取り組み</h3><ul><li><a href="vault.html">QA Vault</a></li><li><a href="automation.html">自動化</a></li><li><a href="practice.html">検証実務</a></li></ul></div>
         <div class="span-2 footer__col"><h3>経歴</h3><ul><li><a href="about.html">プロジェクト別の経歴</a></li><li><a href="about.html#lessons">失敗から直したこと</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>基準</h3><ul><li><a href="#standards">仕事の基準</a></li><li><a href="about.html#direction">仕事の進め方</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>基準</h3><ul><li><a href="#standards">仕事の基準</a></li><li><a href="#view">AI時代のQA</a></li></ul></div>
         <div class="span-2 footer__col"><h3>連絡</h3><ul><li><a href="mailto:kx2471@gmail.com">メール</a></li><li><a href="https://github.com/kx2471" rel="noopener">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
