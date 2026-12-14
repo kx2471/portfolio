@@ -2,6 +2,7 @@
 <html lang="ja" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
+<script>if(location.hash.length>1&&!/^#(top|main)$/.test(location.hash)){window.__glideTo=location.hash;history.replaceState(history.state,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>キム・サンオク: 産業AIプロダクトを検証するSW QAエンジニア</title>
 <meta name="description" content="スマートファクトリー向けAIビジョン検査プラットフォームの品質を担当する4年目のQAエンジニア。判定基準、デプロイゲート、自動化TC 1,000件以上とセルフサービスのテストランナーを自らつくりました。">
@@ -101,8 +102,6 @@
   .about-card:hover .m-arrow, .about-card:focus-within .m-arrow { transform: translateX(3px); }
   @media (prefers-reduced-motion: reduce) { .about-card { transition: none; } }
   @media (max-width: 639px) { .about-card { flex-direction: column; align-items: flex-start; padding: var(--s-5); } }
-  /* in-page links glide to their section */
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* hero: the demo video keeps its own shape, centred beside the text */
   @media (min-width: 1024px) {
     .hero.hero--split > .wrap > .hero-text.hero__grid { height: auto; grid-template-rows: auto; align-items: stretch; margin-block: auto; }
@@ -248,5 +247,6 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script src="../assets/glide.js" defer></script>
 </body>
 </html>

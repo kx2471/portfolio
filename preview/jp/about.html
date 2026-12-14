@@ -2,6 +2,7 @@
 <html lang="ja" data-type="service" data-radius="soft" data-buttons="block">
 <head>
 <meta charset="utf-8">
+<script>if(location.hash.length>1&&!/^#(top|main)$/.test(location.hash)){window.__glideTo=location.hash;history.replaceState(history.state,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プロジェクト別の経歴 · キム・サンオク</title>
 <meta name="description" content="キム・サンオクが3社で担当した10件のプロジェクト、失敗から直した5件、技術スタックと資格。">
@@ -216,15 +217,6 @@
 
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script>
-  // in-page links glide (a CSS scroll-behavior would also slow the focus scroll of the Tab key)
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return;
-    const t = document.getElementById(a.hash.slice(1)); if (!t) return;
-    e.preventDefault();
-    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    history.pushState(null, '', a.hash);
-  });
-</script>
+<script src="../assets/glide.js" defer></script>
 </body>
 </html>

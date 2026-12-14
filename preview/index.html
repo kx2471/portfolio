@@ -2,6 +2,7 @@
 <html lang="ko" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
+<script>if(location.hash.length>1&&!/^#(top|main)$/.test(location.hash)){window.__glideTo=location.hash;history.replaceState(history.state,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>김상옥: 산업 AI 제품을 검증하는 SW QA 엔지니어</title>
 <meta name="description" content="스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡은 4년 차 QA 엔지니어. 판정 기준, 배포 게이트, 자동화 TC 1,000건 이상과 셀프서비스 테스트 러너를 직접 만들었습니다.">
@@ -99,8 +100,6 @@
   .about-card:hover .m-arrow, .about-card:focus-within .m-arrow { transform: translateX(3px); }
   @media (prefers-reduced-motion: reduce) { .about-card { transition: none; } }
   @media (max-width: 639px) { .about-card { flex-direction: column; align-items: flex-start; padding: var(--s-5); } }
-  /* in-page links glide to their section */
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* hero: the demo video keeps its own shape, centred beside the text */
   @media (min-width: 1024px) {
     .hero.hero--split > .wrap > .hero-text.hero__grid { height: auto; grid-template-rows: auto; align-items: stretch; margin-block: auto; }
@@ -246,5 +245,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/glide.js" defer></script>
 </body>
 </html>
