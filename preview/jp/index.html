@@ -48,7 +48,19 @@
   #work .rows > li > a.case { display: contents; color: inherit; text-decoration: none; }
   #work .rows > li { cursor: pointer; }
   #work .case-meta { display: none; }
-  #work .frame__img { object-fit: cover; object-position: 0 0; }
+  /* the case rows read as links: arrow, hover ground, title in the accent */
+  #work .rows > li:hover .rows__name, #work .rows > li:focus-within .rows__name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  #work .rows__value { display: inline-flex; gap: var(--s-2); align-items: baseline; color: var(--muted); }
+  #work .case-go { color: var(--accent); transition: transform .15s; }
+  #work .rows > li:hover .case-go { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { #work .case-go { transition: none; } }
+  /* three screens of CASE-01/02 in a grid */
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); align-self: start; }
+  @media (min-width: 1024px) { #work .grid { align-items: stretch; } .shots { align-self: stretch; contain: size; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+    #work .rows { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; } #work .rows > li { flex: 1 1 0; align-content: center; } #work .rows > li:first-child { padding-top: var(--s-3); } #work .rows > li:last-child { border-bottom: 0; } .shots img, .shots__main { aspect-ratio: auto !important; height: 100% !important; min-height: 0; } }
+  .shots img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: var(--r-md); border: 1px solid var(--line); background: #111; }
+  .shots__main { grid-column: 1 / -1; aspect-ratio: 1185 / 608; height: auto !important; }
+  .shots img:not(.shots__main) { aspect-ratio: 16 / 10; }
   /* the career rows: the period sits right */
   #career .rows__value { color: var(--muted); }
   /* hero: the demo video keeps its own shape, centred beside the text */
@@ -62,11 +74,26 @@
   .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
   @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
   #career .frame__img { object-position: 50% 20%; }
+  /* the portrait ends with the list beside it */
+  @media (min-width: 1024px) { #career .grid { align-items: stretch; } #career .frame { align-self: stretch; contain: size; height: auto; min-height: 0; }
+    #career .grid > .span-6:first-child { display: flex; flex-direction: column; } #career .car { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; } #career .car > li { flex: 1 1 0; align-content: start; } #career .car > li:first-child { padding-top: 0; } }
   /* tablet: the case lines go to the ticket; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
-  #career .rows__name small { color: var(--ink); }
+  @media (max-width: 1023px) { .shots { margin-top: var(--s-5); } }
+  @media (max-width: 639px) { .shots img:not(.shots__main) { display: none; } }
+  /* career: the period in its own column, then company, role and what was done, each on its line */
+  .car { list-style: none; margin: 0; padding: 0; }
+  .car > li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--s-1) var(--s-5); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  .car > li:first-child { padding-top: 0; }
+  .car__when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
+  .car h3 { font-size: 1.125rem; line-height: 1.4; letter-spacing: -0.01em; }
+  .car__role { color: var(--muted); font-weight: 400; }
+  .car p { margin-top: var(--s-2); color: var(--ink); }
+  @media (max-width: 639px) { .car > li { grid-template-columns: minmax(0, 1fr); } }
   /* the narrowest phones: the list and its picture take two screens */
-  @media (max-width: 379px) { #work { --hm: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px), (max-width: 379px) { #work { --hm: 2; } }
+  #work .rows > li { padding-block: var(--s-3); }
+  #work .rows > li:first-child { padding-top: 0; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -87,11 +114,8 @@
       <div class="nav__item"><a class="nav__link" href="#work">取り組み</a></div>
       <div class="nav__item"><a class="nav__link" href="#career">経歴</a></div>
       <div class="nav__item"><a class="nav__link" href="#standards">基準</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html" hreflang="ko" lang="ko">한국어</a></div>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:kx2471@gmail.com">メール</a>
-    </div>
+    <div class="nav__actions"><a class="btn btn--secondary" href="../index.html" hreflang="ko" lang="ko">한국어</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="メニュー"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -102,7 +126,7 @@
       <div class="hero__text span-5">
         <h1 id="hero-h">産業AIを検証する SW QAエンジニア</h1>
         <p class="hero__lead">AIビジョン検査プラットフォームの品質を担当。1日かかっていた回帰検証を、自動化TC 502件・1.5時間の無人実行に置き換えました。</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:kx2471@gmail.com">メールを送る</a><a class="btn btn--secondary" href="#work">取り組みを見る</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#work">取り組みを見る</a></div>
       </div>
       <div class="hero__media span-6 start-7">
         <video src="../assets/video/runner-demo.mp4" poster="../assets/video/runner-poster.jpg" controls muted playsinline preload="none" aria-label="ブラウザで回帰テストを選んで実行するテストランナーのデモ動画"></video>
@@ -113,22 +137,19 @@
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head"><h2 id="work-h">代表的な取り組み</h2><p>押すと課題・取り組み・成果がチケット形式で開きます。</p></div>
-      <div class="grid grid--top fill" data-peek>
+      <div class="grid grid--top fill">
         <ul class="rows span-6">
-          <li data-peek-to="vault"><a class="case" href="vault.html"><span class="rows__name">QAナレッジの毎朝同期</span><p>散らばったチケットとTCを一つのリポジトリに集め、毎日無人で更新します。</p><span class="rows__value case-id">CASE-01</span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>イシュー439 · TC 1,372</b> ナレッジ</div><div><b>平日09:00 無人</b> 同期</div><div><b>人の承認後のみ</b> 外部書き込み</div></div></div></a></li>
-          <li data-peek-to="askbot"><a class="case" href="askbot.html"><span class="rows__name">Slack仕様エージェント</span><p>メンション一行で、元資料のリンク付きの回答を約15秒で返します。</p><span class="rows__value case-id">CASE-02</span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>メンション一行 · 約15秒</b> 質問</div><div><b>読み取り専用</b> 権限</div></div></div></a></li>
-          <li data-peek-to="process"><a class="case" href="process.html"><span class="rows__name">QAプロセスとデプロイゲート</span><p>不具合272件を分析し、デプロイゲートにNO-GOの差し止め権を設けました。</p><span class="rows__value case-id">CASE-03</span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>不具合272件を全件分析</b> RCA</div><div><b>NO-GOによる差し止め権</b> デプロイゲート</div><div><b>Pass 97.3%で判定</b> Exit Criteria</div></div></div></a></li>
-          <li data-peek-to="automation"><a class="case" href="automation.html"><span class="rows__name">Playwright回帰自動化</span><p>実サーバーの制約の上で、自動化TCを250件から502件に増やしました。</p><span class="rows__value case-id">CASE-04</span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>250 → 502</b> 自動化TC</div><div><b>3 worker</b> 並列</div><div><b>1日2回検証</b> RC</div></div></div></a></li>
-          <li data-peek-to="runner"><a class="case" href="runner.html"><span class="rows__name">誰でも回せるテストランナー</span><p>インストールもコマンドも不要、ブラウザでテストを選んで実行します。</p><span class="rows__value case-id">CASE-05</span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>0ステップ</b> インストール</div><div><b>0行</b> コマンド</div></div></div></a></li>
-          <li data-peek-to="agent"><a class="case" href="agent.html"><span class="rows__name">回帰TC作成エージェント</span><p>チケットID一行で回帰TCを設計し、シートとチケットに連携します。</p><span class="rows__value case-id">CASE-06</span><div class="case-meta" hidden><span class="chip-st">CASE-01へ発展</span><div class="metrics"><div><b>チケットID 1行</b> 呼び出し</div><div><b>Related TC 45件</b> 回帰資産</div></div></div></a></li>
+          <li><a class="case" href="vault.html"><span class="rows__name">QAナレッジ管理システム</span><p>散らばったチケットとTCを一つのリポジトリに集め、毎日無人で更新します。</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>イシュー439 · TC 1,372</b> ナレッジ</div><div><b>平日09:00 無人</b> 同期</div><div><b>人の承認後のみ</b> 外部書き込み</div></div></div></a></li>
+          <li><a class="case" href="askbot.html"><span class="rows__name">ナレッジ基盤の仕様Agent</span><p>メンション一行で、元資料のリンク付きの回答を約15秒で返します。</p><span class="rows__value"><span class="case-id">CASE-02</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>メンション一行 · 約15秒</b> 質問</div><div><b>読み取り専用</b> 権限</div></div></div></a></li>
+          <li><a class="case" href="process.html"><span class="rows__name">QAプロセスとデプロイゲート</span><p>不具合272件を分析し、デプロイゲートにNO-GOの差し止め権を設けました。</p><span class="rows__value"><span class="case-id">CASE-03</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>不具合272件を全件分析</b> RCA</div><div><b>NO-GOによる差し止め権</b> デプロイゲート</div><div><b>Pass 97.3%で判定</b> Exit Criteria</div></div></div></a></li>
+          <li><a class="case" href="automation.html"><span class="rows__name">Playwright回帰自動化</span><p>実サーバーの制約の上で、自動化TCを250件から502件に増やしました。</p><span class="rows__value"><span class="case-id">CASE-04</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>250 → 502</b> 自動化TC</div><div><b>3 worker</b> 並列</div><div><b>1日2回検証</b> RC</div></div></div></a></li>
+          <li><a class="case" href="runner.html"><span class="rows__name">誰でも回せるテストランナー</span><p>インストールもコマンドも不要、ブラウザでテストを選んで実行します。</p><span class="rows__value"><span class="case-id">CASE-05</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>0ステップ</b> インストール</div><div><b>0行</b> コマンド</div></div></div></a></li>
+          <li><a class="case" href="agent.html"><span class="rows__name">回帰TC作成エージェント</span><p>チケットID一行で回帰TCを設計し、シートとチケットに連携します。</p><span class="rows__value"><span class="case-id">CASE-06</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">CASE-01へ発展</span><div class="metrics"><div><b>チケットID 1行</b> 呼び出し</div><div><b>Related TC 45件</b> 回帰資産</div></div></div></a></li>
         </ul>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="vault" src="../assets/img/vault-cli-insight.png" alt="実行結果と不具合の原因を一つのリポジトリで問い合わせるターミナル画面" data-source="client" data-subject="QA Vaultの問い合わせ画面">
-          <img class="frame__img" data-peek-for="askbot" src="../assets/img/vault-slack.png" alt="チームチャンネルの毎朝のお知らせと、根拠リンク付きの回答" data-source="client" data-subject="Slack仕様エージェント" hidden>
-          <img class="frame__img" data-peek-for="process" src="../assets/img/wf-auto-1.png" alt="Root Causeが空ならステータスを差し戻すトラッカーの自動化ルール" data-source="client" data-subject="ワークフロー自動化ルール" hidden>
-          <img class="frame__img" data-peek-for="automation" src="../assets/img/run-result.jpg" alt="自動化の実行後に結果を回収する画面" data-source="client" data-subject="Playwrightの実行結果" hidden>
-          <img class="frame__img" data-peek-for="runner" src="../assets/img/tr-summary.jpg" alt="バージョン別のTC数・PASS・FAIL・Pass Rateの自動集計表" data-source="client" data-subject="テストランナーのバージョン別サマリー" hidden>
-          <img class="frame__img" data-peek-for="agent" src="../assets/img/tc-invoke.png" alt="チケットIDだけを渡して回帰TCの作成を頼むエージェントの呼び出し画面" data-source="client" data-subject="回帰TCエージェントの呼び出し" hidden>
+        <div class="shots span-6 start-7">
+          <img class="shots__main" src="../assets/img/vault-cli-insight.png" alt="Claude Codeで実行結果と不具合の原因を問い合わせるターミナル画面" width="1185" height="608" data-source="client" data-subject="Claude Code">
+          <img src="../assets/img/vault-slack.png" alt="Slackで仕様を質問し、根拠リンク付きの回答を受け取る画面" width="1272" height="927" loading="lazy" data-source="client" data-subject="Slack">
+          <img src="../assets/img/vault-tree.png" alt="InboxからArchiveまで分けたQA Vaultのフォルダ構成" width="295" height="336" loading="lazy" data-source="client" data-subject="QA Vault">
         </div>
       </div>
     </div>
@@ -139,10 +160,10 @@
       <div class="section-head"><h2 id="career-h">3社、3つのドメイン</h2><p>自動車の組み込みから公共・教育のWebを経て、産業AIに来ました。入ってから取り組んだ順序は同じでした。</p></div>
       <div class="grid grid--top fill">
         <div class="span-6">
-        <ul class="rows">
-          <li><span class="rows__name">AHHA Labs, QA Engineer<small>Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</small></span><span class="rows__value">2026.02 – 現在</span></li>
-          <li><span class="rows__name">ソディス 技術研究所, 主任研究員<small>QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</small></span><span class="rows__value">2025.06 – 2026.01</span></li>
-          <li><span class="rows__name">ワイドネットエンジニアリング, モビリティ検証<small>TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</small></span><span class="rows__value">2023.02 – 2025.06</span></li>
+        <ul class="car">
+          <li><span class="car__when">2026.02 – 現在</span><div><h3>AHHA Labs <span class="car__role">· QA Engineer</span></h3><p>Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p></div></li>
+          <li><span class="car__when">2025.06 – 2026.01</span><div><h3>ソディス 技術研究所 <span class="car__role">· 主任研究員</span></h3><p>QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p></div></li>
+          <li><span class="car__when">2023.02 – 2025.06</span><div><h3>ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></h3><p>TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p></div></li>
         </ul>
         <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">プロジェクト別の経歴と仕事の進め方を読む</a></p>
         </div>
@@ -175,8 +196,8 @@
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head--split">
-        <div><h2 id="close-h">QAエンジニアをお探しならメールをください</h2><p class="t-lead">4年目、自動車SWから産業AIまで検証してきました。</p></div>
-        <a class="btn btn--primary" href="mailto:kx2471@gmail.com">メールを送る<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">プロジェクト別の経歴と仕事の進め方</h2><p class="t-lead">4年目、自動車SWから産業AIまで検証してきました。</p></div>
+        <a class="btn btn--primary" href="about.html">経歴を読む<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <div class="closing__links">
