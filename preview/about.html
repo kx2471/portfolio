@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경력과 일하는 방식 · 김상옥</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="description" content="프로젝트별 경력, 일하는 기준, 실패에서 고친 것을 정리한 페이지.">
+<link rel="alternate" hreflang="ko" href="about.html">
+<link rel="alternate" hreflang="ja" href="jp/about.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="dot"></span>Home</a>
+  <div class="menu"><a href="#direction">일하는 방식</a><a href="#lessons">실패에서 고친 것</a><a href="#growth">성장</a><a href="#checks">확인된 역량</a><a href="#career">경력</a><a href="#side">토이 프로젝트</a></div>
+  <a class="lang" href="jp/about.html" hreflang="ja" lang="ja">日本語</a>
+</div></nav>
+<header class="phead"><div class="wrap">
+  <div class="crumb"><a href="index.html">← 홈</a></div>
+  <h1>경력과 일하는 방식</h1>
+  <p class="lede">메인 페이지에 다 싣지 못한 기록을 모았습니다. 일하는 기준, 실패에서 고친 것, 성장해 온 방식, 프로젝트별 경력입니다.</p>
+</div></header>
+
+<section id="direction">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="sec-id">VIEW</span><h2 class="sec">이 일에서 중요하다고 보는 것</h2></div>
+    <p class="sec-sub">QA의 일은 버그를 찾는 데서 끝나지 않는다고 생각합니다.
+      <strong>“이 상태로 내보내도 되는가”에 팀이 근거를 갖고 같은 답을 낼 수 있게 만드는 것</strong>이 이 직무의 핵심입니다.
+      아래 여섯 가지를 일하는 기준으로 삼고 있고, 각 기준은 실제 작업으로 확인할 수 있습니다.</p>
+
+    <div class="checks">
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">① 판정 기준 — 누가 봐도 같은 결론이 나야 한다</div>
+        <div class="d">“이거 Urgent인가요?”, “RC 끝난 건가요?”가 매번 논쟁이면 품질은 목소리 큰 사람이 정합니다.
+          Priority는 4단계 판단 흐름으로, RC 종료는 잔여 Urgent 0 · Pass Rate 95% 같은 숫자로 정했습니다.
+          정답이 하나가 아닌 LLM 출력은 개별 응답이 아니라 <strong>데이터셋 단위 정확도</strong>로 판정했습니다.</div></div>
+        <div class="tag">CASE-03 · CAREER</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">② 근거 — 통과한 것도 “무엇을 봤는지” 남아야 한다</div>
+        <div class="d">PASS 숫자는 그 자체로 검증 대상입니다. 통과한 테스트가 범인이었던 경험 뒤로, 리포트에는 검증 포인트와 그 시점 화면을 남기고
+          재시도 후 통과는 “불안정”으로 따로 분류합니다. AI가 답할 때도 원본 링크를 붙이고, 자료에 없으면 “모른다”고 하게 합니다.</div></div>
+        <div class="tag">CASE-01·02·04·05</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">③ 구조 — 사람의 주의에 기대는 규칙은 바쁠 때 깨진다</div>
+        <div class="d">Root Cause를 안 쓰고 넘기면 트래커가 자동으로 되돌립니다.
+          사고가 나면 사람을 찾기보다 <strong>같은 일이 구조적으로 불가능해지는 지점</strong>을 찾습니다.
+          AI가 쓴 결과도 표시만 하지 않고, 사람이 승인해야 정본이 되는 관문을 둡니다.</div></div>
+        <div class="tag">CASE-01·03·06</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">④ 자동화의 목표는 QA가 돌리는 게 아니라, 누구나 검증할 수 있는 환경이다</div>
+        <div class="d">QA가 모든 변경의 관문이 되면 QA가 병목이 됩니다. 그래서 <strong>평소에는 검증 환경을 제공</strong>하고 — 브라우저로 돌리는 러너, Slack에서 묻는 정책 Agent —
+          <strong>막아야 할 곳은 배포 직전 한 지점</strong>으로 모읍니다. 그 지점에서는 빌드 번호 기준 게이트와 NO-GO 차단권으로 확실히 막습니다.
+          <span class="nb">환경은 갖췄고, 팀 전체가 실제로 쓰게 만드는 것이 지금의 과제입니다.</span></div></div>
+        <div class="tag">CASE-02·03·05</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">⑤ 새 테스트를 늘리는 것보다, 기존 자산을 쓰는 방식을 바꾼다</div>
+        <div class="d">이미 쌓인 결함 기록 · TC · 실행 이력이 가장 값싼 검증 자산입니다.
+          Root Cause 기록은 회귀 TC의 입력이 되고(Related TC 45건), 지난 RC의 FAIL · NA만 다음 RC로 승계하며,
+          스프레드시트 TC 1,279건은 이관해 매일 동기화하고, 반복되는 버그 원인은 인사이트로 쌓아 다음 기능의 테스트 관점으로 씁니다.</div></div>
+        <div class="tag">CASE-01·03·06</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">⑥ 테스트 앞에서의 망설임을 줄인다</div>
+        <div class="d">“무엇을 설정해야 하지?”가 한 번이라도 떠오르면 사람들은 테스트를 미룹니다.
+          설치 0단계 · 명령어 0줄의 러너, 티켓 ID 한 줄 호출, Slack 멘션 한 줄 질문처럼 <strong>첫 실행의 마찰</strong>을 가장 먼저 설계하고,
+          막아야 할 때는 막는 이유를 함께 보여줍니다.</div></div>
+        <div class="tag">CASE-02·05·06</div></div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>개발자 · 기획자와 일하는 방식</b> — <strong>의견을 내는 건 QA의 몫이고, 반영 여부는 상대가 정합니다.</strong>
+      기획과 시안이 다르면 <code>❗ 불일치</code>로 표시해 기획자와 맞추고, 댓글 속 결정은 정책 “후보”로만 올리고,
+      서버 검증 부재는 개선 방향까지 제안하되 결정은 담당자에게 둡니다.
+      예외는 미리 합의한 한 지점, 배포 게이트뿐입니다. 그곳에서도 QA는 품질 사실로 NO-GO를 걸고, 최종 GO는 PM이 정합니다.
+    </div>
+
+    <h4 class="h" style="margin-top:30px">AI 시대에 이 기준이 더 중요해지는 이유</h4>
+    <p>AI가 결과물을 싸고 빠르게 만들수록 병목은 <strong>“그걸 믿어도 되는가”</strong>로 옮겨갑니다.
+      사람이 전부 들여다보면 사람이 새 병목이 되고, 결국 검수는 도장 찍기가 됩니다.
+      그래서 저는 같은 기준을 두 방향에 씁니다.</p>
+    <div class="grid g2">
+      <div class="card"><h3>AI 제품을 검증한다</h3>
+        <p>정답이 하나로 정해지지 않는 출력을 판정할 기준을 세웁니다.
+          LLM 매칭의 데이터셋 정확도(%) 판정, 비전 검출의 가능 여부 근거, 이상 탐지 지표의 집계 기준이 그것입니다.
+          <span class="nb">(<a href="#career">경력</a>)</span></p></div>
+      <div class="card"><h3>AI로 검증한다</h3>
+        <p>AI와 자동화가 일을 맡되, 그 결과를 사람이 검증할 수 있는 형태로 남깁니다.
+          근거 링크가 붙은 답, 초안 → 검토 → 승인 관문, 판정 근거를 남기는 리포트가 그것입니다.
+          <span class="nb">(<a href="vault.html">CASE-01</a> · <a href="askbot.html">CASE-02</a> · <a href="automation.html">CASE-04</a> · <a href="agent.html">CASE-06</a>)</span></p></div>
+    </div>
+
+    <h4 class="h" style="margin-top:30px">다음 목표 — 검수가 반드시 일어나는 루프</h4>
+    <div class="grid g2">
+      <div class="card"><h3>① 검수 관문 <span class="chip-st st-pass" style="margin-left:6px;vertical-align:middle">일부 구현</span></h3>
+        <p>AI 결과가 바로 정본이 되지 않고, 사람이 승인해야 정본이 되는 구조.
+          TC 작성에는 <a href="vault.html">CASE-01</a>에서 적용했고, 위험도에 따른 차등 검수로 넓히려 합니다.</p></div>
+      <div class="card"><h3>② 근거가 붙은 결과</h3>
+        <p>결과마다 <strong>어느 근거에서 나왔는지</strong>가 붙어, 직접 만드는 것보다 검수가 빠르도록.</p></div>
+      <div class="card"><h3>③ 반려 사유 반영</h3>
+        <p>반려 사유를 분류해 기록하고 <strong>규칙에 반영</strong>해, 다음에는 사람이 볼 양 자체가 줄어들도록.</p></div>
+      <div class="card"><h3>④ 측정</h3>
+        <p>승인율 · 수정 후 승인율 · 검수 시간 대비 직접 작성 시간, 그리고 <strong>누가 승인했는지</strong>까지 기록.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="sec-id">LESSONS</span><h2 class="sec">실패에서 고친 것</h2></div>
+    <p class="sec-sub">기준은 성공보다 실패에서 더 많이 바뀌었습니다.
+      실패를 운이나 개인 실수로 넘기지 않고, <strong>원인을 증거로 확정한 뒤 같은 실패가 구조적으로 반복되지 않게</strong> 만드는 데까지 가는 것을 원칙으로 합니다.</p>
+    <div class="grid g2">
+      <div class="card"><h3>통과한 테스트가 범인이었다</h3>
+        <p><b>무엇이 틀렸나</b> — 학습 완료를 화면 토스트로 판정했더니, 부하가 걸린 날 6분짜리 학습이 26초 만에 “통과”했습니다.</p>
+        <p><b>어떻게 확정했나</b> — 리포트 타임라인을 재구성하고 DOM 스냅샷을 시점별로 대조했습니다.</p>
+        <p style="margin-bottom:0"><b>무엇을 바꿨나</b> — 판정 근거를 노드 상태 · 다운로드 파일 · 요청 페이로드로 옮기고,
+          리포트에 통과한 항목도 검증 포인트와 화면을 남기게 했습니다. <span class="nb">(<a href="automation.html">CASE-04</a> · <a href="runner.html">CASE-05</a>)</span></p></div>
+      <div class="card"><h3>원인을 모른 채 만든 우회 구조</h3>
+        <p><b>무엇이 틀렸나</b> — 병렬 실행 시 세션이 끊기는 문제를 피하려고 탭 orchestration 구조를 만들었는데, 그 자체가 단일 실패점이 됐습니다.</p>
+        <p><b>어떻게 확정했나</b> — “계정당 단일 세션”이라는 그럴듯한 가설과 “수동은 된다”는 사실이 모순이라 실험을 이어갔고, 세션이 기기(User-Agent) 단위임을 밝혔습니다.</p>
+        <p style="margin-bottom:0"><b>무엇을 바꿨나</b> — worker별 UA를 분리해 병렬 1 → 3 worker를 복구하고, 이미 만든 우회 구조는 폐기했습니다. <span class="nb">(<a href="automation.html">CASE-04</a>)</span></p></div>
+      <div class="card"><h3>조용히 실패한 무인 동기화</h3>
+        <p><b>무엇이 틀렸나</b> — 무인 실행 중 로그인이 만료됐는데 종료 코드가 전달되지 않아, 동기화가 실패한 줄도 몰랐습니다.</p>
+        <p style="margin-bottom:0"><b>무엇을 바꿨나</b> — 종료 코드 전달, 재시도, 실패 표식을 남기고, 다시 로그인되면 15분 안에 자동 재실행되게 했습니다.
+          자동화는 <strong>실패가 보여야</strong> 완성입니다. <span class="nb">(<a href="vault.html">CASE-01</a>)</span></p></div>
+      <div class="card"><h3>같은 단어, 다른 범위</h3>
+        <p><b>무엇이 틀렸나</b> — “전처리”가 노드 하나인지 학습 준비 단계 전체인지 확인하지 않고 측정해, 서로 다른 범위를 놓고 숫자를 맞춰 보는 일이 생겼습니다.</p>
+        <p style="margin-bottom:0"><b>무엇을 바꿨나</b> — 용어가 모호하면 <strong>측정 전에 범위부터 확인</strong>하도록 절차와 에이전트 규칙에 넣었습니다.
+          숫자가 정확해도 범위가 틀리면 틀린 보고입니다. <span class="nb">(<a href="vault.html">CASE-01</a>)</span></p></div>
+      <div class="card"><h3>인시던트를 구조로 되돌리기</h3>
+        <p><b>무엇이 있었나</b> — 미검증 빌드가 고객 현장에 배포됐습니다.</p>
+        <p><b>당시 판단</b> — 누가 실수했는지가 아니라, 왜 실수가 가능했는지를 봤습니다. 배포 대상 확인이 버전 라벨 기준이었고, QA 완료와 배포 결정 사이에 연결 고리가 없었습니다.</p>
+        <p style="margin-bottom:0"><b>무엇을 바꿨나</b> — 빌드 번호 기준 배포 게이트와 QA의 NO-GO 차단권, 긴급 배포용 비상 레인을 만들었습니다. <span class="nb">(<a href="process.html">CASE-03</a>)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="sec-id">GROWTH</span><h2 class="sec">성장해 온 방식</h2></div>
+    <p class="sec-sub">자동차 → 공공·교육 → 산업 AI로 도메인이 세 번 바뀌었습니다. 매번 처음부터 다시 배워야 했고,
+      그 과정에서 <strong>배우는 방식 자체</strong>가 굳어졌습니다.</p>
+
+    <div class="checks">
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">새 환경에서는 “판정 기준”부터 익힌다</div>
+        <div class="d">자동차에서는 ASPICE SWE.6 표준 안에서 대규모 검증을 굴리는 법을, 공공·교육에서는 표준이 없는 곳에 프로세스와 CI를 직접 세우는 법을 배웠습니다.
+          산업 AI에서는 정답이 하나가 아닌 출력을 만나 ISO/IEC TR 29119-11의 테스트 오라클 문제를 찾아 읽고, 데이터셋 단위 합격 기준으로 풀었습니다.</div></div>
+        <div class="tag">CAREER</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">검증 대상인 모델을 이해하려고, 직접 배운다</div>
+        <div class="d">AI 제품을 제대로 검증하려면 검증 대상인 모델부터 이해해야 한다고 봤습니다.
+          그래서 <strong>KAIST 제조AI 엔지니어 부트캠프 2기</strong>(기초 · 응용 과정, 2026.09 ~ 11 수강 중, 11월 수료 예정)에서
+          머신러닝 · 딥러닝 기초와 Python(NumPy · Pandas · PyTorch)을 배우고, 시계열 · 이미지 같은 제조 데이터로 미니 프로젝트를 하고 있습니다.</div></div>
+        <div class="tag">NOW</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">같은 일을 두 번 하면 자동화한다. - 그리고 점차 모두가 사용 할 수 있는 것으로 만든다.</div>
+        <div class="d">혼자 쓰던 로그 파싱 스크립트(KPI Calculator, 검증 리소스 30% 절감)에서 시작해,
+          비개발자도 쓰는 GUI 도구 → 팀 업무를 바꾸는 시스템(Test Run 도구, QA Request 봇) → AI 에이전트(TC Creator → QA Vault · Slack Agent)로 넓혀 왔습니다.
+          만드는 대상이 “내 반복”에서 “팀의 반복”으로 옮겨온 것이 가장 큰 성장이라고 생각합니다.</div></div>
+        <div class="tag">CASE-01·02·06·07</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">실패는 증거와 함께 기록하고, 규칙으로 바꾼다</div>
+        <div class="d">자동화 트러블슈팅은 추측으로 고친 것 없이 증거로 원인을 확정한 과정을 남기고,
+          AI 에이전트가 틀린 지점은 절차 문서와 가드레일에 반영해 다음 실행부터 같은 실수를 못 하게 합니다.
+          <a href="#lessons">위의 실패 사례</a>가 그 기록입니다.</div></div>
+        <div class="tag">CASE-01·04</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">궁금하면 일단 만들어 본다</div>
+        <div class="d">OCR · 멀티 에이전트를 업무와 무관하게 만들어 봤고, 거기서 익힌 것이 실무 도구의 부품이 됐습니다.
+          교차 검증과 “자동 판단에는 근거 기록이 따라와야 한다”는 원칙도 여기서 왔습니다. <span class="nb">(<a href="#side">토이 프로젝트</a>)</span></div></div>
+        <div class="tag">SIDE</div></div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>지금 하고 있는 것</b> — KAIST 부트캠프로 검증 대상인 모델을 배우는 한편, AI 결과물의 검수 루프를 실제 업무에 붙이고, 승인율 · 수정 후 승인율 같은 <strong>검수의 효과를 숫자로 재는 방법</strong>을 만들고 있습니다.
+      QA Vault의 질문 Agent는 개발 · 기획 채널로 넓히며 사용 지표를 추적할 계획입니다.
+    </div>
+  </div>
+</section>
+
+<section id="checks">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="sec-id">VERIFIED</span><h2 class="sec">확인된 역량</h2></div>
+    <p class="sec-sub">직접 수행했고, 상세 페이지에 <strong>실제 화면과 판단 근거</strong>가 있는 항목들입니다.</p>
+    <div class="checks">
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">프로세스 설계 — 정착과 구축</div>
+        <div class="d">ASPICE Level 1 SWE.6 인증 환경의 구조적 QA 수행과, 프로세스 부재 환경에서
+          워크플로우 · Git 브랜치 전략 · 자동화 규칙을 0에서 설계한 경험을 모두 보유.</div></div>
+        <div class="tag">CASE-03</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">테스트 자동화 · 회귀 검증</div>
+        <div class="d">Playwright · Node.js 기반 MLOps E2E 회귀 시스템(실서버 3-worker 병렬) 1인 설계·구축·운영,
+          팀 셀프서비스 실행 러너 구축, Selenium UI 자동화, Jenkins · GitHub Actions 연계.</div></div>
+        <div class="tag">CASE-04·05</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">AI 제품 검증 — 판정 기준 수립</div>
+        <div class="d">LLM 기반 ERP 매칭을 데이터셋 정확도(%) 합격 기준으로 판정(ISO/IEC TR 29119-11의 테스트 오라클 문제 참고), 비전 검사 PoC의 판별 가능 여부 근거 도출,
+          AI 누유 검출의 감지율·오알람률 집계 기준 검증, 조명·광학 변화에 따른 검출 편차 확인.</div></div>
+        <div class="tag">CAREER</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">AI 활용 · 도구 직접 제작</div>
+        <div class="d">Claude Code 기반 QA 지식관리시스템(QA Vault) · Slack 질문 Agent, Claude Agent 기반 Regression TC Creator, Slack + AWS Lambda 기반 QA Request 봇,
+          Google Apps Script 기반 QA Test Run 관리 도구, 종합추출도구 · KPI Calculator 등 실무 유틸리티.</div></div>
+        <div class="tag">CASE-01·02·06</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">자동차 임베디드 검증</div>
+        <div class="d">HILs 기반 IVI 시스템 검증, CAN 통신 · CANoe 기반 네트워크 검증,
+          자율주행 제어 애플리케이션 검증, KOLAS 공인 신뢰성 검사 통과.</div></div>
+        <div class="tag">CAREER</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">웹 품질 · 보안 점검</div>
+        <div class="d">KRDS 웹 접근성 검증, REST API 검증 과정에서 서버 측 검증 로직 부재를 지적하고 개선 주도,
+          Burp Suite · Lighthouse 기반 웹 보안·품질 진단.</div></div>
+        <div class="tag">CASE-07</div></div>
+      <div class="check"><div class="mark">✓</div><div class="body">
+        <div class="t">협업 · 문서화</div>
+        <div class="d">Jira · Xray · Jira Automation · ClickUp · Confluence 기반 테스트 관리,
+          애자일 스크럼 운영, 월간/분기 품질현황보고 경영진 보고 경험.</div></div>
+        <div class="tag">ALL</div></div>
+    </div>
+
+    <h4 class="h" style="margin-top:34px">기술 스택</h4>
+    <div class="grid g3">
+      <div class="card"><h3>테스트 관리 · 협업</h3><div class="tags"><span>Jira</span><span>Xray</span><span>Jira Automation</span><span>ClickUp</span><span>Confluence</span><span>Slack</span></div></div>
+      <div class="card"><h3>자동화 · 스크립팅</h3><div class="tags"><span>Playwright</span><span>Selenium</span><span>Postman</span><span>Python</span><span>Node.js</span><span>Shell</span><span>Jenkins</span><span>GitHub Actions</span></div></div>
+      <div class="card"><h3>AI · LLM</h3><div class="tags"><span>Claude Agent</span><span>Claude Code</span><span>MCP</span><span>Obsidian</span><span>LLM 정확도 검증</span></div></div>
+      <div class="card"><h3>자동차 HILs · 진단</h3><div class="tags"><span>Vector CANoe</span><span>CANalyzer</span><span>Monaco</span><span>ETFW</span><span>DCM</span></div></div>
+      <div class="card"><h3>자격 · 교육</h3><div class="tags"><span>ISTQB CTFL</span><span>JLPT N2</span><span>KAIST 제조AI 부트캠프 2기</span></div></div>
+      <div class="card"><h3>웹 보안 · 품질</h3><div class="tags"><span>Burp Suite</span><span>Lighthouse</span><span>KRDS</span></div></div>
+      <div class="card"><h3>서버리스 · 연동</h3><div class="tags"><span>AWS Lambda</span><span>Slack API</span><span>ClickUp API</span><span>Figma REST API</span><span>Slack Bolt</span><span>Google Sheets API</span><span>Apps Script</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-id">CAREER</span><h2 class="sec">경력과 프로젝트</h2></div>
+    <p class="sec-sub">도메인은 <strong>자동차 임베디드 → 공공·교육 웹 → 산업 AI 비전</strong>으로 바뀌었지만,
+      들어가서 한 일의 순서는 늘 같았습니다. <strong>판정 기준이 없는 곳에 기준을 세우고, 그 기준이 지켜지는 구조를 만드는 것</strong>입니다.</p>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-d">2026.02 — 현재</div>
+        <div class="tl-t">아하랩스 <span class="chip-st st-pass" style="margin-left:6px;vertical-align:middle">재직 중</span></div>
+        <div class="tl-r">QA Engineer · SW QA 담당</div>
+        <div class="tl-n">산업 AI 비전 검수 플랫폼 Daisy의 품질 검증 총괄.<br>
+          <strong>AI 제품의 출력을 판정할 기준을 세우고, AI를 검증 워크플로우에 편입시킨 경험.</strong></div>
+        <details class="prj" open>
+          <summary>프로젝트 6건<span class="meta">인하우스 1 · 수주 5 — Daisy · 대한송유관공사 · 부천 · 기아자동차 · LG U+ · 뉴퍼마켓</span></summary>
+          <div class="det">
+            <div class="pgrp"><span class="pgrp-t">인하우스 프로덕트</span><span class="pgrp-d">자사 제품 — 품질 체계를 처음부터 설계하고 계속 운영</span></div>
+            <div class="grid g3">
+            <div class="card own"><h3>Daisy AI Ops Platform</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.02 ~ 현재 · QA Engineer</p>
+              <p>스마트팩토리 AI 비전 검사 플랫폼. 기능 검증·배포 QA와 함께 <strong>QA 프로세스를 0에서 구축</strong>.</p>
+              <ul style="margin-bottom:7px">
+                <li>워크플로우 · 배포 게이트 · RC · RCA 설계 <a href="process.html">→</a></li>
+                <li>MLOps 무인 회귀 검증 · 셀프서비스 러너 <a href="automation.html">→</a></li>
+                <li>Claude Agent 기반 회귀 TC 자동 생성 <a href="agent.html">→</a></li>
+                <li>QA 지식관리시스템 구축 <a href="vault.html">→</a></li>
+                <li>Slack 정책 질문 Agent <a href="askbot.html">→</a></li>
+              </ul>
+              <p style="margin-bottom:0">추적성 체계 구축으로 신규 기능 <strong>요구사항 커버리지 100%</strong> 달성.</p></div>
+            </div>
+            <div class="pgrp"><span class="pgrp-t">수주 프로젝트</span><span class="pgrp-d">고객사 과제 — 요구사항과 판정 기준을 고객 현장에 맞춰 세움</span></div>
+            <div class="grid g3">
+            <div class="card"><h3>대한송유관공사 — AI 누유 검출</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.04 ~ · 검증 담당</p>
+              <ul style="margin-bottom:0">
+                <li><strong>지표를 어떻게 세는지부터 확인</strong> — 누유감지율·오알람률의 1분 단위 집계 기준 검증</li>
+                <li>압력 <strong>초당 1,000건</strong> 시계열 처리, TCP 소켓 준실시간 수집 연동</li>
+                <li>통신 단절·재연결 <strong>데이터 유실</strong> 시나리오 검증</li>
+              </ul></div>
+            <div class="card"><h3>부천 — 필터 원단 불량 검출</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.05 ~ 2026.07 · 3개 라인</p>
+              <ul style="margin-bottom:0">
+                <li><strong>설비가 실제로 멈추는지까지가 검증 범위</strong> — 촬영 → 감지 → 정지 트리거 → 재구동 E2E</li>
+                <li>3개 라인 동시 운영 실시간 처리 검증</li>
+                <li>조명·광학계 변화에 따른 <strong>검출 편차</strong> 확인</li>
+              </ul></div>
+            <div class="card"><h3>기아자동차 — 토크 검사 ABS</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.06 ~ 2026.08 · PoC</p>
+              <ul style="margin-bottom:0">
+                <li><strong>목적에 맞는 판정 기준 수립</strong> — 통과/실패가 아닌 <em>가능 여부의 근거</em>를 산출물로</li>
+                <li>촬영 각도·조명·거리별 판별 가능 여부 검증</li>
+                <li>오판 케이스 분류, 기존 순서 기반 저장 방식의 한계 규명</li>
+              </ul></div>
+            <div class="card"><h3>LG U+ — KLK 온톨로지</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.06 ~ · 검증 담당</p>
+              <ul style="margin-bottom:0">
+                <li><strong>한 곳을 바꿨을 때 연결된 것이 따라오는지</strong> — 온톨로지 반영 정합성</li>
+                <li>데이터 · 메타데이터 · 비즈니스 용어 관계 매핑 검증</li>
+              </ul></div>
+            <div class="card"><h3>뉴퍼마켓 — LLM ERP 매칭</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2026.02 ~ 2026.04 · QA Engineer</p>
+              <ul style="margin-bottom:0">
+                <li><strong>데이터셋 기반 정확도 판정</strong> — 검증 데이터셋을 TC로 넣고, 응답 정확도를 %로 수치화해 <strong>기준 비율 이상이면 PASS</strong></li>
+                <li>ISO/IEC TR 29119-11:2020(AI 기반 시스템 테스트 지침)이 짚는 <strong>테스트 오라클 문제</strong>를 참고 — 응답마다 기대 결과를 하나로 정하기 어려운 출력을, 개별 응답이 아니라 <strong>데이터셋 단위 합격 기준</strong>으로 판정</li>
+                <li>Figma Export 기반 요구사항 분석 → TC 설계</li>
+                <li>HTTP 보안 취약점 조사 → 개선 도출</li>
+              </ul></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="tl-item past">
+        <div class="tl-d">2025.06 — 2026.01</div>
+        <div class="tl-t">소디스</div>
+        <div class="tl-r">기술연구소 주임연구원 · SW QA 담당</div>
+        <div class="tl-n">QA 조직이 부재한 환경에 애자일 스크럼 · Git 브랜치 전략 · Jenkins CI/CD 직접 수립.<br>
+          <strong>표준이 없는 곳에 프로세스와 CI/CD를 세워본 경험.</strong></div>
+        <details class="prj">
+          <summary>프로젝트 3건<span class="meta">커넥티드카 CCU · 대전 자율주행 · 공간정보진흥원 LMS</span></summary>
+          <div class="det"><div class="grid g3">
+            <div class="card"><h3>커넥티드카 CCU 국책과제</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.08 ~ 2026.01</p>
+              <ul style="margin-bottom:0">
+                <li><strong>KOLAS 공인 소프트웨어 신뢰성 검사 통과</strong></li>
+                <li>CANoe 기반 HILs 네트워크 송수신, DCM 연동 CAN 통신 검증</li>
+                <li>Linux 기반 보안 테스트 · 사이버보안 검증 절차서 작성</li>
+              </ul></div>
+            <div class="card"><h3>대전 자율주행 상용화지구</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.06 ~ 2026.01 · ETRI 주관</p>
+              <ul style="margin-bottom:0">
+                <li><strong>실차 검증에 직접 참여</strong> — 현장에서 품질 이슈 대응</li>
+                <li>CAN 통신 · ETRI 서버 프로토콜 송수신 검증</li>
+                <li>Jira 기반 결함/테스트 관리 체계 구축·운영</li>
+              </ul></div>
+            <div class="card"><h3>공간정보진흥원 LMS</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2025.06 ~ 2026.01 · QA</p>
+              <p><strong>자동화를 처음 도입한 프로젝트</strong>입니다.</p>
+              <ul style="margin-bottom:0">
+                <li><strong>Playwright UI 자동화 도입</strong> · <strong>Jenkins CI/CD 구축</strong></li>
+                <li><strong>Xray 도입</strong>으로 TC–결함 추적성 확보 <a href="practice.html">→</a></li>
+                <li>KRDS 웹 접근성 · REST API 검증 <a href="practice.html">→</a></li>
+              </ul></div>
+          </div></div>
+        </details>
+      </div>
+
+      <div class="tl-item past">
+        <div class="tl-d">2023.02 — 2025.06</div>
+        <div class="tl-t">와이드넷 엔지니어링</div>
+        <div class="tl-r">미러링검증1팀 주임 · 모빌리티 검증 테스트 엔지니어</div>
+        <div class="tl-n">TMAP AUTO for Mercedes-Benz 내비게이션 시스템 검증.<br>
+          <strong>정형화된 표준을 지키며 대규모 검증을 굴려본 경험.</strong></div>
+        <details class="prj">
+          <summary>프로젝트 1건<span class="meta">TMAP AUTO for Mercedes-Benz</span></summary>
+          <div class="det"><div class="grid g3">
+            <div class="card"><h3>TMAP AUTO for Mercedes-Benz</h3>
+              <p style="font-size:12px;color:var(--faint);margin-bottom:7px">2023.03 ~ 2025.06 · Test Engineer</p>
+              <ul style="margin-bottom:0">
+                <li><strong>ASPICE Level 1 SWE.6 인증 획득에 기여</strong></li>
+                <li>2주 스프린트 기준 <strong>700건 이상 TC 작성·검증</strong></li>
+                <li><strong>HILS 테스트 환경 구축</strong> — 실차 대비 조기 검증</li>
+                <li>비기능 KPI 스크립트로 <strong>검증 리소스 30% 절감</strong> <a href="practice.html">→</a></li>
+              </ul></div>
+          </div></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="side">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-id">SIDE</span><h2 class="sec">토이 프로젝트</h2></div>
+    <p class="sec-sub">업무와 무관하게 <strong>궁금해서 만들어 본 것들</strong>입니다.
+      업무 성과는 아니지만, 앞의 실무 도구들이 어디서 왔는지를 보여주는 자리라 남겨둡니다.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>NASDAQ AUTO — Multi-Agent AI</h3>
+        <p style="font-size:12px;color:var(--faint);margin-bottom:8px">TypeScript · Node.js</p>
+        <p>AI 모델 3종(GPT · Gemini · Claude)이 각자 분석하고 <strong>Manager Agent가 통합해 결론을 내리는</strong>
+          Multi-Agent 구조. 22개 모듈의 자동화 파이프라인.</p>
+        <div class="note" style="margin-bottom:10px"><b>남은 것</b> — 교차 검증으로 <strong>편향을 줄이는 구조</strong>와
+          <strong>자동 판단에는 근거 기록이 따라와야 한다</strong>는 원칙.
+          <a href="agent.html">TC Creator의 안전장치</a>로 이어졌습니다.</div>
+        <p style="margin-bottom:0"><a href="https://github.com/kx2471/NASDAQ_AUTO" target="_blank" rel="noopener">github.com/kx2471/NASDAQ_AUTO →</a></p>
+      </div>
+      <div class="card">
+        <h3>OCR 활용 매크로</h3>
+        <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Python · pytesseract</p>
+        <p>OCR이 궁금해서 만든 도구. 지정 영역을 주기적으로 캡처해 텍스트를 추출하고,
+          캡처 이미지를 보존해 <strong>실패 시 원인을 되짚을 수 있게</strong> 했습니다.</p>
+        <div class="note" style="margin-bottom:0"><b>이어진 것</b> — 이때 익힌 파이프라인이
+          <a href="#side-clip">Clipboard Translate</a>의 텍스트 추출부가 됐고,
+          <em>OCR 기반 비정형 UI 테스트</em> 아이디어도 여기서 얻었습니다.</div>
+      </div>
+      <div class="card" id="side-clip">
+        <h3>Clipboard Translate</h3>
+        <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Python · Tesseract OCR</p>
+        <p>클립보드에 이미지나 텍스트가 들어오면 실시간으로 감지해 <strong>OCR + 번역</strong>까지 한 번에 처리합니다.
+          OCR이 끊어 놓은 줄바꿈을 <strong>문장 종결 기준으로 다시 병합</strong>하고,
+          기술 문서에 바로 붙일 수 있게 <strong>명사형 종결로 자동 변환</strong>합니다.</p>
+        <div class="note" style="margin-bottom:0"><b>출발점</b> — 앞의 OCR 매크로에서 익힌 텍스트 추출 파이프라인에 번역을 붙였습니다.
+          한 번 만든 것이 다음 도구의 부품이 된 경우입니다.</div>
+      </div>
+    </div>
+    <div class="why" style="margin-top:18px"><b>남겨두는 이유</b>
+      업무 성과가 아니라 <strong>“궁금하면 만들어 본다”는 습관 자체가 실무 도구의 출처</strong>이기 때문입니다.</div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <p class="foot-sign">김상옥 · SW QA Engineer</p>
+    <p class="disclaimer">본 포트폴리오의 문서와 화면은 실제 업무 경험을 바탕으로 재구성·가공되었으며,
+      회사 기밀 보호를 위해 고객사 · 담당자명 · 버전 · 내부 주소 등 민감 정보는 익명화하거나 비식별 처리했습니다.</p>
+  </div>
+</footer>
+<script src="assets/report.js"></script>
+</body>
+</html>
