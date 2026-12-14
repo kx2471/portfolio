@@ -4,39 +4,37 @@
    대담한 요소는 히어로의 인장뿐이고 나머지는 조용히 둔다.
    ========================================================== */
 :root{
-  /* 바탕과 종이 */
-  --paper:#ECEFE9;        /* 방안지 */
-  --grid:#DFE3DB;         /* 방안 선 */
-  --card:#FFFFFF;         /* 기록지 */
-  --sunken:#F4F6F2;
-  --deep:#E6E9E2;
+  /* tasteskill 팔레트(mint-pink-accounts)와 맞춤: 오프화이트 바탕, 녹색 하나 */
+  --paper:#F8F8F8;
+  --grid:transparent;
+  --card:#FFFFFF;
+  --sunken:#F1F1F1;
+  --deep:#E6E6E6;
 
-  /* 잉크 */
-  --ink:#1A2340;          /* 청묵 */
-  --ink2:#3F4862;
-  --muted:#656C80;
-  --faint:#8C92A2;
-  --line:#CBD1CA;
-  --line-soft:#E2E6DF;
+  --ink:#0A0A0A;
+  --ink2:#333333;
+  --muted:#6A6A6A;
+  --faint:#8A8A8A;
+  --line:#DCDCDC;
+  --line-soft:#ECECEC;
 
-  /* 펜과 인주 */
-  --pen:#2A45A6;          /* 볼펜 파랑: 링크 · 구조 */
-  --pen-soft:#EDF0FA;
-  --seal:#C0341D;         /* 인주: 인장 · 판단 · 실패 */
-  --seal-soft:#FBEEEB;
+  --pen:#1F6B3A;
+  --pen-soft:#EAF3ED;
+  --seal:#1F6B3A;
+  --seal-soft:#EAF3ED;
 
-  /* 상태 */
-  --pass:#2F6E4C; --pass-soft:#EAF2EC; --pass-line:#B7D2C0;
-  --fail:var(--seal); --fail-soft:var(--seal-soft); --fail-line:#E9B9AF;
+  --pass:#1F6B3A; --pass-soft:#EAF3ED; --pass-line:#B5D3BF;
+  --fail:#B4342F; --fail-soft:#FBEDEC; --fail-line:#EBB8B4;
   --flaky:#8A5B12; --flaky-soft:#F7F0E2; --flaky-line:#DEC89B;
   --skip:#5A6472; --skip-soft:#EEF0F3;
 
   --accent:var(--pen); --accent-ink:var(--pen); --accent-soft:var(--pen-soft);
 
   --shadow:none; --shadow-lg:0 1px 0 var(--line);
-  --r:3px; --r-sm:3px; --nav:56px;
-  --mono:"IBM Plex Sans KR","IBM Plex Sans JP",-apple-system,sans-serif; /* 고정폭 대신 본문 서체 */
-  --sans:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --r:8px; --r-sm:8px; --nav:56px;
+  --display:"Libre Franklin","Noto Sans KR",sans-serif;
+  --mono:"Libre Franklin","Noto Sans KR",-apple-system,sans-serif;
+  --sans:"Libre Franklin","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
 }
 
 *{box-sizing:border-box}
@@ -574,12 +572,14 @@ body.zoom-open{overflow:hidden}
   color:var(--ink); text-decoration:none; white-space:nowrap;
   border:1px solid var(--line); background:var(--card); border-radius:2px; padding:7px 11px}
 .lang:hover{border-color:var(--ink)}
-.lang[lang="ja"]{font-family:"IBM Plex Sans JP","Hiragino Sans",sans-serif}
-.lang[lang="ko"]{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+.lang[lang="ja"]{font-family:"Noto Sans JP","Hiragino Sans",sans-serif}
+.lang[lang="ko"]{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
 @media (max-width:860px){ .lang{margin-left:auto} }
 
 html[lang="ja"]{
-  --sans:"IBM Plex Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+  --display:"Libre Franklin","Noto Sans JP",sans-serif;
+  --mono:"Libre Franklin","Noto Sans JP",sans-serif;
+  --sans:"Libre Franklin","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 html[lang="ja"] body{word-break:normal; line-break:strict; overflow-wrap:anywhere;
   letter-spacing:.01em; line-height:1.85}
 html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
@@ -591,3 +591,6 @@ html[lang="ja"] .nb{white-space:normal}
 .case-top{min-width:0}
 .case-top .chip-st{display:inline-block; white-space:normal; overflow-wrap:normal; word-break:keep-all; max-width:100%; line-height:1.45; padding:2px 8px}
 @media (max-width:700px){ .case-top{flex-wrap:wrap} }
+
+/* 상세 페이지 제목: 메인과 같은 세리프 디스플레이 */
+.phead h1, h2.sec, .rpt h1 .h1-b{font-family:var(--display); font-weight:700; letter-spacing:-.025em}
