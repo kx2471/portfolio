@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&amp;text=AI%EA%B2%80%EB%8A%94%EC%82%B0%EC%97%85%EC%9D%84%EC%A0%9C%EC%A6%9D%ED%92%88%ED%95%98&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&amp;text=%EA%B9%80%EC%83%81%EC%98%A5&amp;display=swap">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -61,6 +63,12 @@
   .shots__main { grid-column: 1 / -1; aspect-ratio: 1185 / 608; height: auto !important; }
   .shots img:not(.shots__main) { aspect-ratio: 16 / 10; }
   /* the career rows: the period sits right */
+  /* the hero title in three voices: a serif line, the role set large, the name as a signature */
+  #hero-h > span { display: block; }
+  #hero-h .h1-a { font-family: "Noto Serif KR", serif; font-weight: 600; font-size: .4em; line-height: 1.3; letter-spacing: -.01em; color: var(--muted); margin-bottom: .45em; }
+  #hero-h .h1-b { font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+  #hero-h .h1-acc { color: var(--accent); }
+  #hero-h .h1-c { font-family: "Nanum Brush Script", cursive; font-weight: 400; font-size: .78em; line-height: 1.1; letter-spacing: 0; margin-top: .18em; }
   #career .rows__value { color: var(--muted); }
   #view .mo-wh__text { max-width: none; }
   @media (max-width: 767px) { #view .mo-wh__text br { display: none; } }
@@ -80,9 +88,8 @@
   .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
   @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
   #career .frame__img { object-position: 50% 20%; }
-  /* the portrait ends with the list beside it */
-  @media (min-width: 1024px) { #career .grid { align-items: stretch; } #career .frame { align-self: stretch; contain: size; height: auto; min-height: 0; }
-    #career .grid > .span-6:first-child { display: flex; flex-direction: column; } #career .car { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; } #career .car > li { flex: 1 1 0; align-content: start; } #career .car > li:first-child { padding-top: 0; } }
+  /* the portrait: a smaller picture at the top of its column */
+  #career .frame { align-self: start; width: min(100%, 320px); height: auto; min-height: 0; aspect-ratio: 3 / 4; }
   /* tablet: the case lines go to the ticket; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
   @media (max-width: 1023px) { .shots { margin-top: var(--s-5); } }
@@ -130,8 +137,8 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">산업 AI 제품을 검증하는 SW QA 엔지니어 김상옥</h1>
-        <p class="hero__lead">스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡고 있습니다. 하루 걸리던 릴리스 회귀 검증을 자동화 TC 502개, 1.5시간 무인 실행으로 바꿨습니다.</p>
+        <h1 id="hero-h"><span class="h1-a">산업 AI 제품을 검증하는</span> <span class="h1-b"><span class="h1-acc">SW QA</span> 엔지니어</span> <span class="h1-c">김상옥</span></h1>
+        <p class="hero__lead">QA 체계가 없던 곳에 판정 기준과 배포 게이트를 세우고, AI 에이전트로 지식 관리와 TC 작성을 자동화합니다. 하루 걸리던 회귀 검증은 자동화 TC 502개, 1.5시간 무인 실행으로 바꿨습니다.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#work">작업 사례 보기</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -184,7 +191,7 @@
       <ul class="std">
         <li><img src="assets/img/wf-auto-2.png" alt="우선순위가 Urgent로 오르면 Slack에 공지하는 트래커 자동화 규칙" loading="lazy" data-source="client"><h3>누가 봐도 같은 판정</h3><p>Priority는 4단계 판단 흐름으로, RC 종료는 잔여 Urgent 0건과 Pass Rate 95%로 정했습니다.</p></li>
         <li><img src="assets/img/xray-req.png" alt="요구사항 하나에서 연결된 TC와 버전별 실행 결과를 따라가는 추적성 화면" loading="lazy" data-source="client"><h3>통과한 테스트도 근거를 남긴다</h3><p>요구사항, TC, 결함을 한 줄로 이어 신규 기능 요구사항 커버리지 100%를 맞췄습니다.</p></li>
-        <li><img src="assets/img/xray-defect.jpg" alt="결함에서 실행 이력과 TC, 요구사항까지 거꾸로 되짚는 화면" loading="lazy" data-source="client"><h3>화면 뒤 서버까지 확인한다</h3><p>프론트에서 막힌 값을 API로 직접 보내, 서버 검증 부재와 관리자 화면의 XSS 경로를 찾았습니다.</p></li>
+        <li><img src="assets/img/api-postman.png" alt="Postman으로 타입·정밀도 경계값을 직접 보내 서버의 수용 범위를 확인하는 화면" loading="lazy" data-source="client"><h3>화면 뒤 서버까지 확인한다</h3><p>프론트에서 막힌 값을 API로 직접 보내, 서버 검증 부재와 관리자 화면의 XSS 경로를 찾았습니다.</p></li>
         <li><img src="assets/img/tc-ticket.jpg" alt="티켓에 분석 코멘트가 붙고 Related TC 필드에 TC가 연결된 화면" loading="lazy" data-source="client"><h3>AI 결과는 사람이 승인해야 정본</h3><p>에이전트가 쓴 TC는 표시된 행으로 정본에 들어가고, 담당자가 확인해야 확정됩니다.</p></li>
       </ul>
     </div>
