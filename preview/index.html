@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>김상옥: 산업 AI 제품을 검증하는 SW QA 엔지니어</title>
-<meta name="description" content="스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡은 4년 차 QA 엔지니어. 판정 기준, 배포 게이트, 자동화 TC 1,000개와 셀프서비스 테스트 러너를 직접 만들었습니다.">
+<meta name="description" content="스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡은 4년 차 QA 엔지니어. 판정 기준, 배포 게이트, 자동화 TC 1,000건 이상과 셀프서비스 테스트 러너를 직접 만들었습니다.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="김상옥: 산업 AI 제품을 검증하는 SW QA 엔지니어">
@@ -62,16 +62,39 @@
   .shots img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: var(--r-md); border: 1px solid var(--line); background: #111; }
   .shots__main { grid-column: 1 / -1; aspect-ratio: 1185 / 608; height: auto !important; }
   .shots img:not(.shots__main) { aspect-ratio: 16 / 10; }
-  /* the career rows: the period sits right */
   /* the hero title in three voices: a serif line, the role set large, the name as a signature */
   #hero-h > span { display: block; }
   #hero-h .h1-a { font-family: "Noto Serif KR", serif; font-weight: 600; font-size: .4em; line-height: 1.3; letter-spacing: -.01em; color: var(--muted); margin-bottom: .45em; }
   #hero-h .h1-b { font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
   #hero-h .h1-acc { color: var(--accent); }
   #hero-h .h1-c { font-family: "Nanum Brush Script", cursive; font-weight: 400; font-size: .78em; line-height: 1.1; letter-spacing: 0; margin-top: .18em; }
-  #career .rows__value { color: var(--muted); }
-  #view .mo-wh__text { max-width: none; }
+  /* career: one row per job on the page's 12 columns: period | company · title | what was done (from column 7, the page's split line) */
+  .car { list-style: none; margin: 0; padding: 0; }
+  .car > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-2); align-items: baseline; padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+  .car > li:first-child { padding-top: 0; }
+  .car__when { grid-column: 1 / span 2; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .car__who { grid-column: 3 / span 4; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
+  .car__role { color: var(--muted); font-weight: 400; }
+  .car__what { grid-column: 7 / -1; color: var(--ink); }
+  #career .t-small { margin-top: var(--s-6); }
+  @media (max-width: 1023px) { .car__when { grid-column: 1 / -1; } .car__who, .car__what { grid-column: 1 / -1; } }
+  /* the close: the statement, then a card that is plainly a link to the long read */
+  #view .mo-wh__text { max-width: none; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.22; }
   @media (max-width: 767px) { #view .mo-wh__text br { display: none; } }
+  #view .t-label { margin-bottom: var(--s-4); color: var(--muted); }
+  .about-card__body { display: block; min-width: 0; }
+  .about-card { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); padding: var(--s-6) var(--s-7); border-radius: var(--r-lg); background: transparent; border: 1px solid color-mix(in oklab, var(--p-inv-ink) 28%, transparent); color: var(--p-inv-ink); text-decoration: none; transition: border-color .2s, background-color .2s; }
+  .about-card h2 { max-width: none; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; }
+  #view .about-card__chips { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  #view .about-card__chips li { display: inline-block; width: auto; margin: 0; padding: 6px 12px; line-height: 1.4; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--p-inv-ink) 24%, transparent); color: var(--p-inv-ink); font-size: var(--t-small); }
+  .about-card { position: relative; cursor: pointer; }
+  #view .about-card .about-card__go { flex: none; white-space: nowrap; position: static; transform: none !important; }
+  /* the whole card is the link's hit area */
+  #view .about-card .about-card__go::before { content: "" !important; position: absolute !important; inset: 0 !important; border-radius: var(--r-lg); background: none !important; transform: none !important; opacity: 1 !important; z-index: 1; }
+  .about-card:hover, .about-card:focus-within { border-color: var(--p-accent); background: color-mix(in oklab, var(--p-inv-bg) 88%, var(--p-accent)); }
+  .about-card:hover .m-arrow, .about-card:focus-within .m-arrow { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .about-card { transition: none; } }
+  @media (max-width: 639px) { .about-card { flex-direction: column; align-items: flex-start; padding: var(--s-5); } }
   /* in-page links glide to their section */
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* hero: the demo video keeps its own shape, centred beside the text */
@@ -87,22 +110,10 @@
   .std h3 { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; }
   .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
   @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
-  #career .frame__img { object-position: 50% 20%; }
-  /* the portrait: a smaller picture at the top of its column */
-  #career .frame { align-self: start; width: min(100%, 320px); height: auto; min-height: 0; aspect-ratio: 3 / 4; }
   /* tablet: the case lines go to the ticket; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
   @media (max-width: 1023px) { .shots { margin-top: var(--s-5); } }
   @media (max-width: 639px) { .shots img:not(.shots__main) { display: none; } }
-  /* career: the period in its own column, then company, role and what was done, each on its line */
-  .car { list-style: none; margin: 0; padding: 0; }
-  .car > li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--s-1) var(--s-5); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
-  .car > li:first-child { padding-top: 0; }
-  .car__when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
-  .car h3 { font-size: 1.125rem; line-height: 1.4; letter-spacing: -0.01em; }
-  .car__role { color: var(--muted); font-weight: 400; }
-  .car p { margin-top: var(--s-2); color: var(--ink); }
-  @media (max-width: 639px) { .car > li { grid-template-columns: minmax(0, 1fr); } }
   /* the narrowest phones: the list and its picture take two screens */
   @media (min-width: 640px) and (max-width: 1023px), (max-width: 379px) { #work { --hm: 2; } }
   #work .rows > li { padding-block: var(--s-3); }
@@ -116,7 +127,7 @@
 </head>
 <body>
 <!-- type: service
-     deal: hero film, nav nav-centre, close plain (no picture wide enough), footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
+     deal: hero film, nav nav-centre, close: statement + link card (user: statement too far from the close, card must read as a link), footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
      palette mint-pink-accounts (off-white ground, one green: the PASS colour of a test report), type Libre Franklin + Noto Sans KR (user found the serif odd)
      moments: word-highlight (#view); hero changed film -> split, #standards plain grid (user: film/chapters looked odd) -->
 <header class="nav nav--centre">
@@ -138,7 +149,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h"><span class="h1-a">산업 AI 제품을 검증하는</span> <span class="h1-b"><span class="h1-acc">SW QA</span> 엔지니어</span> <span class="h1-c">김상옥</span></h1>
-        <p class="hero__lead">QA 체계가 없던 곳에 판정 기준과 배포 게이트를 세우고, AI 에이전트로 지식 관리와 TC 작성을 자동화합니다. 하루 걸리던 회귀 검증은 자동화 TC 1,000개, 1.5시간 무인 실행으로 바꿨습니다.</p>
+        <p class="hero__lead">QA 체계가 없던 곳에 판정 기준과 배포 게이트를 세우고, AI 에이전트로 지식 관리와 TC 작성을 자동화합니다. 하루 걸리던 회귀 검증은 자동화 TC 1,000건 이상, 1.5시간 무인 실행으로 바꿨습니다.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#work">작업 사례 보기</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -155,7 +166,7 @@
           <li><a class="case" href="vault.html"><span class="rows__name">QA 지식 관리 시스템 구축</span><p>흩어진 티켓과 TC를 한 저장소에 모아 매일 무인으로 갱신합니다.</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>이슈 439 · TC 1,372</b> 지식</div><div><b>평일 09:00 무인</b> 동기화</div><div><b>사람 승인 후</b> 외부 쓰기</div></div></div></a></li>
           <li><a class="case" href="askbot.html"><span class="rows__name">지식 관리 시스템 기반 정책 도우미 Agent</span><p>멘션 한 줄에 원본 링크가 붙은 답을 약 15초 안에 줍니다.</p><span class="rows__value"><span class="case-id">CASE-02</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>멘션 한 줄 · 약 15초</b> 질문</div><div><b>읽기 전용</b> 권한</div></div></div></a></li>
           <li><a class="case" href="process.html"><span class="rows__name">QA 프로세스와 배포 게이트 설계</span><p>결함 272건을 분석하고 배포 게이트에 NO-GO 차단권을 붙였습니다.</p><span class="rows__value"><span class="case-id">CASE-03</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>결함 272건 전수 분석</b> RCA</div><div><b>NO-GO 차단권</b> 배포 게이트</div><div><b>Pass 97.3% 판정</b> Exit Criteria</div></div></div></a></li>
-          <li><a class="case" href="automation.html"><span class="rows__name">Playwright 회귀 자동화</span><p>실서버 제약 위에서 자동화 TC를 250개에서 1,000개로 늘렸습니다.</p><span class="rows__value"><span class="case-id">CASE-04</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>250 → 1,000</b> 자동화 TC</div><div><b>3 worker</b> 병렬</div><div><b>하루 2회 검증</b> RC</div></div></div></a></li>
+          <li><a class="case" href="automation.html"><span class="rows__name">Playwright 회귀 자동화</span><p>실서버 제약 위에서 자동화 TC를 250건에서 1,000건 이상으로 늘렸습니다.</p><span class="rows__value"><span class="case-id">CASE-04</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>250 → 1,000+</b> 자동화 TC</div><div><b>3 worker</b> 병렬</div><div><b>하루 2회 검증</b> RC</div></div></div></a></li>
           <li><a class="case" href="runner.html"><span class="rows__name">누구나 돌리는 테스트 러너</span><p>설치와 명령어 없이 브라우저에서 테스트를 골라 실행합니다.</p><span class="rows__value"><span class="case-id">CASE-05</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>0단계</b> 설치</div><div><b>0줄</b> 명령어</div></div></div></a></li>
           <li><a class="case" href="agent.html"><span class="rows__name">회귀 TC를 쓰는 Claude 에이전트</span><p>티켓 ID 한 줄로 회귀 TC를 설계해 시트와 티켓에 연결합니다.</p><span class="rows__value"><span class="case-id">CASE-06</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">CASE-01로 발전</span><div class="metrics"><div><b>티켓 ID 한 줄</b> 호출</div><div><b>Related TC 45건</b> 회귀 자산</div></div></div></a></li>
         </ul>
@@ -168,20 +179,15 @@
     </div>
   </section>
 
-  <section class="section" id="career" style="--hm: 2" aria-labelledby="career-h">
+  <section class="section" id="career" aria-labelledby="career-h">
     <div class="wrap">
       <div class="section-head"><h2 id="career-h">경력 세 곳, 도메인 세 개</h2><p>자동차 임베디드에서 공공·교육 웹을 거쳐 산업 AI로 왔습니다. 들어가서 한 일의 순서는 같았습니다.</p></div>
-      <div class="grid grid--top fill">
-        <div class="span-6">
-        <ul class="car">
-          <li><span class="car__when">2026.02 – 현재</span><div><h3>아하랩스 <span class="car__role">· QA Engineer</span></h3><p>Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p></div></li>
-          <li><span class="car__when">2025.06 – 2026.01</span><div><h3>소디스 기술연구소 <span class="car__role">· 주임연구원</span></h3><p>QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p></div></li>
-          <li><span class="car__when">2023.02 – 2025.06</span><div><h3>와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></h3><p>TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p></div></li>
-        </ul>
-        <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">프로젝트별 경력과 일하는 방식 읽기</a></p>
-        </div>
-        <div class="frame frame--photo frame--fill span-6 start-7" style="--ly-pos: 50% 20%"><img class="frame__img" src="assets/img/profile.jpg" alt="팔짱을 낀 김상옥의 프로필 사진" loading="lazy" data-source="client" data-subject="김상옥 프로필"></div>
-      </div>
+      <ul class="car">
+        <li><span class="car__when">2026.02 – 현재</span><h3 class="car__who">아하랩스 <span class="car__role">· QA Engineer</span></h3><p class="car__what">Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who">소디스 기술연구소 <span class="car__role">· 주임연구원</span></h3><p class="car__what">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who">와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></h3><p class="car__what">TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p></li>
+      </ul>
+      <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">프로젝트별 경력과 일하는 방식 읽기</a></p>
     </div>
   </section>
 
@@ -196,21 +202,21 @@
       </ul>
     </div>
   </section>
-
-  <section class="section statement" id="view" data-moment="word-highlight" aria-label="AI 시대의 QA">
-    <div class="wrap">
-      <p class="t-label">AI 시대의 QA</p>
-      <p class="mo-wh__text">AI가 결과물을 싸고 빠르게 만들수록<br>병목은 <strong>그 결과를 믿어도 되는가</strong>로 옮겨갑니다.<br>그래서 저는 AI 결과마다 근거를 붙이고,<br>사람이 승인해야 정본이 되는 구조를 만듭니다.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta">
-      <div class="section-head--split">
-        <div><h2 id="close-h">프로젝트별 경력과 일하는 방식</h2><p class="t-lead">4년 차, 자동차 SW부터 산업 AI까지 검증했습니다.</p></div>
-        <a class="btn btn--primary" href="about.html">경력 자세히 보기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="closing__cta" id="view" data-moment="word-highlight" aria-label="AI 시대의 QA">
+      <div class="mo-wh">
+        <p class="t-label">AI 시대의 QA</p>
+        <p class="mo-wh__text">AI가 결과물을 싸고 빠르게 만들수록<br>병목은 <strong>그 결과를 믿어도 되는가</strong>로 옮겨갑니다.<br>그래서 저는 AI 결과마다 근거를 붙이고,<br>사람이 승인해야 정본이 되는 구조를 만듭니다.</p>
+      </div>
+      <div class="about-card">
+        <span class="about-card__body">
+          <h2 id="close-h">프로젝트별 경력과 일하는 방식</h2>
+          <ul class="about-card__chips"><li>일하는 기준 6가지</li><li>실패에서 고친 것 5건</li><li>성장해 온 방식</li><li>프로젝트별 경력</li></ul>
+        </span>
+        <a class="btn btn--primary about-card__go" href="about.html">자세히 읽기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <div class="closing__links">

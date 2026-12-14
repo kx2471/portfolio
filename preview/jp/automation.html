@@ -26,7 +26,7 @@
   <h1>Playwrightによるテスト自動化の構築</h1>
   <p class="lede">データセットのアップロードから7種類のAIモデルの学習・デプロイまで、ビジョンAI学習プラットフォームのパイプライン全体をPlaywrightで自動検証する回帰テストシステムを、<strong>1人で設計・構築・運用</strong>しています。</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>リリースのたびに手作業で1日以上かかっていた回帰テスト。実サーバー・単一の共有アカウント・30分〜3時間かかるモデル学習という制約もありました。</p></div><div><h5>Action</h5><p>まず制約を定義し、テスト同士が干渉しない構造を設計しました。</p></div><div class="r"><h5>Result</h5><p>コマンド1行で無人実行 + Slackへの自動報告、1回あたり約1時間30分。自動化テストケースが250 → 1,000件に増える間もアーキテクチャは書き直しておらず、開発キャンバスのカバレッジは80%です。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 1人で設計・構築・運用</p><ol><li><b>テストを書く前に、この製品が自動化に許さない制約を5つ定義しました。</b> <em>— 実サーバー・単一アカウント・高コストな学習を無視して書けば、スイートが大きくなるほどテスト同士が壊し合います。</em></li><li><b>画面ではなくデータをアサートするよう判定基準を変えました。</b> <em>— 6分かかる学習が26秒で「完了」として通過した事例から、トースト基準の判定がfalse PASSを生むと確認したためです。</em></li><li><b>「アカウントごとに単一セッション」というもっともらしい仮説で止まりませんでした。</b> <em>— 手動ではできるのに自動化だけできないという矛盾を実験で掘り下げ、セッションがデバイス単位だと突き止めて、並列を1 → 3 workerに復旧しました。</em></li><li><b>すでにつくったタブorchestration構造を廃棄しました。</b> <em>— 原因がわかってみると、その構造は回避策であり単一障害点でした。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>リリースのたびに手作業で1日以上かかっていた回帰テスト。実サーバー・単一の共有アカウント・30分〜3時間かかるモデル学習という制約もありました。</p></div><div><h5>Action</h5><p>まず制約を定義し、テスト同士が干渉しない構造を設計しました。</p></div><div class="r"><h5>Result</h5><p>コマンド1行で無人実行 + Slackへの自動報告、1回あたり約1時間30分。自動化テストケースが250 → 1,000件以上に増える間もアーキテクチャは書き直しておらず、開発キャンバスのカバレッジは80%です。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 1人で設計・構築・運用</p><ol><li><b>テストを書く前に、この製品が自動化に許さない制約を5つ定義しました。</b> <em>— 実サーバー・単一アカウント・高コストな学習を無視して書けば、スイートが大きくなるほどテスト同士が壊し合います。</em></li><li><b>画面ではなくデータをアサートするよう判定基準を変えました。</b> <em>— 6分かかる学習が26秒で「完了」として通過した事例から、トースト基準の判定がfalse PASSを生むと確認したためです。</em></li><li><b>「アカウントごとに単一セッション」というもっともらしい仮説で止まりませんでした。</b> <em>— 手動ではできるのに自動化だけできないという矛盾を実験で掘り下げ、セッションがデバイス単位だと突き止めて、並列を1 → 3 workerに復旧しました。</em></li><li><b>すでにつくったタブorchestration構造を廃棄しました。</b> <em>— 原因がわかってみると、その構造は回避策であり単一障害点でした。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <figure class="demo" style="margin-bottom:22px">
   <video src="../assets/video/runner-demo.mp4" poster="../assets/video/runner-poster.jpg"
          autoplay loop muted playsinline preload="metadata"
@@ -162,14 +162,14 @@
         <tr><td>cloudでの並列実行</td><td class="before">SSO刷新後は1 worker</td><td class="after">3 workerに復旧</td></tr>
         <tr><td>前処理スイート</td><td class="before">直列で19.3分</td><td class="after">グループ並列で11.8分（-39%）</td></tr>
         <tr><td>モデル学習のコスト</td><td class="before">利用するテストのたびに再学習</td><td class="after">タイプごとに1回 · フィクスチャを再利用</td></tr>
-        <tr><td>スイートの拡張</td><td class="before">自動化テストケース250件</td><td class="after"><strong>1,000件</strong>に拡張 · アーキテクチャ変更なし</td></tr>
+        <tr><td>スイートの拡張</td><td class="before">自動化テストケース250件</td><td class="after"><strong>1,000件以上</strong>に拡張 · アーキテクチャ変更なし</td></tr>
         <tr><td>カバレッジ</td><td class="before">—</td><td class="after">開発キャンバス<strong>80%</strong></td></tr>
         <tr><td>検証の問い</td><td class="before">機能が動くか</td><td class="after">+ 結果の品質が保たれているか · 直したものが保たれているか</td></tr>
       </tbody>
     </table></div>
     <div class="note">
       <b>拡張コストを下げる設計</b> — 初期構築後に<strong>モデル性能の比較・回帰テスト</strong>の領域が加わり、
-      自動化テストケースは250件から1,000件へと4倍になりました。そのときに行ったのは構造の修正ではなく、
+      自動化テストケースは250件から1,000件以上へと4倍を超えました。そのときに行ったのは構造の修正ではなく、
       <strong>既存の構造の上にスイートを載せること</strong>でした。
       自動化の本当のコストは最初につくるときではなく<strong>増やしていくとき</strong>に生じるため、その点を先に設計しました。
     </div>
