@@ -62,10 +62,17 @@
   .shots img:not(.shots__main) { aspect-ratio: 16 / 10; }
   /* the career rows: the period sits right */
   #career .rows__value { color: var(--muted); }
+  #view .mo-wh__text { max-width: none; }
+  @media (max-width: 767px) { #view .mo-wh__text br { display: none; } }
+  /* in-page links glide to their section */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* hero: the demo video keeps its own shape, centred beside the text */
-  .hero--split .hero__media { display: grid; place-items: center; padding: var(--s-5); background: var(--surface); }
-  @media (max-width: 1023px) { .hero--split .hero__media { flex: 1 1 0; min-height: 0; width: 100%; padding: var(--s-3); } }
-  .hero--split .hero__media > video { position: relative; inset: auto; width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; }
+  @media (min-width: 1024px) {
+    .hero.hero--split > .wrap > .hero-text.hero__grid { height: auto; grid-template-rows: auto; align-items: stretch; margin-block: auto; }
+    .hero--split .hero__media { align-self: stretch; contain: size; height: auto; min-height: 0; background: none; }
+  }
+  @media (max-width: 1023px) { .hero--split .hero__media { flex: none; min-height: 0; width: 100%; aspect-ratio: 1100 / 588; } }
+  .hero--split .hero__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; border-radius: var(--r-lg); border: 1px solid var(--line); background: #fff; }
   /* standards: four rules, each with the screen that enforces it */
   .std { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }
   .std img { width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 0 0; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
@@ -186,7 +193,7 @@
   <section class="section statement" id="view" data-moment="word-highlight" aria-label="AI 시대의 QA">
     <div class="wrap">
       <p class="t-label">AI 시대의 QA</p>
-      <p class="mo-wh__text">AI가 결과물을 싸고 빠르게 만들수록 병목은 <strong>그 결과를 믿어도 되는가</strong>로 옮겨갑니다. 그래서 저는 AI 결과마다 근거를 붙이고, 사람이 승인해야 정본이 되는 구조를 만듭니다.</p>
+      <p class="mo-wh__text">AI가 결과물을 싸고 빠르게 만들수록<br>병목은 <strong>그 결과를 믿어도 되는가</strong>로 옮겨갑니다.<br>그래서 저는 AI 결과마다 근거를 붙이고,<br>사람이 승인해야 정본이 되는 구조를 만듭니다.</p>
     </div>
   </section>
 </main>
