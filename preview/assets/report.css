@@ -32,7 +32,7 @@
 
   --shadow:none; --shadow-lg:0 1px 0 var(--line);
   --r:8px; --r-sm:8px; --nav:56px;
-  --display:"Source Serif 4","Noto Serif KR",Georgia,serif;
+  --display:"Libre Franklin","Noto Sans KR",sans-serif;
   --mono:"Libre Franklin","Noto Sans KR",-apple-system,sans-serif;
   --sans:"Libre Franklin","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
 }
@@ -577,7 +577,7 @@ body.zoom-open{overflow:hidden}
 @media (max-width:860px){ .lang{margin-left:auto} }
 
 html[lang="ja"]{
-  --display:"Source Serif 4","Noto Serif JP",Georgia,serif;
+  --display:"Libre Franklin","Noto Sans JP",sans-serif;
   --mono:"Libre Franklin","Noto Sans JP",sans-serif;
   --sans:"Libre Franklin","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 html[lang="ja"] body{word-break:normal; line-break:strict; overflow-wrap:anywhere;
@@ -593,4 +593,4 @@ html[lang="ja"] .nb{white-space:normal}
 @media (max-width:700px){ .case-top{flex-wrap:wrap} }
 
 /* 상세 페이지 제목: 메인과 같은 세리프 디스플레이 */
-.phead h1, h2.sec, .rpt h1 .h1-b{font-family:var(--display); font-weight:400; letter-spacing:-.02em}
+.phead h1, h2.sec, .rpt h1 .h1-b{font-family:var(--display); font-weight:700; letter-spacing:-.025em}

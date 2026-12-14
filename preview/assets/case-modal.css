@@ -26,7 +26,7 @@
 
   --shadow:none; --shadow-lg:0 1px 0 var(--line);
   --r:8px; --r-sm:8px; --nav:56px;
-  --display:"Source Serif 4","Noto Serif KR",Georgia,serif;
+  --display:"Libre Franklin","Noto Sans KR",sans-serif;
   --mono:"Libre Franklin","Noto Sans KR",-apple-system,sans-serif;
   --sans:"Libre Franklin","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;}
 .tm-back *{box-sizing:border-box}
@@ -466,7 +466,7 @@ body.zoom-open{overflow:hidden}
 .tm-back .lang[lang="ja"]{font-family:"Noto Sans JP","Hiragino Sans",sans-serif}
 .tm-back .lang[lang="ko"]{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
 @media (max-width:860px){.tm-back .lang{margin-left:auto}}
-html[lang="ja"] .tm-back{--display:"Source Serif 4","Noto Serif JP",Georgia,serif;
+html[lang="ja"] .tm-back{--display:"Libre Franklin","Noto Sans JP",sans-serif;
   --mono:"Libre Franklin","Noto Sans JP",sans-serif;
   --sans:"Libre Franklin","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 html[lang="ja"] .tm-back body{word-break:normal; line-break:strict; overflow-wrap:anywhere;
@@ -477,6 +477,6 @@ html[lang="ja"] .tm-back .nb{white-space:normal}
 .tm-back .case-top{min-width:0}
 .tm-back .case-top .chip-st{display:inline-block; white-space:normal; overflow-wrap:normal; word-break:keep-all; max-width:100%; line-height:1.45; padding:2px 8px}
 @media (max-width:700px){.tm-back .case-top{flex-wrap:wrap}}
-.tm-back .phead h1, .tm-back h2.sec, .tm-back .rpt h1 .h1-b{font-family:var(--display); font-weight:400; letter-spacing:-.02em}
+.tm-back .phead h1, .tm-back h2.sec, .tm-back .rpt h1 .h1-b{font-family:var(--display); font-weight:700; letter-spacing:-.025em}
 .tm-back{font-family:var(--sans); color:var(--ink); line-height:1.7; font-size:16px; word-break:keep-all}
-.tm-back .tm h2.tm-title{font-family:var(--display); font-weight:400}
+.tm-back .tm h2.tm-title{font-family:var(--display); font-weight:700}

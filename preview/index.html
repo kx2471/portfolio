@@ -20,7 +20,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -32,10 +32,10 @@
   --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
   --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
   --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
-  --font-display: "Source Serif 4", "Noto Serif KR", Georgia, serif;
+  --font-display: "Libre Franklin", "Noto Sans KR", system-ui, sans-serif;
   --font-text: "Libre Franklin", "Noto Sans KR", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
   --display-tracking-xl: -0.026em;
 }
 </style>
@@ -50,6 +50,16 @@
   #work .frame__img { object-fit: cover; object-position: 0 0; }
   /* the career rows: the period sits right */
   #career .rows__value { color: var(--muted); }
+  /* hero: the demo video keeps its own shape, centred beside the text */
+  .hero--split .hero__media { display: grid; place-items: center; padding: var(--s-5); background: var(--surface); }
+  @media (max-width: 1023px) { .hero--split .hero__media { flex: 1 1 0; min-height: 0; width: 100%; padding: var(--s-3); } }
+  .hero--split .hero__media > video { position: relative; inset: auto; width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; }
+  /* standards: four rules, each with the screen that enforces it */
+  .std { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }
+  .std img { width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 0 0; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+  .std h3 { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
+  @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
   #career .frame__img { object-position: 50% 20%; }
   /* tablet: the case lines go to the ticket; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
@@ -61,14 +71,13 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- type: service
-     deal: hero film, nav nav-centre, close close-photo, footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
-     palette mint-pink-accounts (off-white ground, one green: the PASS colour of a test report), type source-serif (+ Noto Serif KR / Noto Sans KR for Hangul)
-     moments: photo-chapters (#standards), word-highlight (#view) -->
+     deal: hero film, nav nav-centre, close plain (no picture wide enough), footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
+     palette mint-pink-accounts (off-white ground, one green: the PASS colour of a test report), type Libre Franklin + Noto Sans KR (user found the serif odd)
+     moments: word-highlight (#view); hero changed film -> split, #standards plain grid (user: film/chapters looked odd) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">본문으로 건너뛰기</a>
@@ -87,21 +96,15 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill">
-        <img src="assets/video/runner-poster.jpg" alt="브라우저에서 회귀 테스트를 고르고 실행하는 테스트 러너 화면" style="--ly-pos: 50% 30%; --ly-pos-phone: 20% 30%" fetchpriority="high" data-source="client" data-subject="테스트 러너 시연 영상의 첫 화면">
-        <div class="hero__over">
-          <div>
-            <h1 id="hero-h">산업 AI 제품을 검증하는 SW QA 엔지니어 김상옥</h1>
-            <p class="hero__lead">스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡고 있습니다. 하루 걸리던 릴리스 회귀 검증을 자동화 TC 502개, 1.5시간 무인 실행으로 바꿨습니다.</p>
-            <div class="btn-row"><a class="btn btn--primary" href="mailto:kx2471@gmail.com">메일 보내기</a><a class="btn btn--secondary" href="#work">작업 사례 보기</a></div>
-          </div>
-          <button class="ly-play" type="button" data-film="assets/video/runner-demo.mp4">
-            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
-            <span class="ly-play__label">테스트 러너 시연 보기<small>설치 없이 브라우저에서 실행, 0:40</small></span>
-          </button>
-        </div>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">산업 AI 제품을 검증하는 SW QA 엔지니어 김상옥</h1>
+        <p class="hero__lead">스마트팩토리 AI 비전 검사 플랫폼의 품질을 맡고 있습니다. 하루 걸리던 릴리스 회귀 검증을 자동화 TC 502개, 1.5시간 무인 실행으로 바꿨습니다.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:kx2471@gmail.com">메일 보내기</a><a class="btn btn--secondary" href="#work">작업 사례 보기</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <video src="assets/video/runner-demo.mp4" poster="assets/video/runner-poster.jpg" controls muted playsinline preload="none" aria-label="브라우저에서 회귀 테스트를 고르고 실행하는 테스트 러너 시연 영상"></video>
       </div>
     </div></div>
   </section>
@@ -147,31 +150,15 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="standards" data-moment="photo-chapters" aria-labelledby="standards-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="standards-h">일할 때 지키는 기준</h2><p>기준마다 그 기준을 지키게 만든 실제 화면을 붙였습니다.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/wf-auto-2.png" alt="우선순위가 Urgent로 오르면 Slack에 공지하는 트래커 자동화 규칙" width="1225" height="834" data-source="client" data-subject="우선순위 자동화"></figure>
-          <h3>누가 봐도 같은 판정</h3>
-          <p>Priority는 4단계 판단 흐름으로, RC 종료는 잔여 Urgent 0건과 Pass Rate 95%로 정했습니다.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/xray-req.png" alt="요구사항 하나에서 연결된 TC와 버전별 실행 결과를 따라가는 추적성 화면" width="1376" height="838" data-source="client" data-subject="요구사항 추적성"></figure>
-          <h3>통과한 테스트도 근거를 남긴다</h3>
-          <p>요구사항, TC, 결함을 한 줄로 이어 신규 기능 요구사항 커버리지 100%를 맞췄습니다.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/xray-defect.jpg" alt="결함에서 실행 이력과 TC, 요구사항까지 거꾸로 되짚는 화면" width="1400" height="749" data-source="client" data-subject="결함 추적성"></figure>
-          <h3>화면 뒤 서버까지 확인한다</h3>
-          <p>프론트에서 막힌 값을 API로 직접 보내, 서버 검증 부재와 관리자 화면의 XSS 경로를 찾았습니다.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/tc-ticket.jpg" alt="티켓에 분석 코멘트가 붙고 Related TC 필드에 TC가 연결된 화면" width="1500" height="682" data-source="client" data-subject="회귀 TC 연결"></figure>
-          <h3>AI 결과는 사람이 승인해야 정본</h3>
-          <p>에이전트가 쓴 TC는 표시된 행으로 정본에 들어가고, 담당자가 확인해야 확정됩니다.</p>
-        </li>
-      </ol>
+  <section class="section" id="standards" aria-labelledby="standards-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="standards-h">일할 때 지키는 기준</h2><p>기준마다 그 기준을 지키게 만든 실제 화면을 붙였습니다.</p></div>
+      <ul class="std">
+        <li><img src="assets/img/wf-auto-2.png" alt="우선순위가 Urgent로 오르면 Slack에 공지하는 트래커 자동화 규칙" loading="lazy" data-source="client"><h3>누가 봐도 같은 판정</h3><p>Priority는 4단계 판단 흐름으로, RC 종료는 잔여 Urgent 0건과 Pass Rate 95%로 정했습니다.</p></li>
+        <li><img src="assets/img/xray-req.png" alt="요구사항 하나에서 연결된 TC와 버전별 실행 결과를 따라가는 추적성 화면" loading="lazy" data-source="client"><h3>통과한 테스트도 근거를 남긴다</h3><p>요구사항, TC, 결함을 한 줄로 이어 신규 기능 요구사항 커버리지 100%를 맞췄습니다.</p></li>
+        <li><img src="assets/img/xray-defect.jpg" alt="결함에서 실행 이력과 TC, 요구사항까지 거꾸로 되짚는 화면" loading="lazy" data-source="client"><h3>화면 뒤 서버까지 확인한다</h3><p>프론트에서 막힌 값을 API로 직접 보내, 서버 검증 부재와 관리자 화면의 XSS 경로를 찾았습니다.</p></li>
+        <li><img src="assets/img/tc-ticket.jpg" alt="티켓에 분석 코멘트가 붙고 Related TC 필드에 TC가 연결된 화면" loading="lazy" data-source="client"><h3>AI 결과는 사람이 승인해야 정본</h3><p>에이전트가 쓴 TC는 표시된 행으로 정본에 들어가고, 담당자가 확인해야 확정됩니다.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -185,12 +172,11 @@
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h">QA 엔지니어가 필요하면 메일 주세요</h2><p class="t-lead">4년 차, 자동차 SW부터 산업 AI까지 검증했습니다.</p></div>
         <a class="btn btn--primary" href="mailto:kx2471@gmail.com">메일 보내기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media" style="--pos: 0 0"><img src="assets/img/tc-sheet.jpg" alt="에이전트가 쓴 회귀 TC가 주황색 행으로 표시된 TC 시트" loading="lazy" data-source="client" data-subject="회귀 TC 시트"></div>
     </div>
     <div class="closing__links">
       <div class="grid">

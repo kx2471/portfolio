@@ -20,7 +20,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/system.css">
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
@@ -32,10 +32,10 @@
   --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
   --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
   --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
-  --font-display: "Source Serif 4", "Noto Serif JP", Georgia, serif;
+  --font-display: "Libre Franklin", "Noto Sans JP", system-ui, sans-serif;
   --font-text: "Libre Franklin", "Noto Sans JP", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
   --display-tracking-xl: -0.026em;
 }
 </style>
@@ -43,6 +43,7 @@
 <style>
   /* page CSS: Japanese breaks at phrase boundaries where the browser can */
   html[lang="ja"] body { word-break: auto-phrase; overflow-wrap: anywhere; line-break: strict; }
+  html[lang="ja"] h1 { word-break: normal; }
   /* the case rows: each row is a link that opens the case as a ticket */
   #work .rows > li > a.case { display: contents; color: inherit; text-decoration: none; }
   #work .rows > li { cursor: pointer; }
@@ -50,6 +51,16 @@
   #work .frame__img { object-fit: cover; object-position: 0 0; }
   /* the career rows: the period sits right */
   #career .rows__value { color: var(--muted); }
+  /* hero: the demo video keeps its own shape, centred beside the text */
+  .hero--split .hero__media { display: grid; place-items: center; padding: var(--s-5); background: var(--surface); }
+  @media (max-width: 1023px) { .hero--split .hero__media { flex: 1 1 0; min-height: 0; width: 100%; padding: var(--s-3); } }
+  .hero--split .hero__media > video { position: relative; inset: auto; width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; }
+  /* standards: four rules, each with the screen that enforces it */
+  .std { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }
+  .std img { width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 0 0; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+  .std h3 { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
+  @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
   #career .frame__img { object-position: 50% 20%; }
   /* tablet: the case lines go to the ticket; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
@@ -61,14 +72,13 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/moments/moments.js">
 <link rel="modulepreload" href="../assets/moments/lib.js">
-<link rel="modulepreload" href="../assets/moments/photo-chapters/moment.js">
 <link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- type: service
-     deal: hero film, nav nav-centre, close close-photo, footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
-     palette mint-pink-accounts (off-white ground, one green: the PASS colour of a test report), type source-serif (+ Noto Serif JP / Noto Sans JP for Japanese)
-     moments: photo-chapters (#standards), word-highlight (#view) -->
+     deal: hero film, nav nav-centre, close plain (no picture wide enough), footer footer-dark, rhythm dark-band, buttons block, mark wordmark, grounds none
+     palette mint-pink-accounts (off-white ground, one green: the PASS colour of a test report), type Libre Franklin + Noto Sans JP (user found the serif odd)
+     moments: word-highlight (#view); hero changed film -> split, #standards plain grid (user: film/chapters looked odd) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">本文へスキップ</a>
@@ -87,21 +97,15 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill">
-        <img src="../assets/video/runner-poster.jpg" alt="ブラウザで回帰テストを選んで実行するテストランナーの画面" style="--ly-pos: 50% 30%; --ly-pos-phone: 20% 30%" fetchpriority="high" data-source="client" data-subject="テストランナーのデモ動画の最初の画面">
-        <div class="hero__over">
-          <div>
-            <h1 id="hero-h">産業AIを検証する SW QAエンジニア</h1>
-            <p class="hero__lead">AIビジョン検査プラットフォームの品質を担当。1日かかっていた回帰検証を、自動化TC 502件・1.5時間の無人実行に置き換えました。</p>
-            <div class="btn-row"><a class="btn btn--primary" href="mailto:kx2471@gmail.com">メールを送る</a><a class="btn btn--secondary" href="#work">取り組みを見る</a></div>
-          </div>
-          <button class="ly-play" type="button" data-film="../assets/video/runner-demo.mp4">
-            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
-            <span class="ly-play__label">テストランナーのデモを見る<small>インストール不要、ブラウザで実行、0:40</small></span>
-          </button>
-        </div>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">産業AIを検証する SW QAエンジニア</h1>
+        <p class="hero__lead">AIビジョン検査プラットフォームの品質を担当。1日かかっていた回帰検証を、自動化TC 502件・1.5時間の無人実行に置き換えました。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:kx2471@gmail.com">メールを送る</a><a class="btn btn--secondary" href="#work">取り組みを見る</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <video src="../assets/video/runner-demo.mp4" poster="../assets/video/runner-poster.jpg" controls muted playsinline preload="none" aria-label="ブラウザで回帰テストを選んで実行するテストランナーのデモ動画"></video>
       </div>
     </div></div>
   </section>
@@ -147,31 +151,15 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="standards" data-moment="photo-chapters" aria-labelledby="standards-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="standards-h">仕事で守っている基準</h2><p>基準ごとに、それを守らせている実際の画面を添えました。</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/wf-auto-2.png" alt="PriorityがUrgentに上がるとSlackへ通知するトラッカーの自動化ルール" width="1225" height="834" data-source="client" data-subject="Priorityの自動化"></figure>
-          <h3>誰が見ても同じ判定</h3>
-          <p>Priorityは4段階の判断フローで、RCの終了は残りUrgent 0件・Pass率95%で決めました。</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/xray-req.png" alt="一つの要件から、つながるTCとバージョン別の実行結果をたどるトレーサビリティ画面" width="1376" height="838" data-source="client" data-subject="要件のトレーサビリティ"></figure>
-          <h3>通過したテストも根拠を残す</h3>
-          <p>要件・TC・不具合を一本につなぎ、新機能の要件カバレッジを100%にしました。</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/xray-defect.jpg" alt="不具合から実行履歴・TC・要件までさかのぼる画面" width="1400" height="749" data-source="client" data-subject="不具合のトレーサビリティ"></figure>
-          <h3>画面の裏のサーバーまで確かめる</h3>
-          <p>フロントで止まった値をAPIで直接送り、サーバー側検証の欠如と管理画面のXSS経路を見つけました。</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="../assets/img/tc-ticket.jpg" alt="チケットに分析コメントが付き、Related TCフィールドにTCが連携された画面" width="1500" height="682" data-source="client" data-subject="回帰TCの連携"></figure>
-          <h3>AIの結果は人の承認で正本になる</h3>
-          <p>エージェントが書いたTCは印の付いた行として正本に入り、担当者の確認で確定します。</p>
-        </li>
-      </ol>
+  <section class="section" id="standards" aria-labelledby="standards-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="standards-h">仕事で守っている基準</h2><p>基準ごとに、それを守らせている実際の画面を添えました。</p></div>
+      <ul class="std">
+        <li><img src="../assets/img/wf-auto-2.png" alt="PriorityがUrgentに上がるとSlackへ通知するトラッカーの自動化ルール" loading="lazy" data-source="client"><h3>誰が見ても同じ判定</h3><p>Priorityは4段階の判断フローで、RCの終了は残りUrgent 0件・Pass率95%で決めました。</p></li>
+        <li><img src="../assets/img/xray-req.png" alt="一つの要件から、つながるTCとバージョン別の実行結果をたどるトレーサビリティ画面" loading="lazy" data-source="client"><h3>通過したテストも根拠を残す</h3><p>要件・TC・不具合を一本につなぎ、新機能の要件カバレッジを100%にしました。</p></li>
+        <li><img src="../assets/img/xray-defect.jpg" alt="不具合から実行履歴・TC・要件までさかのぼる画面" loading="lazy" data-source="client"><h3>画面の裏のサーバーまで確かめる</h3><p>フロントで止まった値をAPIで直接送り、サーバー側検証の欠如と管理画面のXSS経路を見つけました。</p></li>
+        <li><img src="../assets/img/tc-ticket.jpg" alt="チケットに分析コメントが付き、Related TCフィールドにTCが連携された画面" loading="lazy" data-source="client"><h3>AIの結果は人の承認で正本になる</h3><p>エージェントが書いたTCは印の付いた行として正本に入り、担当者の確認で確定します。</p></li>
+      </ul>
     </div>
   </section>
 
@@ -185,12 +173,11 @@
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div><h2 id="close-h">QAエンジニアをお探しならメールをください</h2><p class="t-lead">4年目、自動車SWから産業AIまで検証してきました。</p></div>
         <a class="btn btn--primary" href="mailto:kx2471@gmail.com">メールを送る<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media" style="--pos: 0 0"><img src="../assets/img/tc-sheet.jpg" alt="エージェントが書いた回帰TCがオレンジ色の行で示されたTCシート" loading="lazy" data-source="client" data-subject="回帰TCシート"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
