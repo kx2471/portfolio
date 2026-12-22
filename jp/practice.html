@@ -24,13 +24,13 @@
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-07</span></div>
   <h1>検証実務 — API検証・トレーサビリティ・業務ツール</h1>
-  <p class="lede">UIを経由せずAPIを直接叩いて<strong>フロントエンドでしか防げていなかった入力チェックとXSSの経路</strong>を見つけた事例、要件–テストケース–不具合のトレーサビリティ体制、繰り返し作業を減らすためにつくったツールです。</p>
+  <p class="lede">UIを経由せずAPIを直接呼び出して<strong>フロントエンドでしか防げていなかった入力チェックとXSSの経路</strong>を見つけた事例、要件–テストケース–不具合のトレーサビリティ体制、繰り返し作業を減らすためにつくったツールです。</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>UIで弾かれる値がサーバーでも弾かれるかは確認されておらず、要件–テストケース–不具合がばらばらに管理されていました。</p></div><div><h5>Action</h5><p>APIレベルまで掘り下げて検証し、トレーサビリティの体制を整え、繰り返し作業はツールで減らしました。</p></div><div class="r"><h5>Result</h5><p>サーバー側検証の欠如とXSSの経路を発見して改善を主導し、要件カバレッジと不具合のトレーサビリティを確保。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · API検証・トレーサビリティ体制の確立・業務ツールの制作</p><ol><li><b>フロントエンドの入力チェックを品質保証とは見なしませんでした。</b> <em>— 画面で止まったことは、サーバーが止めた証拠ではなく、画面がリクエストを送らなかった証拠にすぎません。</em></li><li><b>レスポンスコードで止まらず、DBへの保存と管理画面まで追いかけました。</b> <em>— その先で、保存されたスクリプトが管理画面で実行されるXSSの経路を見つけました。</em></li><li><b>発見後に基準を変えました。</b> <em>— フォームのある機能では、UIでの通過とAPIでの通過を別々の検証項目として扱います。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>UIで弾かれる値がサーバーでも弾かれるかは確認されておらず、要件–テストケース–不具合が互いにつながっていませんでした。</p></div><div><h5>Action</h5><p>APIを直接呼び出して検証し、トレーサビリティの体制を整え、繰り返し作業はツールで減らしました。</p></div><div class="r"><h5>Result</h5><p>サーバー側検証の欠如とXSSの経路を発見して改善を主導し、要件カバレッジと不具合のトレーサビリティを確保。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · API検証・トレーサビリティ体制の確立・業務ツールの制作</p><ol><li><b>フロントエンドの入力チェックを品質保証とは見なしませんでした。</b><em>画面で止まっても、サーバーで止まるかは別に確認する必要があります。</em></li><li><b>レスポンスコードだけでなく、DBへの保存と管理画面まで確認しました。</b><em>その過程で、保存されたスクリプトが管理画面で実行されるXSSの経路を見つけました。</em></li><li><b>発見後に基準を変えました。</b><em>フォームのある機能では、UIでの通過とAPIでの通過を別々の検証項目として扱います。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
-  <summary>API検証 — UIの裏側を直接叩く<span class="meta">サーバー側検証の欠如を発見</span></summary>
+  <summary>API検証<span class="meta">サーバー側検証の欠如を発見</span></summary>
   <div class="det">
-    <p>フロントエンドの入力チェックは<strong>ユーザーへの親切な仕掛けにすぎず、品質保証ではありません。</strong>
+    <p>フロントエンドの入力チェックだけでは、サーバーが安全かどうかは分かりません。
       そこでUIを経由せず<strong>REST APIを直接呼び出し</strong>、同じルールがサーバーでも守られているかを確認しました。</p>
     <div class="flow">
       <div class="node git"><b>1. リクエストの取得</b><em>DevToolsで実際のパケットを抽出</em></div><div class="arrow">→</div>
@@ -38,18 +38,18 @@
       <div class="node"><b>3. 改ざんしたリクエスト</b><em>Postman · cURL</em></div><div class="arrow">→</div>
       <div class="node ok"><b>4. 結果の検証</b><em>レスポンス · DB保存 · 管理画面まで</em></div>
     </div>
-    <div class="why"><b>なぜこうしたか</b>
-      UIの自動化は<strong>「弾かれること」しか確認しません</strong>。画面で弾かれたという事実は、
-      サーバーが弾いた証拠ではなく、<strong>画面がリクエストを送らなかった証拠</strong>にすぎません。</div>
+    <div class="why"><b>理由</b>
+      UIの自動化で確認できるのは、画面で弾かれるところまでです。
+      画面がリクエストを送らなければ、<strong>サーバーが弾くかは確認できません。</strong></div>
 
-    <h4 class="h">画面を経由しないからこそできること</h4>
+    <h4 class="h">APIで直接確認したこと</h4>
     <figure class="shot"><img src="../assets/img/api-postman.png" alt="API層で型・精度の境界値を直接入れ、サーバーの受け入れ範囲を確認する。（ホストは匿名化）" loading="lazy"><figcaption>API層で型・精度の境界値を直接入れ、サーバーの受け入れ範囲を確認する。（ホストは匿名化）</figcaption></figure>
     <ul>
-      <li><strong>型・精度の境界をそのまま通してみる</strong> — 整数のフィールドに小数を、真偽値に文字列を入れたとき、
+      <li><strong>型・精度の境界をそのまま通してみる</strong>：整数のフィールドに小数を、真偽値に文字列を入れたとき、
         サーバーが何を保存するか</li>
-      <li><strong>到達しにくい状態をつくってから始める</strong> — デプロイ状態などの値を直接PUTで設定し、
+      <li><strong>到達しにくい状態をつくってから始める</strong>：デプロイ状態などの値を直接PUTで設定し、
         UIでは何段階も経る前提条件を一度に整える</li>
-      <li><strong>拒否されるべきリクエストをつくって送る</strong> — 認証ヘッダーを外したり変えたりして、
+      <li><strong>拒否されるべきリクエストをつくって送る</strong>：認証ヘッダーを外したり変えたりして、
         通るケースではなく<strong>弾かれるべきケース</strong>を確認</li>
     </ul>
 
@@ -62,7 +62,7 @@
         <li>レスポンスだけでなく、<strong>DBへの保存と管理画面への反映まで</strong>追跡</li>
       </ul></div>
       <div class="card"><h3>発見</h3><ul style="margin-bottom:0">
-        <li><strong>サーバー側の入力値検証が欠如</strong> — フロントエンドの検証のみ</li>
+        <li><strong>サーバー側の入力値検証が欠如</strong>：フロントエンドの検証のみ</li>
         <li>形式・ルールに違反したデータが<strong>そのままDBに保存</strong></li>
         <li>挿入したスクリプトが<strong>管理画面で実行される</strong>経路を確認 → XSS</li>
       </ul></div>
@@ -74,7 +74,7 @@
       </ul></div>
     </div>
     <div class="note">
-      画面ベースのテストだけなら<strong>最後まで見つからなかった不具合</strong>です。
+      画面ベースのテストでは<strong>見つけにくい不具合</strong>でした。
       それ以降、フォームのある機能では<strong>UIでの合格とAPIでの合格を別の検証項目</strong>として扱っています。
     </div>
   </div>
@@ -87,19 +87,19 @@
     <p>要件とテストケースを紐づけてトレーサビリティを確保し、不具合管理との連携で双方向に追跡できます。</p>
     <div class="shots2"><figure class="shot"><img src="../assets/img/xray-req.png" alt="Requirement Traceability — 1つの要件から、紐づくテストケースと各バージョンの実行結果まで1行でたどれる。" loading="lazy"><figcaption>Requirement Traceability — 1つの要件から、紐づくテストケースと各バージョンの実行結果まで1行でたどれる。</figcaption></figure><figure class="shot"><img src="../assets/img/xray-defect.jpg" alt="Defect Traceability — 不具合から逆方向に、実行履歴・テストケース・要件までさかのぼる。（担当者名は匿名化）" loading="lazy"><figcaption>Defect Traceability — 不具合から逆方向に、実行履歴・テストケース・要件までさかのぼる。（担当者名は匿名化）</figcaption></figure></div>
     <ul style="margin-bottom:0">
-      <li><strong>Requirement Traceability</strong> — すべての要件がテストケースに紐づき、充足しているかを判断できる</li>
-      <li><strong>Defect Traceability</strong> — 不具合から逆方向に、実行履歴・テストケース・要件まで追跡</li>
+      <li><strong>Requirement Traceability</strong>：すべての要件がテストケースに紐づき、充足しているかを判断できる</li>
+      <li><strong>Defect Traceability</strong>：不具合から逆方向に、実行履歴・テストケース・要件まで追跡</li>
       <li>Test Set（機能別のテストケース管理）・Test Plan（スケジュール）・Test Execution（実行結果）でライフサイクルを一元管理</li>
     </ul>
     <div class="note" style="margin-top:14px;margin-bottom:0">
-      <b>数より性質</b> — 「テストケース300件」より<strong>「要件の全項目との照合 + 境界値の組み合わせ + 過去の不具合にもとづく重点領域」</strong>のほうが
-      正確な説明です。テストケースごとにどの根拠でつくったかを残し、回帰対象を選ぶときの基準にしています。
+      <b>テストケース設計の根拠</b>：<strong>要件の全項目との照合、境界値の組み合わせ、過去の不具合にもとづく重点領域</strong>を
+      基準にテストケースをつくります。テストケースごとに根拠を残し、回帰対象を選ぶときに使います。
     </div>
   </div>
 </details>
 
 <details>
-  <summary>業務自動化ツール — 繰り返しを減らすために自作したもの<span class="meta">Python · Apps Script</span></summary>
+  <summary>業務自動化ツール<span class="meta">Python · Apps Script</span></summary>
   <div class="det">
     <figure class="shot"><img src="../assets/img/tool-extract.jpg" alt="IPを選んでボタン1つでログ・スクリーンショット・CoreDumpを取得する。サービスの停止・再起動とバイナリのデプロイも同じ画面で行える。（機器のIPは匿名化）" loading="lazy"><figcaption>IPを選んでボタン1つでログ・スクリーンショット・CoreDumpを取得する。サービスの停止・再起動とバイナリのデプロイも同じ画面で行える。（機器のIPは匿名化）</figcaption></figure>
     <div class="grid g3">
@@ -116,16 +116,16 @@
         <p>GNSSログから座標を抽出・検証してCSVに保存し、地図上に走行経路をポリラインで可視化します。</p></div>
       <div class="card"><h3>⏰ 工数表リマインダー</h3>
         <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Google Apps Script × Slack</p>
-        <p>「毎月忘れずに共有すべきリンク」を、人の記憶から仕組みに移しました。
-          <strong>リンク漏れの警告、月末の事前チェック</strong>まで含め、失敗するケースを設計に組み込みました。</p></div>
+        <p>毎月共有するリンクを自動で知らせます。
+          <strong>リンク漏れの警告、月末の事前チェック</strong>も入れました。</p></div>
       <div class="card"><h3>Selenium レスポンシブUIツール</h3>
         <p style="font-size:12px;color:var(--faint);margin-bottom:8px">Python · Selenium · Tkinter</p>
         <p>複数のブレークポイントで自動ログインしてページを巡回し、スクリーンショットを一括取得。
           GitHub Releasesで実行ファイルを配布し、<strong>エンジニアでなくても使えるように</strong>しました。</p></div>
     </div>
     <div class="why"><b>共通点</b>
-      どれも<strong>「同じ作業を2回している」という気づきから始まりました</strong>。
-      そしてつくるときには、失敗するケース（リンク漏れ、パスが見つからない、無限ループ）を設計の範囲に含めました。</div>
+      どれも同じ作業を繰り返していたためにつくりました。
+      つくるときには、失敗するケース（リンク漏れ、パスが見つからない、無限ループ）をあわせて考慮しました。</div>
   </div>
 </details>
 </div><footer><div class="wrap">

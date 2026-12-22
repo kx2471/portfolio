@@ -24,22 +24,22 @@
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-06</span></div>
   <h1>AI Agent — Regression TC Creator</h1>
-  <p class="lede">私が記入を必須化したRoot Causeの記録を読み取り、回帰テストケースを設計してGoogle Sheetsに記録し、チケットにコメントとフィールドまで連携するClaudeベースのAgentです。<strong>ルールを定めた本人が、そのルールが残したデータを活用するツールを自らつくりました。</strong></p>
+  <p class="lede">私が記入を必須化したRoot Causeの記録を読み取り、回帰テストケースを設計してGoogle Sheetsに記録し、チケットにコメントとフィールドまで連携するClaudeベースのAgentです。<strong>設計・実装・社内展開まで一人で担当しました。</strong></p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>RCAの記録は溜まる一方で、活用されない資産になるおそれがあり、回帰テストケースの設計・記録・連携は毎スプリント繰り返す手作業でした。</p></div><div><h5>Action</h5><p>MCPツールの組み合わせ・3段階のゲーティング・安全策を備えた仕組みとして実装しました。</p></div><div class="r"><h5>Result</h5><p>チケットIDを1行渡すだけで、テストケース設計・シートへの記録・チケット連携が自動で完了します。Related TCで紐付いた回帰資産は45件、他チームが社内の業務改善事例として共有しました。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 設計・実装・社内展開を単独で担当</p><ol><li><b>私が必須化したRoot Causeの記録が死んだデータにならないよう、その使い道を自らつくりました。</b> <em>— 使われない記録は、やがて書かれなくなります。</em></li><li><b>シートへの記録 → コメント → フィールド連携を、前の段階が成功しないと進まない3段階にまとめました。</b> <em>— 一部だけ反映された不完全な状態が、最も見つけにくいエラーだからです。</em></li><li><b>レビュー用のシートを別に設けず、正本に直接書き込むようにしました。</b> <em>— シートが2つあると誰も見ません。代わりにオレンジ色の背景・作成者をClaudeに固定・空の分類欄で、まだ人が見ていないテストケースが正本の中で分かるようにしました。</em></li><li><b>その後、ツールからナレッジベースへと移行しました。</b> <em>— 現在はこのエージェントではなく<a href="vault.html">CASE-01</a>のナレッジベースを根拠に回帰テストケースを書き、レビューは目印ではなく関門（下書き → レビュー → 作成）になりました。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>RCAの記録は溜まっても使う場がなく、回帰テストケースの設計・記録・連携は毎スプリント手作業でした。</p></div><div><h5>Action</h5><p>MCPツールを組み合わせ、シートへの記録・コメント・フィールド連携を順に処理するエージェントをつくり、安全策を入れました。</p></div><div class="r"><h5>Result</h5><p>チケットIDを1行渡すだけで、テストケース設計・シートへの記録・チケット連携が自動で完了します。Related TCで紐付いた回帰テストケースは45件で、他チームが社内の業務改善事例として共有しました。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 設計・実装・社内展開を単独で担当</p><ol><li><b>私が必須化したRoot Causeの記録を、実際に使うツールをつくりました。</b><em>使う場がなければ、記録も長続きしないと考えました。</em></li><li><b>シートへの記録 → コメント → フィールド連携を、前の段階が成功しないと進まない3段階にまとめました。</b><em>一部だけ反映されると、後から見つけにくいためです。</em></li><li><b>レビュー用のシートを別に設けず、テストケースのシートに直接書き込むようにしました。</b><em>シートが2つあると、レビュー用はあまり見られなくなります。代わりに背景をオレンジ色にし、作成者をClaudeに固定し、分類欄を空けておき、未レビューのテストケースを区別できるようにしました。</em></li><li><b>現在はQA Vaultに移行しました。</b><em>このエージェントの代わりに<a href="vault.html">CASE-01</a>のナレッジベースを根拠に回帰テストケースを書きます。AIの下書きは、人がレビューしてからテストケースとして作成されます。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
-  <summary>なぜつくったか · 動作の流れ<span class="meta">ルールが残したデータを使うツール</span></summary>
+  <summary>なぜつくったか · 動作の流れ<span class="meta">Root Cause記録の活用</span></summary>
   <div class="det">
     <p>QAワークフローを設計する中で、<strong>不具合チケットのRoot Cause・Corrective Actionの記入を必須化</strong>しました。
-      しかしこの情報は<em>記録されるだけで活用されない資産</em>になるおそれがありました —
-      毎スプリント、不具合チケットを1件ずつ読み、回帰テストケースを手で設計し、シートに記録し、
-      元のチケットに紐づける作業は<strong>単純作業の繰り返し</strong>でした。</p>
+      しかし記録されるだけで、使う場がありませんでした。
+      毎スプリント、不具合チケットを1件ずつ読み、回帰テストケースを設計し、シートに記録し、
+      元のチケットに紐づける作業を<strong>手で繰り返して</strong>いました。</p>
     <figure class="shot"><img src="../assets/img/tc-flow.jpg" alt="設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。" loading="lazy"><figcaption>設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。</figcaption></figure>
     <div class="note">
       3つの書き込みは、<strong>前の段階が成功して初めて次に進みます</strong>。
-      一部だけが反映される<strong>中途半端な状態を根本から防ぐ</strong>ためです。
+      一部だけが反映されるのを防ぐためです。
     </div>
-    <h4 class="h">実際の動作 — チケット1件で最後まで</h4>
+    <h4 class="h">実際の動作</h4>
     <figure class="demo">
       <video src="../assets/video/tc-creator-demo.mp4" poster="../assets/video/tc-creator-poster.jpg"
              autoplay loop muted playsinline preload="metadata"
@@ -50,28 +50,28 @@
         <span class="nb">（ワークスペース・アカウント情報は匿名化 · 画面は韓国語UI）</span></figcaption>
     </figure>
 
-    <h4 class="h">呼び出しは1行で済む</h4>
+    <h4 class="h">呼び出し方</h4>
     <figure class="shot"><img src="../assets/img/tc-invoke.png" alt="サブエージェントとして登録しておき、チケットIDだけを渡す —「daisy-3582を分析してTCを作成して」（画面は韓国語）。" loading="lazy"><figcaption>サブエージェントとして登録しておき、チケットIDだけを渡す —「daisy-3582を分析してTCを作成して」（画面は韓国語）。</figcaption></figure>
     <p>エージェントを<strong>サブエージェントとして登録</strong>しておき、チケットIDを1つ自然言語で渡すだけです。
       設定やオプションのフラグなしで<strong>デフォルトのシートに記録されるよう</strong>初期値を決め、
-      使う人が毎回決めることをなくしました。</p>
-    <div class="why"><b>なぜこうしたか</b>
-      ツールが使われるかどうかは、機能の数ではなく<strong>最初に使うときの手間</strong>で決まります。
-      「何を設定すればいい？」と一度でも思わせたら、人は手作業に戻ります。</div>
+      使う人が選ぶことはありません。</p>
+    <div class="why"><b>理由</b>
+      最初に手間がかかると、機能が多くてもあまり使われません。
+      設定が必要だと、手作業のほうを選びがちです。</div>
   </div>
 </details>
 
 <details>
-  <summary>設計原則 — QAエンジニアの思考プロセスを明文化<span class="meta">RCAベース · 5軸のスキャン · 量より質</span></summary>
+  <summary>テストケース設計のルール<span class="meta">RCAベース · 5つの観点 · 出力量の制限</span></summary>
   <div class="det">
     <h4 class="h">1. RCAに基づくテストケース設計</h4>
-    <p>チケットを要約するのではなく、<strong>過去の失敗モードを再現すること</strong>を行います。</p>
+    <p>チケットのRoot Causeを読み、<strong>その不具合を再現するテストケース</strong>を設計します。</p>
     <ul>
       <li>Root Causeが明記されている場合 → その失敗モードを<strong>再現する明示的なケース</strong>を設計</li>
       <li>Corrective Actionが実際に防げているかを確認する<strong>回帰ケース</strong>を追加</li>
       <li>同じ根本原因の影響を受けうる<em>隣接する境界条件</em>も合わせて設計</li>
     </ul>
-    <h4 class="h">2. 5つの軸でシナリオをスキャン</h4>
+    <h4 class="h">2. 5つの観点でシナリオを確認</h4>
     <div class="tw"><table>
       <thead><tr><th style="width:170px">軸</th><th>内容 / 例</th></tr></thead>
       <tbody>
@@ -82,12 +82,12 @@
         <tr><td><strong>Frequency・繰り返し</strong></td><td>頻繁な実行、バッチ・スケジュール、ピーク時の安定性</td></tr>
       </tbody>
     </table></div>
-    <h4 class="h">3. 量より質 — 無理に埋めない</h4>
-    <p>エージェントが<em>形だけのテストケースを量産しないよう</em>、出力量のルールを明確に定めました。</p>
+    <h4 class="h">3. 出力量の制限</h4>
+    <p>エージェントが形だけのテストケースを増やさないよう、出力量のルールを決めました。</p>
     <ul>
       <li><strong>基本目標</strong>：チケット1件につき3つ（happy-path 1 + 主要な回帰 1 + 隣接・例外 1）</li>
       <li><strong>縮小</strong>：単純な不具合（文言の修正、狭い正規表現の補正）は1〜2つで完了してよい</li>
-      <li><strong>拡大</strong>：Corrective Actionが複数の機能領域にまたがる場合や、FrequencyがAlwaysで負荷ケースが本質の場合</li>
+      <li><strong>拡大</strong>：Corrective Actionが複数の機能領域にまたがる場合や、FrequencyがAlwaysで負荷ケースが重要な場合</li>
       <li><strong>禁止</strong>：形だけのhappy-pathや意味のない変化で空きを埋めること</li>
     </ul>
     <div class="note">
@@ -100,40 +100,40 @@
 <details>
   <summary>3段階の書き込み構造と実際の結果<span class="meta">Sheets → コメント → Related TC</span></summary>
   <div class="det">
-    <h4 class="h">Step 1. Google Sheetsへの記録（正式版）</h4>
+    <h4 class="h">Step 1. Google Sheetsへの記録</h4>
     <p>14列の書式で、シートの最終行の次に直接記録します。
-      <strong>レビュー用のシートを別につくらず正本に直接書き込むのは、意図した選択</strong>です — シートが2つあると誰も見ません。
-      その代わり、正本の中にレビューの仕掛けを設けました。Agentが追加した行は<strong>オレンジ色の背景</strong>にし、
+      レビュー用のシートを別につくるとあまり見られなくなるため、<strong>テストケースのシートに直接書き込む</strong>ようにしました。
+      その代わり、レビューが必要な行を区別できるようにしました。Agentが追加した行は<strong>オレンジ色の背景</strong>にし、
       <strong>作成者はClaudeに固定</strong>し、<strong>分類欄は空けておいてQAが埋める</strong>ようにしました。
-      分類が空のオレンジ色の行が、そのまま「まだ人が見ていないテストケース」です。また、
+      分類が空のオレンジ色の行が、未レビューのテストケースです。また、
       <code>wrapStrategy: WRAP</code>を適用してセル内の改行が実際に見えるようにしました。</p>
     <figure class="shot"><img src="../assets/img/tc-sheet.jpg" alt="Step 1 — 最終行の次に回帰テストケースが追加される。Agentが入れた行はオレンジ色の背景なので、人が書いたテストケースとすぐ区別できる。（TC_871以外の実際のテストケースは匿名化）" loading="lazy"><figcaption>Step 1 — 最終行の次に回帰テストケースが追加される。Agentが入れた行はオレンジ色の背景なので、人が書いたテストケースとすぐ区別できる。（TC_871以外の実際のテストケースは匿名化）</figcaption></figure>
     <h4 class="h">Step 2 · 3. コメントの投稿 → Related TCの連携</h4>
-    <p>テストケースの表はコメントに入れず、<strong>テストケースはシートが正式版</strong>という原則を守ります。
+    <p>テストケースの表はコメントに入れず、<strong>シートだけで管理</strong>します。
       コメントには簡単な分析・追加の検証ポイント・関連するエッジケース・シートの追加位置だけが入ります。
       生成したTC_IDはチケットのRelated TCフィールドに<strong>既存の値を残したまま追記</strong>し、
-      双方向のトレーサビリティが自動で残ります。</p>
+      チケットとテストケースのどちらからも相手をたどれます。</p>
     <figure class="shot"><img src="../assets/img/tc-ticket.jpg" alt="Step 2・3 — チケットに分析コメントが投稿され（右）、Related TCフィールドにTC_871が紐づく（左下）。Agentが読む入力であるRoot Cause・Corrective Actionのフィールドも同じ画面に見える。" loading="lazy"><figcaption>Step 2・3 — チケットに分析コメントが投稿され（右）、Related TCフィールドにTC_871が紐づく（左下）。Agentが読む入力であるRoot Cause・Corrective Actionのフィールドも同じ画面に見える。</figcaption></figure>
     <div class="note">
-      これは、私が設計したQAワークフローの3つ目の原則（<strong>Root Causeの記入必須化</strong>）で終わらせず、
-      <em>その記録が検証の資産へとつながる輪</em>をつくる段階です。
+      私が設計したQAワークフローで<strong>必須化したRoot Causeの記録</strong>を、
+      回帰テストケースにつなげる段階です。
       <a href="process.html">→ CASE-03 プロセス設計</a>
     </div>
   </div>
 </details>
 
 <details>
-  <summary>安全策と実装中に直面した問題<span class="meta">根拠なしには書かない仕組み</span></summary>
+  <summary>安全策と実装中に起きた問題<span class="meta">プレビュー · 書き込み後の確認</span></summary>
   <div class="det">
     <h4 class="h">安全策</h4>
     <ul>
-      <li><strong>プレビューモード</strong> — 「下書きだけ見せて」と指示すると、シート・コメント・フィールドの更新をすべて省き画面にだけ出力</li>
-      <li><strong>部分的な拒否に対応</strong> — 「シートには書かないで」などの指示を個別に処理し、拒否された段階以降も自動で一緒に省略</li>
-      <li><strong>フォールバックのシート探索</strong> — デフォルトのシートにアクセスできないときだけ候補を提示し、確定しなければ<strong>書き込みをすべて保留</strong></li>
-      <li><strong>フィールドがあるときだけ更新</strong> — Related TCフィールドがなければ作成せずにスキップ</li>
-      <li><strong>書き込み後の検証</strong> — 同じ範囲を読み直し、実際に入った行番号・TC_IDの範囲を確認</li>
+      <li><strong>プレビューモード</strong>：「下書きだけ見せて」と指示すると、シート・コメント・フィールドの更新をすべて省き画面にだけ出力</li>
+      <li><strong>部分的な拒否に対応</strong>：「シートには書かないで」などの指示を個別に処理し、拒否された段階以降も自動で一緒に省略</li>
+      <li><strong>フォールバックのシート探索</strong>：デフォルトのシートにアクセスできないときだけ候補を提示し、確定しなければ<strong>書き込みをすべて保留</strong></li>
+      <li><strong>フィールドがあるときだけ更新</strong>：Related TCフィールドがなければ作成せずにスキップ</li>
+      <li><strong>書き込み後の検証</strong>：同じ範囲を読み直し、実際に入った行番号・TC_IDの範囲を確認</li>
     </ul>
-    <h4 class="h">実装中に直面した実際の問題</h4>
+    <h4 class="h">実装中に起きた問題</h4>
     <div class="grid g2">
       <div class="card"><h3>Sheets APIが誤った位置に行を挿入する問題</h3>
         <p>プルダウン・条件付き書式が設定された空の領域があると、APIがその領域までを「テーブル」と認識し、
@@ -146,36 +146,36 @@
         <p style="margin-bottom:0"><strong>→</strong> Markdownを全面禁止にルールを変え、
           見出しは角括弧、箇条書きは中黒、強調は<code>ALL CAPS:</code>のパターンで、
           <strong>プレーンテキストでも見た目の構造が残るよう</strong>設計し直しました。</p></div>
-      <div class="card"><h3>TC_IDの体系を「推測」しない</h3>
+      <div class="card"><h3>TC_IDを勝手につくらせない</h3>
         <p>シートの最終行のTC_IDを<strong>先に読み取り</strong>、その形式を保ったまま連番だけを増やします。
           数字だけなら+1、接頭辞があれば接頭辞を維持。
-          <strong>Agentが出どころや形式を勝手につくらないよう制約する</strong>ことが要点でした。</p></div>
+          AgentがIDの形式を勝手につくらないようにするためのルールです。</p></div>
     </div>
   </div>
 </details>
 
 <details>
-  <summary>社内展開 — 自分のツールからチームの事例へ<span class="meta">他チームが改善事例として共有</span></summary>
+  <summary>社内での共有<span class="meta">他チームが改善事例として共有</span></summary>
   <div class="det">
-    <p>つくって使うことと、<strong>組織に受け入れられること</strong>は別の問題です。
-      このエージェントは私が宣伝したのではなく、<strong>他のチームが社内の改善事例として紹介</strong>したことで広まりました。</p>
+    <p>
+      <strong>他のチームが社内の改善事例として紹介</strong>したことで知られるようになりました。</p>
     <figure class="shot"><img src="../assets/img/tc-share.jpg" alt="社内の#generalチャンネルで「業務改善事例」として共有されたRegression TC Creator。60件以上のリアクションが付いた。（共有者の情報は匿名化）" loading="lazy"><figcaption>社内の#generalチャンネルで「業務改善事例」として共有されたRegression TC Creator。60件以上のリアクションが付いた。（共有者の情報は匿名化）</figcaption></figure>
-    <h4 class="h">展開を見据えてつくったもの</h4>
+    <h4 class="h">他の人も使えるように用意したもの</h4>
     <ul>
-      <li><strong>1行で呼び出し</strong> — 設定やフラグなしでデフォルトのシートに記録されるよう初期値を決めた</li>
-      <li><strong>結果が目に見えるように</strong> — オレンジ色の行、チケットのコメント、フィールドの連携。
-        「実行したけど何が変わったか分からない」とならないように</li>
-      <li><strong>利用ガイドを同梱</strong> — できること・基本的な使い方・オプションを社内ドキュメントとして一緒に配布</li>
+      <li><strong>1行で呼び出し</strong>：設定やフラグなしでデフォルトのシートに記録されるよう初期値を決めた</li>
+      <li><strong>結果が目に見えるように</strong>：オレンジ色の行、チケットのコメント、フィールドの連携。
+        実行後に何が変わったかをすぐ確認できる</li>
+      <li><strong>利用ガイド</strong>：できること・基本的な使い方・オプションを社内ドキュメントとして一緒に配布</li>
     </ul>
     <div class="note">
-      <b>その後 — ツールからナレッジベースへ</b> — 現在はこのエージェントを使っていません。
+      <b>現在</b>：今はこのエージェントを使っていません。
       チケット1件のRoot Causeだけを見るやり方から、<a href="vault.html">QA Vault（CASE-01）</a>に蓄積された仕様・イシュー・インサイト全体を根拠に
-      回帰テストケースを書くやり方へ移行しました。レビューも目印から関門に変わり、AIが書いたテストケースは下書き → レビュー → 作成を経ます。
+      回帰テストケースを書くやり方に変えました。AIが書いたテストケースは下書き → レビュー → 作成を経ます。
     </div>
     <div class="why"><b>振り返って</b>
-      良いツールをつくることより、<strong>他の人に使ってもらうことのほうがはるかに難しい</strong>ということを、
-      テストランナーとこのエージェントで繰り返し学びました。
-      だから今は、ツールをつくるときに<strong>利用ガイドと最初の実行体験を同じ作業として</strong>扱っています。</div>
+      ツールをつくることより、<strong>他の人に使ってもらうことのほうが難しい</strong>ということを、
+      テストランナーとこのエージェントをつくりながら学びました。
+      そのため、ツールをつくるときは利用ガイドも一緒につくっています。</div>
   </div>
 </details>
 </div><footer><div class="wrap">

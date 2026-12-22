@@ -22,93 +22,93 @@
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-05</span></div>
   <h1>테스트 러너 — 모두가 검증할 수 있는 환경</h1>
-  <p class="lede">전사가 <strong>같은 제품을 만들고 있는데, 그 제품을 검증할 수 있는 사람은 몇 명뿐</strong>이었습니다. 만드는 사람이라면 누구나 자기가 바꾼 것을 직접 확인할 수 있어야 한다고 봤습니다. 그래서 설치도 명령어도 없이 <strong>브라우저만 있으면 검증이 돌아가는 환경</strong>을 만들었고, 설계 · 구현 · 사용자 문서화까지 단독으로 진행했습니다.</p>
+  <p class="lede">전사가 <strong>같은 제품을 만들고 있는데, 그 제품을 검증할 수 있는 사람은 몇 명뿐</strong>이었습니다. 개발자도 자기가 바꾼 것을 직접 확인할 수 있도록, 설치나 명령어 없이 <strong>브라우저에서 테스트를 실행하는 환경</strong>을 만들었습니다. 설계 · 구현 · 사용자 문서까지 혼자 맡았습니다.</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>같은 제품을 함께 만드는데 <strong>품질 확인은 QA를 거쳐야만</strong> 이뤄졌습니다. 스위트는 완성됐지만 터미널·환경 설정을 아는 사람만 돌릴 수 있었습니다.</p></div><div><h5>Action</h5><p>“도구를 모르는 사람이 눌러도 잘못될 수 없다”를 기준으로, 안전한 기본값과 자동 의존성 해결을 갖춘 검증 환경을 만들었습니다.</p></div><div class="r"><h5>Result</h5><p>설치 0단계 · 명령어 0줄로 누구나 돌릴 수 있는 <strong>셀프서비스 환경은 갖췄습니다.</strong> 다만 지금은 주로 QA가 쓰고 있고, <strong>팀 전체로 넓히는 것이 다음 과제</strong>입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 설계 · 구현 · 사용자 문서화 단독</p><ol><li><b>목표를 “도구 하나”가 아니라 “만든 사람 누구나 검증할 수 있는 환경”으로 잡았습니다.</b> <em>— 검증을 QA가 독점하면 품질은 QA 처리량만큼만 좋아집니다.</em></li><li><b>선행 의존은 사용자가 아니라 러너가 계산하게 했습니다.</b> <em>— 의존 관계를 알아야 쓸 수 있다면 셀프서비스가 아닙니다. 대신 왜 포함됐는지는 🔒로 열어 뒀습니다.</em></li><li><b>재시도 후 통과를 초록이 아니라 “불안정”으로 따로 분류했습니다.</b> <em>— “통과했으니 됐다”로 넘기면 flaky가 영원히 쌓입니다. 판정 기준을 문서가 아니라 도구에 고정했습니다.</em></li><li><b>현재 상태를 있는 그대로 봅니다.</b> <em>— 환경은 갖췄지만 아직 주 사용자는 QA입니다. 전사적으로 테스트의 가치가 충분히 체감되지 않은 상황이라, 도구보다 “왜 돌려야 하는가”를 알리는 일이 남아 있습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>같은 제품을 함께 만드는데 <strong>품질 확인은 QA를 거쳐야만</strong> 이뤄졌습니다. 스위트는 완성됐지만 터미널·환경 설정을 아는 사람만 돌릴 수 있었습니다.</p></div><div><h5>Action</h5><p>도구를 모르는 사람도 문제없이 쓸 수 있도록, 기본값을 안전하게 정하고 선행 테스트는 자동으로 선택되게 했습니다.</p></div><div class="r"><h5>Result</h5><p>설치 0단계 · 명령어 0줄로 누구나 돌릴 수 있는 <strong>셀프서비스 환경은 갖췄습니다.</strong> 다만 지금은 주로 QA가 쓰고 있고, <strong>팀 전체로 넓히는 것이 다음 과제</strong>입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 설계 · 구현 · 사용자 문서화 단독</p><ol><li><b>QA가 아니어도 테스트를 돌릴 수 있게 하는 것이 목표였습니다.</b> <em>QA만 검증할 수 있으면 QA 일정에 따라 확인이 늦어집니다.</em></li><li><b>선행 테스트는 러너가 자동으로 선택하게 했습니다.</b> <em>사용자가 의존 관계를 몰라도 됩니다. 왜 포함됐는지는 🔒 표시에서 볼 수 있습니다.</em></li><li><b>재시도해서 통과한 테스트는 “불안정”으로 따로 분류했습니다.</b> <em>통과로 넘기면 flaky가 계속 쌓이기 때문입니다.</em></li><li><b>아직 주로 QA가 쓰고 있습니다.</b> <em>개발자가 직접 테스트를 돌려 볼 이유를 알리는 일이 남아 있습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <div class="note" style="margin-bottom:18px">
-  <b>제가 만들고 싶었던 것</b> — 전사가 하나의 제품을 만들고 있다면
-  <strong>만드는 사람 누구나 자기가 바꾼 것을 확인할 수 있어야</strong> 하고,
+  <b>만든 이유</b>: 제품을 만드는 사람이라면
+  <strong>누구나 자기가 바꾼 것을 확인할 수 있어야</strong> 하고,
   QA가 할 일은 그 확인을 <strong>가능하게 만드는 것</strong>이라고 봤습니다.
-  검증을 QA가 독점하면 품질은 QA의 처리량만큼만 좋아지지만,
-  검증할 수 있는 사람이 늘면 <strong>품질이 팀 전체의 일</strong>이 됩니다.
+  QA만 검증할 수 있으면 QA 일정에 따라 확인이 늦어지지만,
+  검증할 수 있는 사람이 늘면 <strong>문제를 더 일찍 찾을 수</strong> 있습니다.
   <br><br>
-  제 목표는 도구 하나가 아니라 <strong>그런 검증 환경을 구축하는 것</strong>이었고,
-  <strong>이 러너는 그 일환으로 만들었습니다.</strong>
+  그래서 QA가 아니어도 쓸 수 있는
+  <strong>테스트 러너를 만들었습니다.</strong>
 </div>
 <div class="note warn" style="margin-bottom:20px">
-  <b>환경은 도구 하나로 만들어지지 않습니다</b> — 누구나 검증하려면 세 가지가 함께 있어야 했습니다.<br>
-  · <strong>실행</strong> — 설치·명령어 없이 돌릴 수 있는가 <span class="nb">(이 러너)</span><br>
-  · <strong>해석</strong> — 결과를 보고 스스로 판단할 수 있는가 <span class="nb">(리포트 설계 · 아래)</span><br>
-  · <strong>축적</strong> — 결과가 이력으로 남아 다음 판단의 근거가 되는가
+  <b>필요한 세 가지</b>: 누구나 검증하려면 다음 세 가지가 필요했습니다.<br>
+  · <strong>실행</strong>: 설치·명령어 없이 돌릴 수 있는가 <span class="nb">(이 러너)</span><br>
+  · <strong>해석</strong>: 결과를 보고 스스로 판단할 수 있는가 <span class="nb">(리포트 설계 · 아래)</span><br>
+  · <strong>축적</strong>: 결과가 이력으로 남아 다음 판단의 근거가 되는가
     <span class="nb">(<a href="process.html">Test Run 관리 도구</a>)</span>
 </div>
 <details open>
-  <summary>설계 판단 6가지 — 화면에 드러난 결정과 그 이유<span class="meta">실제 운영 중인 화면</span></summary>
+  <summary>설계 판단 6가지<span class="meta">실제 운영 중인 화면</span></summary>
   <div class="det">
-    <h4 class="h">1. 막되, 막는 이유를 함께 준다</h4>
+    <h4 class="h">1. 실행이 막히면 이유를 보여준다</h4>
     <figure class="shot"><img src="assets/img/run-block.jpg" alt="실행이 막힐 때. 막는 데서 끝내지 않고 누가·무엇을·몇 분째 돌리는지 함께 노출한다." loading="lazy"><figcaption>실행이 막힐 때. 막는 데서 끝내지 않고 누가·무엇을·몇 분째 돌리는지 함께 노출한다.</figcaption></figure>
     <p>공유 계정 제약은 없앨 수 없으므로 동시 실행을 차단하되, 차단이 “고장”으로 보이지 않도록
       <strong>누가 · 무엇을 · 몇 분째</strong> 돌리는지를 같은 화면에 노출했습니다.</p>
-    <div class="why"><b>왜 이렇게</b>
-      사용자가 기다릴지 물어볼지를 스스로 판단할 수 있으면 차단은 장애가 아니라 정보가 됩니다.
-      도구에 대한 신뢰는 <strong>되는 기능이 아니라 안 될 때의 설명</strong>에서 갈린다고 봤습니다.</div>
+    <div class="why"><b>이유</b>
+      누가 언제부터 쓰고 있는지 보이면 기다릴지 물어볼지 정할 수 있습니다.
+      이유 없이 막히기만 하면 고장으로 오해하기 쉽습니다.</div>
 
-    <h4 class="h">2. 선행 의존은 사용자가 아니라 러너가 안다</h4>
+    <h4 class="h">2. 선행 테스트는 러너가 선택한다</h4>
     <figure class="shot"><img src="assets/img/run-deps.jpg" alt="프로라벨 1건을 체크하면 16건이 선택된다. 🔒 15건은 러너가 자동으로 채운 선행 테스트다." loading="lazy"><figcaption>프로라벨 1건을 체크하면 16건이 선택된다. 🔒 15건은 러너가 자동으로 채운 선행 테스트다.</figcaption></figure>
-    <p>프로라벨을 검증하려면 모델이 먼저 학습돼 있어야 합니다. 이 의존 관계를 사용자가 알아야 한다면
-      셀프서비스가 아니므로, 러너가 선행 테스트를 자동으로 선택하고 🔒로 표시합니다.
+    <p>프로라벨을 검증하려면 모델이 먼저 학습돼 있어야 합니다. 사용자가 이 의존 관계를 몰라도 되도록
+      러너가 선행 테스트를 자동으로 선택하고 🔒로 표시합니다.
       마우스를 올리면 무엇 때문에 포함됐는지까지 나옵니다. <strong>1건을 체크하면 16건</strong>이 선택됩니다.</p>
-    <div class="why"><b>왜 이렇게</b>
-      자동으로 채우기만 하면 “왜 16건이지?”라는 불신이 생깁니다.
-      <strong>자동화하되 근거를 열어두는</strong> 쪽을 택했습니다.</div>
+    <div class="why"><b>이유</b>
+      자동으로 채우기만 하면 왜 16건인지 알 수 없습니다.
+      그래서 <strong>포함된 이유도 함께</strong> 보여줍니다.</div>
 
-    <h4 class="h">3. 예상 시간은 실제 실행 모델을 반영한다</h4>
+    <h4 class="h">3. 예상 시간은 병렬 실행을 반영한다</h4>
     <div class="shots2"><figure class="shot"><img src="assets/img/run-env.jpg" alt="환경과 언어. 선택을 바꾸면 아래 테스트케이스 목록도 함께 갱신된다." loading="lazy"><figcaption>환경과 언어. 선택을 바꾸면 아래 테스트케이스 목록도 함께 갱신된다.</figcaption></figure><figure class="shot"><img src="assets/img/run-notify.jpg" alt="실행을 걸면 요청자·환경·규모·예상 시간이 채널에 공지되고, 끝나면 같은 스레드에 실제 소요 시간이 달린다." loading="lazy"><figcaption>실행을 걸면 요청자·환경·규모·예상 시간이 채널에 공지되고, 끝나면 같은 스레드에 실제 소요 시간이 달린다.</figcaption></figure></div>
-    <p>선택 건수와 예상 소요 시간을 즉시 계산하되, 단순 합산이 아니라
-      <strong>3-worker 병렬이라는 실제 실행 방식을 반영한 값</strong>을 씁니다.
+    <p>선택 건수와 예상 소요 시간을 바로 보여주고,
+      시간은 <strong>3-worker 병렬 실행을 반영해</strong> 계산합니다.
       환경과 언어를 바꾸면 대상 테스트케이스 목록 자체가 함께 갱신됩니다.</p>
-    <div class="why"><b>왜 이렇게</b>
-      어긋난 예상치는 한 번만 틀려도 다음부터 아무도 보지 않습니다.
-      보여줄 수 없으면 안 보여주는 게 낫고, 보여줄 거면 맞아야 합니다.<br>
+    <div class="why"><b>이유</b>
+      예상 시간이 자주 틀리면 아무도 보지 않게 됩니다.
+      그래서 실제 실행 방식에 맞춰 계산했습니다.<br>
       위 실행에서 <strong>예상 1시간 33분 → 실제 1시간 25분 34초</strong>.</div>
 
-    <h4 class="h">4. 환경이 못 하는 일은 비활성화가 아니라 감춘다</h4>
+    <h4 class="h">4. 쓸 수 없는 옵션은 숨긴다</h4>
     <figure class="shot"><img src="assets/img/run-options.jpg" alt="옵션은 세 개뿐. 기본값 그대로 실행해도 문제가 없도록 설계했다." loading="lazy"><figcaption>옵션은 세 개뿐. 기본값 그대로 실행해도 문제가 없도록 설계했다.</figcaption></figure>
     <p>옵션은 세 개로 줄이고 <strong>기본값 그대로 실행해도 문제가 없도록</strong> 정했습니다.
       화면이 없는 서버에서는 브라우저 창을 띄울 수 없으므로 해당 옵션을 회색 처리하지 않고 <strong>아예 감춥니다</strong>.</p>
-    <div class="why"><b>왜 이렇게</b>
-      고를 수 없는 선택지를 보여주는 것 자체가 혼란입니다.
-      Slack 전송을 opt-in으로 둔 것도 같은 이유로, <strong>부분 실행이 팀 채널을 오염시키지 않게</strong> 하기 위해서입니다.</div>
+    <div class="why"><b>이유</b>
+      고를 수 없는 옵션이 보이면 헷갈립니다.
+      Slack 전송은 기본으로 꺼 두어, <strong>부분 실행 결과가 팀 채널에 섞이지 않게</strong> 했습니다.</div>
 
-    <h4 class="h">5. 실행 세션은 서버에, 브라우저는 뷰어일 뿐</h4>
+    <h4 class="h">5. 실행은 서버에서 한다</h4>
     <div class="shots2"><figure class="shot"><img src="assets/img/run-progress.jpg" alt="진행률은 “끝난 수 / 전체”와 현재 실행 중인 테스트를 함께 보여준다." loading="lazy"><figcaption>진행률은 “끝난 수 / 전체”와 현재 실행 중인 테스트를 함께 보여준다.</figcaption></figure><figure class="shot"><img src="assets/img/run-log.jpg" alt="실행 로그는 실시간으로 스트리밍된다. 어느 테스트의 몇 번째 단계인지가 줄마다 남는다." loading="lazy"><figcaption>실행 로그는 실시간으로 스트리밍된다. 어느 테스트의 몇 번째 단계인지가 줄마다 남는다.</figcaption></figure></div>
     <p>진행률은 <strong>“끝난 수 / 전체”와 현재 테스트</strong>를 함께 보여주고, 실행 로그는 실시간 스트리밍됩니다.
       창을 닫았다 다시 열어도, <strong>다른 사람이 시작한 실행에 접속해도</strong> 로그와 진행률이 그대로 복원됩니다.</p>
-    <div class="why"><b>왜 이렇게</b>
-      학습이 포함되면 실행이 수십 분을 넘깁니다. 그동안 브라우저를 켜 두라고 요구하는 순간 사람들은 다시 안 씁니다.
+    <div class="why"><b>이유</b>
+      학습이 포함되면 실행이 수십 분을 넘깁니다. 그동안 브라우저를 계속 켜 두지 않아도 되게 했습니다.
       <strong>중단하더라도 이미 끝난 테스트의 결과는 보존</strong>됩니다.</div>
 
-    <h4 class="h">6. 결과는 서버가 아니라 내 PC로 떨어진다</h4>
-    <figure class="shot"><img src="assets/img/run-result.jpg" alt="결과 회수 버튼은 실행이 끝나야 나타난다. 서버에서 돌아도 내려받기는 로컬로 떨어진다." loading="lazy"><figcaption>결과 회수 버튼은 실행이 끝나야 나타난다. 서버에서 돌아도 내려받기는 로컬로 떨어진다.</figcaption></figure>
+    <h4 class="h">6. 결과는 내 PC로 내려받는다</h4>
+    <figure class="shot"><img src="assets/img/run-result.jpg" alt="결과 회수 버튼은 실행이 끝나야 나타난다. 서버에서 실행해도 파일은 내 PC에 저장된다." loading="lazy"><figcaption>결과 회수 버튼은 실행이 끝나야 나타난다. 서버에서 실행해도 파일은 내 PC에 저장된다.</figcaption></figure>
     <p>실행이 끝나면 <strong>결과 리포트 열기 · 스크린샷 zip 내려받기</strong> 두 버튼이 나타납니다.
-      서버에서 실행해도 내려받기는 로컬로 떨어지고, 새로고침하거나 나중에 다시 열어도 직전 실행 결과는 계속 회수할 수 있습니다.</p>
-    <div class="why"><b>왜 이렇게</b>
-      결과가 실행한 사람 손에 남지 않으면 <strong>“돌렸다”로 끝나고</strong> 공유·후속 조치로 이어지지 않습니다.
+      서버에서 실행해도 파일은 내 PC에 저장되고, 새로고침하거나 나중에 다시 열어도 직전 실행 결과는 계속 회수할 수 있습니다.</p>
+    <div class="why"><b>이유</b>
+      결과를 파일로 갖고 있어야 공유하거나 후속 조치를 하기 쉽습니다.
       버튼을 실행 중에는 숨긴 것도 <strong>미완성 리포트를 배포하는 사고를 막기</strong> 위해서입니다.</div>
   </div>
 </details>
 
 <details>
-  <summary>리포트 설계 — 통과한 것도 “무엇을 봤는지”를 남긴다<span class="meta">flaky를 별도 상태로</span></summary>
+  <summary>리포트 설계<span class="meta">flaky를 별도 상태로</span></summary>
   <div class="det">
-    <p>자동화의 결과물이 <strong>PASS/FAIL 숫자로만 끝나면, 사람은 그 숫자를 검증할 방법이 없습니다.</strong></p>
+    <p>결과가 <strong>PASS/FAIL 숫자뿐이면 무엇을 확인했는지 알 수 없습니다.</strong></p>
     <div class="shots2"><figure class="shot"><img src="assets/img/run-report1.jpg" alt="리포트 상단 요약. 네 상태의 합이 전체 건수와 일치한다." loading="lazy"><figcaption>리포트 상단 요약. 네 상태의 합이 전체 건수와 일치한다.</figcaption></figure><figure class="shot"><img src="assets/img/run-report2.jpg" alt="검증 포인트를 펼친 모습. 줄 끝의 “화면”을 누르면 그 시점 스크린샷이 열린다." loading="lazy"><figcaption>검증 포인트를 펼친 모습. 줄 끝의 “화면”을 누르면 그 시점 스크린샷이 열린다.</figcaption></figure></div>
     <p>각 테스트의 <strong>검증 포인트</strong>를 펼치면 무엇을 어떤 순서로 확인했는지가 나오고,
       줄 끝의 “화면”을 누르면 그 시점 스크린샷이 열립니다. <strong>통과한 테스트에도 동일하게 붙습니다.</strong></p>
     <div class="note">
       실패 항목은 <strong>그 시점 화면이 리포트 파일 안에</strong> 들어 있습니다.
-      링크나 별도 첨부 없이 리포트 하나만 전달해도 상대가 그대로 볼 수 있습니다 —
-      개발자에게 재현 요청을 넘길 때의 <strong>왕복을 줄이기 위한 설계</strong>입니다.
+      링크나 별도 첨부 없이 리포트 하나만 전달해도 상대가 그대로 볼 수 있어,
+      개발자에게 재현을 요청할 때 <strong>다시 묻는 일이 줄어듭니다</strong>.
     </div>
     <h4 class="h">상태를 네 가지로 분리한 이유</h4>
     <div class="tw"><table>
@@ -121,29 +121,29 @@
       </tbody>
     </table></div>
     <div class="why"><b>왜 네 가지로 나눴나</b>
-      “재시도해서 통과했으니 통과”로 넘기면 <strong>flaky가 영원히 쌓입니다.</strong>
-      불안정을 별도 상태로 분리해, flaky를 운이 아니라 원인 있는 결함으로 다루는 기준을
-      <strong>도구 차원에서 고정</strong>했습니다.</div>
+      재시도해서 통과한 것을 그냥 넘기면 <strong>flaky가 계속 쌓입니다.</strong>
+      그래서 불안정을 별도 상태로 나눠
+      <strong>원인을 확인하도록</strong> 했습니다.</div>
   </div>
 </details>
 
 <details>
-  <summary>도구와 함께 만든 사용자 문서 · 결과<span class="meta">배포만으로는 아무도 쓰지 않는다</span></summary>
+  <summary>도구와 함께 만든 사용자 문서 · 결과<span class="meta">사용 가이드 · Before/After</span></summary>
   <div class="det">
     <p>화면 순서를 그대로 따라가는 가이드를 <strong>도구와 함께</strong> 작성했습니다.</p>
     <ul>
-      <li><strong>사용자의 언어로 쓴다</strong> — “헤드리스”, “동시성 락” 대신
+      <li><strong>사용자의 언어로 쓴다</strong>: “헤드리스”, “동시성 락” 대신
         <em>“창 띄우기”</em>, <em>“지금 다른 실행이 진행 중입니다”</em></li>
-      <li><strong>막히는 화면을 미리 설명한다</strong> — 실행이 차단되는 화면을 스크린샷과 함께 보여주고
+      <li><strong>막히는 화면을 미리 설명한다</strong>: 실행이 차단되는 화면을 스크린샷과 함께 보여주고
         <em>“이건 고장이 아닙니다”</em>라고 먼저 말해 문의 자체를 줄임</li>
-      <li><strong>문의가 들어올 지점을 먼저 답한다</strong> — 실패가 많이 날 때 / 예상보다 오래 걸릴 때 /
-        리포트가 안 열릴 때를 트러블슈팅 섹션으로 선제 정리</li>
-      <li><strong>문서를 화면에 종속시킨다</strong> — 실제 화면 캡처를 그대로 담고,
+      <li><strong>문의가 들어올 지점을 먼저 답한다</strong>: 실패가 많이 날 때 / 예상보다 오래 걸릴 때 /
+        리포트가 안 열릴 때를 트러블슈팅 섹션에 미리 정리</li>
+      <li><strong>화면과 문서를 함께 갱신한다</strong>: 실제 화면 캡처를 그대로 담고,
         화면이 바뀌면 문서도 함께 갱신하는 것을 전제로 구성</li>
     </ul>
     <div class="note warn">
-      <b>이 문서 자체가 산출물입니다.</b> 도구를 만든 사람이 문서까지 책임지지 않으면
-      결국 문의가 다시 그 사람에게 돌아오고, <strong>병목은 형태만 바꿔 유지</strong>됩니다.
+      <b>문서를 쓴 이유</b>: 사용 문서가 없으면
+      문의가 도구를 만든 사람에게 계속 몰리게 됩니다.
     </div>
     <h4 class="h">결과</h4>
     <div class="tw"><table>
@@ -158,17 +158,17 @@
       </tbody>
     </table></div>
     <div class="note">
-      <b>이 작업에서 보여준 방식</b><br>
-      · <strong>검증을 나눠 갖는 구조를 만든다</strong> — 품질 책임을 QA에 몰아두지 않고, 만든 사람이 직접 확인하게<br>
-      · <strong>자동화는 돌아가는 순간이 아니라, 남이 쓸 수 있을 때 끝난다</strong> — 실행 UI와 사용자 문서를 자동화의 일부로 봄<br>
-      · <strong>막을 땐 이유를 함께 준다</strong> — 없앨 수 없는 제약이라면 최소한 판단할 정보를 준다<br>
-      · <strong>도메인 지식이 필요한 부분은 도구가 대신 계산한다</strong> — 선행 의존, 병렬 소요 시간<br>
-      · <strong>기준을 문서가 아니라 도구에 고정한다</strong> — 불안정 상태 분리로 flaky 판정 기준을 강제
+      <b>이 작업에서 지킨 것</b><br>
+      · <strong>누구나 검증할 수 있게 한다</strong>: 바꾼 사람이 직접 확인하게<br>
+      · <strong>다른 사람이 쓸 수 있게 만든다</strong>: 실행 UI와 사용자 문서까지 작업에 포함<br>
+      · <strong>막을 때는 이유를 보여준다</strong>: 누가 무엇을 돌리고 있는지 표시<br>
+      · <strong>도메인 지식이 필요한 부분은 도구가 대신 계산한다</strong>: 선행 의존, 병렬 소요 시간<br>
+      · <strong>판정 기준을 도구에 넣는다</strong>: 재시도 후 통과는 자동으로 불안정으로 분류
     </div>
     <div class="note warn">
-      <b>솔직한 현재 상태와 다음 과제</b> — 누구나 돌릴 수 있는 환경을 만드는 것까지는 했지만, <strong>실제로 쓰게 만드는 것은 아직</strong>입니다.
-      지금 러너의 주 사용자는 QA이고, 전사적으로는 테스트의 중요성이 아직 충분히 인식되지 않았습니다.
-      도구를 더 다듬기보다, 개발자가 “내 변경을 직접 확인해 볼 이유”를 체감하게 만드는 것이 다음 과제입니다.
+      <b>현재 상태와 다음 과제</b>: 누구나 돌릴 수 있는 환경은 만들었지만, <strong>아직 널리 쓰이지는 않습니다</strong>.
+      지금은 주로 QA가 쓰고 있습니다.
+      개발자가 자기 변경을 직접 확인하는 데 쓰도록 알리는 것이 다음 과제입니다.
     </div>
   </div>
 </details>

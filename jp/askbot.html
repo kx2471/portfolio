@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slack質問Agent — 誰でも根拠付きで聞ける · キム・サンオク</title>
+<title>Slack質問Agent — 根拠リンク付きで答えるボット · キム・サンオク</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="description" content="QAナレッジベースを根拠に、開発・企画の誰もがSlackで仕様を質問できるようにした読み取り専用のClaude質問エージェントの構築記録。">
 <link rel="alternate" hreflang="ko" href="../askbot.html">
@@ -23,12 +23,12 @@
 </div></nav>
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-02</span></div>
-  <h1>Slack質問Agent — 誰でも根拠付きで聞ける</h1>
+  <h1>Slack質問Agent — 根拠リンク付きで答えるボット</h1>
   <p class="lede"><a href="vault.html">QAナレッジ管理システム（CASE-01）</a>に蓄積された仕様・イシュー・企画を根拠に、
     開発者でも企画担当でも<strong>Slackでメンションするだけで質問し、スレッドで回答を受け取れる</strong>Claudeベースの質問エージェントです。
     <strong>回答には必ず元資料のリンクが付き、資料になければ「わからない」と答えます。</strong></p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>ナレッジを一か所に集めても、Obsidian・Gitを使うQAしか見られなければ、「これの仕様は？」という質問は相変わらずQA一人に集中します。</p></div><div><h5>Action</h5><p>チームがすでにいるSlackに読み取り専用のエージェントを置き、回答形式・権限・「わからない」ルールを設計して、Linuxサーバーで無人運用しました。</p></div><div class="r"><h5>Result</h5><p>誰でもメンション一行で約15秒以内に根拠リンク付きの回答を受け取れ、毎朝チームチャンネルに新規バグ・企画変更・確定仕様が届きます。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 単独で設計・実装・サーバーデプロイ・運用</p><ol><li><b>回答形式を固定し、資料になければ「わからない」と答えるようにしました。</b> <em>— もっともらしい回答が一度でも間違えば、チームは二度とボットを使いません。</em></li><li><b>読み取り専用にし、参照スクリプト一つだけを許可しました。</b> <em>— 誰でも話しかけられるボットでは、権限がそのまま事故の範囲になります。</em></li><li><b>QAが答えていた質問を、チームが自分で確認できるようにすることを目標にしました。</b> <em>— ナレッジを集めてもQAしか見られなければ、質問はQA一人に集中し続けます。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>ナレッジを一か所に集めても、Obsidian・Gitを使うQAしか見られなければ、「これの仕様は？」という質問は相変わらずQA一人に集中します。</p></div><div><h5>Action</h5><p>チームがすでにいるSlackに読み取り専用のエージェントを置き、回答形式・権限・「わからない」ルールを設計して、Linuxサーバーで無人運用しました。</p></div><div class="r"><h5>Result</h5><p>誰でもメンション一行で約15秒以内に根拠リンク付きの回答を受け取れ、毎朝チームチャンネルに新規バグ・企画変更・確定仕様が届きます。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 単独で設計・実装・サーバーデプロイ・運用</p><ol><li><b>回答形式を固定し、資料になければ「わからない」と答えるようにしました。</b><em>誤った回答が混ざると、チームがボットを信じて使えません。</em></li><li><b>読み取り専用にし、参照スクリプト一つだけを許可しました。</b><em>誰でも使えるボットなので、権限が広いと事故も大きくなります。</em></li><li><b>QAが答えていた質問を、チームが自分で確認できるようにすることが目標でした。</b><em>ナレッジを集めてもQAしか見られなければ、質問はQA一人に集中し続けます。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
   <summary>実際の動作 · 流れ<span class="meta">メンション → 参照 → スレッドで回答</span></summary>
   <div class="det">
@@ -44,15 +44,15 @@
       <strong>Figmaのデザイン案の位置と仕様カードを根拠に</strong>答えつつ、コメントに残る「ポップアップを閉じるに変更」が実際の中断を意味するかは
       <code>❓ 未確認</code>とし、<strong>企画に確認するよう次のアクション</strong>を示しています。</p>
     <div class="why"><b>なぜSlackか</b>
-      <strong>ユーザーがすでに使っているツールの中で動かなければ使われません。</strong>開発・企画に新しいツールを開いてもらう代わりに、
-      チームが一日中いるSlackにナレッジを持ち込みました。</div>
+      新しいツールを開く必要があると、あまり使われません。そこで開発・企画が
+      一日中使っているSlackで、すぐ質問できるようにしました。</div>
   </div>
 </details>
 
 <details>
-  <summary>回答の設計 — 信じて使える回答<span class="meta">結論が先 · 根拠リンク · わからなければわからない</span></summary>
+  <summary>回答の設計<span class="meta">結論が先 · 根拠リンク · 未確認の表示</span></summary>
   <div class="det">
-    <h4 class="h">回答形式を固定した</h4>
+    <h4 class="h">回答形式</h4>
     <div class="flow">
       <div class="node ok"><b>① 結論</b><em>✅ 回答 · ⚠️ 注意 · 🔍 資料なし · 🙅 拒否</em></div><div class="arrow">→</div>
       <div class="node"><b>② 要点</b><em>デザイン案 · 仕様 · 履歴</em></div><div class="arrow">→</div>
@@ -60,21 +60,21 @@
       <div class="node git"><b>④ 次のアクション</b><em>誰に何を確認するか</em></div>
     </div>
     <ul>
-      <li><strong>一行目だけ読めばいい</strong> — 結論の絵文字で回答の性質がすぐわかる</li>
-      <li><strong>資料になければ「わからない」</strong> — 🔍で示し、探した場所と聞くべき相手を併せて案内</li>
-      <li><strong>確認されていないものは確認されていないと</strong> — 仕様書にない動作は<code>❓ 未確認</code></li>
-      <li><strong>根拠リンク</strong> — Figmaのデザイン案・仕様ノート・チケットに直接飛んで確認できる</li>
+      <li><strong>一行目に結論</strong>：絵文字で回答の種類を区別</li>
+      <li><strong>資料がないとき</strong>：🔍で示し、探した場所と聞くべき相手を併せて案内</li>
+      <li><strong>確認されていない内容</strong>：仕様書にない動作は<code>❓ 未確認</code></li>
+      <li><strong>根拠リンク</strong>：Figmaのデザイン案・仕様ノート・チケットに直接飛んで確認できる</li>
     </ul>
-    <div class="why"><b>なぜこうしたか</b>
-      <strong>「わからない」と言わせる設計が信頼を生みます。</strong>もっともらしい回答が一度でも間違えば、チームは二度とボットを使いません。
-      根拠リンクと未確認の表示があってこそ、開発・企画が回答を信じてそのまま使えます。</div>
+    <div class="why"><b>理由</b>
+      資料にない内容をつくってしまうと、チームがボットを信じて使えません。
+      根拠リンクと未確認の表示があれば、開発・企画が回答を信じてそのまま使えます。</div>
   </div>
 </details>
 
 <details>
   <summary>権限の設計 — 質問専用のエージェント<span class="meta">最小権限 · 作業依頼は拒否</span></summary>
   <div class="det">
-    <p>誰でも話しかけられるボットなので、<strong>何ができるかより、何をさせないか</strong>を先に決めました。</p>
+    <p>誰でも話しかけられるボットなので、<strong>させないこと</strong>から決めました。</p>
     <div class="grid g2">
       <div class="card"><h3>読み取り専用</h3>
         <p style="margin-bottom:0">ファイル変更・外部への書き込み・コネクタを<strong>すべて遮断</strong>し、参照スクリプト<strong>一つだけ</strong>を許可しました。
@@ -88,14 +88,14 @@
       <div class="card"><h3>軽量モデル</h3>
         <p style="margin-bottom:0">質問への回答は判断より参照と要約が中心なので、<strong>Haiku</strong>を使って約15秒以内に答えるようにしました。</p></div>
     </div>
-    <div class="why"><b>なぜこうしたか</b>
-      権限を広く開ければ便利ですが、誰でも話しかけられるボットでは<strong>権限がそのまま事故の範囲</strong>になります。
-      質問ボットは読み取りのみ、書き込みは人が承認する同期のみ — <strong>役割によって権限を分離</strong>しました。</div>
+    <div class="why"><b>理由</b>
+      誰でも話しかけられるボットなので、権限が広いと事故も大きくなります。
+      そこで質問ボットは読み取りだけにし、書き込みは人が承認する同期だけで行うよう<strong>権限を分離</strong>しました。</div>
   </div>
 </details>
 
 <details>
-  <summary>チームへのデイリーお知らせ<span class="meta">チームに役立つものだけ</span></summary>
+  <summary>チームへのデイリーお知らせ<span class="meta">バグ · 企画変更 · 確定仕様</span></summary>
   <div class="det">
     <p>毎朝の同期が終わると、チームチャンネルに<strong>新規バグ・解決・企画（Figma）変更・新たに確定した仕様</strong>だけを短く投稿します。
       QA内部の情報（承認待ち、TCの空白など）は除きます。</p>
@@ -103,7 +103,7 @@
       <li>バグはチケットのリンクと重大度を付けて一行ずつ</li>
       <li>企画の変更はFigmaで検知した文言の変更を、人が読める文章で</li>
       <li>新たに確定した仕様は<strong>根拠となるチケットと決定者</strong>と一緒に</li>
-      <li>最後に「気になることはボットに聞いてください」— <strong>お知らせが質問につながるように</strong></li>
+      <li>最後に「気になることはボットに聞いてください」という案内を付ける</li>
     </ul>
   </div>
 </details>
@@ -122,7 +122,7 @@
       <li><strong>秘密情報</strong>は環境変数・git除外ファイルにのみ置き、チャットやリポジトリに残さず、CIで漏えいをチェック</li>
       <li>サーバーのログインセッション切れは<strong>長期トークン</strong>で解決</li>
     </ul>
-    <h4 class="h">実装中に直面した問題</h4>
+    <h4 class="h">実装中に起きた問題</h4>
     <div class="grid g2">
       <div class="card"><h3>サーバーでボットがすぐ終了</h3>
         <p>サーバーのPython 3.8にない構文を使っていたため、ボットが起動直後に落ちました。</p>
@@ -132,7 +132,7 @@
         <p style="margin-bottom:0"><strong>→</strong> 実行環境ごとのコマンドをボットが決めてAIに渡し、許可リストに追加。</p></div>
     </div>
     <div class="note">
-      <b>次のステップ</b> — 質問ボットを開発・企画チャンネルに拡大し、<strong>利用指標（質問数・質問者数）</strong>を追跡して、
+      <b>次のステップ</b>：質問ボットを開発・企画チャンネルに拡大し、<strong>利用指標（質問数・質問者数）</strong>を追跡して、
       実際にQAへの質問が減ったかを測定します。<span class="nb">（<a href="index.html#direction">目指す方向</a>）</span>
     </div>
   </div>

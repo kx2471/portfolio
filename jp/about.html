@@ -150,13 +150,13 @@
 
   <section class="section" id="lessons" aria-labelledby="lessons-h">
     <div class="wrap">
-      <div class="co-head"><h2 id="lessons-h">失敗から直したこと</h2><p class="sec-p">原因を証拠で確定し、同じ失敗が仕組み上繰り返されないように直した記録です。</p></div>
+      <div class="co-head"><h2 id="lessons-h">失敗から直したこと</h2><p class="sec-p">原因を確認し、同じ問題が再発しないように直した記録です。</p></div>
       <ul class="rows12">
-          <li><div class="r-a"><h3>通過したテストが犯人だった</h3></div><div class="r-b"><p>6分の学習が26秒で通過したため、判定根拠を画面のトーストからサーバーのデータに移しました。</p><div class="r-links"><a href="automation.html">CASE-04</a></div></div></li>
+          <li><div class="r-a"><h3>誤って通過したテスト</h3></div><div class="r-b"><p>6分の学習が26秒で通過したため、判定根拠を画面のトーストからサーバーのデータに移しました。</p><div class="r-links"><a href="automation.html">CASE-04</a></div></div></li>
           <li><div class="r-a"><h3>原因がわからないままつくった回避策</h3></div><div class="r-b"><p>セッションがデバイス単位だと突き止めてworkerごとにUAを分け、回避策は廃棄しました。</p><div class="r-links"><a href="automation.html">CASE-04</a></div></div></li>
-          <li><div class="r-a"><h3>静かに失敗した無人同期</h3></div><div class="r-b"><p>終了コードの伝達と失敗マーカーを入れ、再ログイン後15分以内に自動で再実行されるようにしました。</p><div class="r-links"><a href="vault.html">CASE-01</a></div></div></li>
-          <li><div class="r-a"><h3>同じ言葉、違う範囲</h3></div><div class="r-b"><p>用語が曖昧なら測定の前に範囲を確認するよう、手順とエージェントのルールに組み込みました。</p><div class="r-links"><a href="vault.html">CASE-01</a></div></div></li>
-          <li><div class="r-a"><h3>インシデントを仕組みに戻す</h3></div><div class="r-b"><p>未検証ビルドのデプロイ後、ビルド番号基準のデプロイゲートとQAのNO-GO差し止め権をつくりました。</p><div class="r-links"><a href="process.html">CASE-03</a></div></div></li>
+          <li><div class="r-a"><h3>失敗に気づけなかった無人同期</h3></div><div class="r-b"><p>終了コードの伝達と失敗マーカーを入れ、再ログイン後15分以内に自動で再実行されるようにしました。</p><div class="r-links"><a href="vault.html">CASE-01</a></div></div></li>
+          <li><div class="r-a"><h3>用語を誤って解釈した測定</h3></div><div class="r-b"><p>用語が曖昧なら測定の前に範囲を確認するよう、手順とエージェントのルールに組み込みました。</p><div class="r-links"><a href="vault.html">CASE-01</a></div></div></li>
+          <li><div class="r-a"><h3>未検証ビルドのデプロイ事故</h3></div><div class="r-b"><p>事故のあと、ビルド番号基準のデプロイゲートとQAのNO-GO差し止め権をつくりました。</p><div class="r-links"><a href="process.html">CASE-03</a></div></div></li>
       </ul>
     </div>
   </section>

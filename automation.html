@@ -24,7 +24,7 @@
   <h1>Playwright 기반 자동화 구축</h1>
   <p class="lede">데이터셋 업로드부터 7종 AI 모델 학습·배포까지, 비전 AI 학습 플랫폼의 전체 파이프라인을 Playwright로 자동 검증하는 회귀 시스템을 <strong>1인으로 설계·구축·운영</strong>하고 있습니다.</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>릴리스마다 수동으로 3일 걸리던 회귀 검증. 실서버 · 단일 공유 계정 · 30분~3시간짜리 학습이라는 제약까지 걸려 있었습니다.</p></div><div><h5>Action</h5><p>제약을 먼저 정의하고, 테스트가 서로를 깨뜨리지 않는 구조를 설계했습니다.</p></div><div class="r"><h5>Result</h5><p>명령 한 줄 무인 실행 + Slack 자동 보고, 회차당 5시간 이내. 자동화 TC가 250 → 1,000건 이상으로 늘어나는 동안 아키텍처는 다시 쓰지 않았고, 개발 캔버스 커버리지는 80%입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 1인 설계 · 구축 · 운영</p><ol><li><b>테스트를 짜기 전에, 이 제품이 자동화에 허용하지 않는 제약 5가지부터 정의했습니다.</b> <em>— 실서버 · 단일 계정 · 고비용 학습을 무시하고 짜면 스위트가 커질수록 서로를 깨뜨립니다.</em></li><li><b>화면이 아니라 데이터를 단언하도록 판정 기준을 바꿨습니다.</b> <em>— 6분짜리 학습이 26초 만에 “완료”로 통과한 사례에서, 토스트 기준 판정이 false PASS를 낸다는 걸 확인했기 때문입니다.</em></li><li><b>“계정당 단일 세션”이라는 그럴듯한 가설에서 멈추지 않았습니다.</b> <em>— 수동은 되는데 자동화만 안 되는 모순을 실험으로 파고들어 세션이 기기 단위임을 밝혔고, 병렬 1 → 3 worker를 복구했습니다.</em></li><li><b>이미 만든 탭 orchestration 구조를 폐기했습니다.</b> <em>— 원인을 찾고 나니 그 구조는 우회책이자 단일 실패점이었습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>릴리스마다 수동으로 3일 걸리던 회귀 검증. 실서버 · 단일 공유 계정 · 30분~3시간짜리 학습이라는 제약까지 걸려 있었습니다.</p></div><div><h5>Action</h5><p>제약을 먼저 정리하고, 테스트끼리 영향을 주지 않게 구조를 설계했습니다.</p></div><div class="r"><h5>Result</h5><p>명령 한 줄 무인 실행 + Slack 자동 보고, 회차당 5시간 이내. 자동화 TC가 250 → 1,000건 이상으로 늘어나는 동안 아키텍처는 다시 쓰지 않았고, 개발 캔버스 커버리지는 80%입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 1인 설계 · 구축 · 운영</p><ol><li><b>테스트를 짜기 전에, 자동화를 어렵게 하는 제약 5가지를 먼저 정리했습니다.</b> <em>실서버 · 단일 계정 · 고비용 학습을 고려하지 않으면 스위트가 커질수록 테스트끼리 영향을 줍니다.</em></li><li><b>판정 기준을 화면 표시에서 데이터로 바꿨습니다.</b> <em>6분짜리 학습이 26초 만에 “완료”로 통과한 사례에서, 토스트 기준 판정이 false PASS를 낸다는 걸 확인했기 때문입니다.</em></li><li><b>병렬 실행이 막힌 원인을 찾아 1 → 3 worker로 복구했습니다.</b> <em>처음에는 계정당 세션이 하나라고 봤지만, 수동으로는 동시 로그인이 됐습니다. 실험해 보니 세션은 기기 단위였습니다.</em></li><li><b>이미 만든 탭 orchestration 구조를 폐기했습니다.</b> <em>원인을 찾고 나니 필요 없는 우회책이었고, 단일 실패점이기도 했습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <figure class="demo" style="margin-bottom:22px">
   <video src="assets/video/runner-demo.mp4" poster="assets/video/runner-poster.jpg"
          autoplay loop muted playsinline preload="metadata"
@@ -36,45 +36,45 @@
 </figure>
 
 <details open>
-  <summary>먼저 제약을 정의했다 — 아키텍처의 모든 결정이 여기서 나왔습니다<span class="meta">5가지 제약</span></summary>
+  <summary>자동화 전에 정리한 제약<span class="meta">5가지 제약</span></summary>
   <div class="det">
-    <p>테스트를 짜기 전에 <strong>이 제품이 자동화에 무엇을 허용하지 않는지</strong>부터 정리했습니다.</p>
+    <p>테스트를 짜기 전에 <strong>자동화를 어렵게 하는 조건</strong>부터 정리했고, 구조도 여기에 맞춰 정했습니다.</p>
     <div class="tw"><table>
-      <thead><tr><th style="width:190px">제약</th><th>그래서 무엇이 어려워지는가</th><th>설계로 답한 방식</th></tr></thead>
+      <thead><tr><th style="width:190px">제약</th><th>그래서 무엇이 어려워지는가</th><th>해결 방식</th></tr></thead>
       <tbody>
         <tr><td><strong>산출물의 소속</strong><br><span class="before">모든 노드는 자기 프로젝트 안에서만 유효</span></td>
             <td class="before">고정 프로젝트를 재사용하면 실행할 때마다 노드가 쌓여 결국 깨진다</td>
             <td class="after">테스트마다 <strong>전용 프로젝트 생성 → 종료 시 삭제</strong>를 공용 헬퍼로 강제</td></tr>
         <tr><td><strong>실서버 대상</strong><br><span class="before">목(mock) 없이 3개 실환경</span></td>
             <td class="before">실패를 임의로 만들 수 없고, 서버 상태가 결과에 개입한다</td>
-            <td class="after">서버 정책을 <strong>실험으로 규명</strong>해 전제로 삼고, 장애는 요청 차단·주입으로 재현</td></tr>
+            <td class="after">서버 정책을 <strong>실험으로 확인</strong>해 전제로 삼고, 장애는 요청 차단·주입으로 재현</td></tr>
         <tr><td><strong>단일 공유 계정 + SSO</strong></td>
             <td class="before">동시 로그인이 앞 세션을 끊어 병렬 실행이 성립하지 않는다</td>
-            <td class="after">세션 단위가 계정이 아니라 <strong>기기(User-Agent)</strong>임을 규명 → worker별 UA 분리</td></tr>
+            <td class="after">세션 단위가 계정이 아니라 <strong>기기(User-Agent)</strong>임을 확인 → worker별 UA 분리</td></tr>
         <tr><td><strong>고비용 작업</strong><br><span class="before">모델 학습 30분~3시간</span></td>
             <td class="before">소비 테스트마다 재학습하면 스위트를 운영할 수 없다</td>
-            <td class="after">학습 결과를 <strong>픽스처에 기록해 재사용</strong> — 타입당 1회로 고정</td></tr>
+            <td class="after">학습 결과를 <strong>픽스처에 기록해 재사용</strong>: 타입당 1회로 고정</td></tr>
         <tr><td><strong>비동기 장기 작업</strong><br><span class="before">완료 신호가 일시적 UI</span></td>
             <td class="before">토스트를 기준으로 삼으면 부하 시 <strong>false PASS</strong>가 난다</td>
             <td class="after">노드 상태 · 다운로드 파일 · <strong>요청 페이로드</strong>를 판정 근거로</td></tr>
       </tbody>
     </table></div>
     <div class="note">
-      <b>화면이 아니라 데이터를 단언한다</b> — 리포트 검증은 화면 표시만 보지 않고
+      <b>데이터로 판정</b>: 리포트를 검증할 때는 화면 표시와 함께
       <strong>다운로드한 zip을 파싱해 서버 원본 값과 대조</strong>합니다.
       이미지 수 · 모델 사이즈 · Threshold가 <strong>UI · 파일 · 요청 페이로드</strong> 세 곳에서 일치하는지 확인합니다.
-      “떠 보이는 것”과 <strong>“실제로 된 것”</strong>을 구분하는 것이 판정 기준입니다.
+      화면에 표시됐더라도 <strong>실제 데이터가 맞아야</strong> 통과로 봅니다.
     </div>
   </div>
 </details>
 
 <details>
-  <summary>병렬 실행 — 단일 계정 실서버에서 성립시키기<span class="meta">핵심 난제</span></summary>
+  <summary>단일 계정 실서버에서 병렬 실행하기<span class="meta">3 worker</span></summary>
   <div class="det">
     <div class="grid g3">
       <div class="card"><h3>worker별 User-Agent 분리</h3>
         <p>SSO가 “같은 UA 동시 로그인 = 같은 기기 재로그인”으로 앞 세션을 끊는 것을
-          <strong>실험으로 규명</strong>하고, worker마다 UA 토큰을 부여해 <strong>3-worker 동시 로그인</strong> 성립.</p></div>
+          <strong>실험으로 확인</strong>하고, worker마다 UA 토큰을 부여해 <strong>3-worker 동시 로그인</strong> 성립.</p></div>
       <div class="card"><h3>파일 내 병렬</h3>
         <p>단일 직렬 전처리 스위트를 3그룹으로 분할, 각 그룹이 전용 프로젝트를 갖고 worker에 분산.<br>
           <strong>19.3분 → 11.8분 (-39%)</strong></p></div>
@@ -82,14 +82,14 @@
         <p>서버 <strong>동시 작업 상한(3)</strong>에 맞춰 worker 수와 대기 정책을 정합,
           완료 대기 한도를 “최장 학습 잔여 + 여유”로 산정해 큐 대기 오탐 제거.</p></div>
     </div>
-    <div class="why"><b>버린 것도 기록합니다</b>
+    <div class="why"><b>폐기한 구조</b>
       세션 문제 우회용으로 만들었던 탭 orchestration 구조는 <strong>단일 실패점이므로 폐기</strong>했습니다.
-      더 단순한 정답이 나오면 이미 만든 것도 버립니다.</div>
+      UA를 나누는 더 단순한 방법을 찾아 필요가 없어졌습니다.</div>
   </div>
 </details>
 
 <details>
-  <summary>트러블슈팅 — 증거로 원인을 확정한 5건<span class="meta">추측으로 고친 것은 없습니다</span></summary>
+  <summary>트러블슈팅 5건<span class="meta">원인과 조치</span></summary>
   <div class="det">
     <div class="grid g2">
       <div class="card"><h3>CASE 1 — 로그인은 됐는데 로그인 화면으로 돌아온다</h3>
@@ -97,58 +97,57 @@
           단계별 URL 진단으로 확정. 이동을 금지하고 자동 도달만 대기하도록 변경,
           신/구 로그인 방식을 자동 분기해 <strong>3개 환경이 한 헬퍼를 공유</strong>.</p></div>
       <div class="card"><h3>CASE 2 — “수동은 되는데 왜 자동화만 안 되지?”</h3>
-        <p>“계정당 단일 세션”이라는 그럴듯한 가설에 머물지 않고 <strong>모순을 실험으로 파고들어</strong>,
-          세션이 계정이 아니라 기기 단위임을 규명. cloud 병렬 <strong>1 → 3 worker 복구</strong>.</p></div>
+        <p>처음에는 계정당 세션이 하나라고 봤지만, 수동으로는 되는 이유를 <strong>실험으로 확인</strong>해
+          세션이 기기 단위임을 알아냈습니다. cloud 병렬 <strong>1 → 3 worker 복구</strong>.</p></div>
       <div class="card"><h3>CASE 3 — 6분짜리 학습이 26초 만에 “완료”</h3>
-        <p><strong>통과한 TC가 범인</strong>인 케이스. 리포트 타임라인 재구성 + DOM 스냅샷으로
+        <p><strong>TC가 잘못 통과한</strong> 사례. 리포트 타임라인 재구성 + DOM 스냅샷으로
           준비 구간이 부하에서 길어져 완료 판정을 오판함을 확인. 진행 토스트를 판정에 추가해 전 구간 보호.</p></div>
       <div class="card"><h3>CASE 4 — 캔버스가 하얗게 비는 글리치</h3>
         <p>trace DOM 스냅샷 추적으로 React Flow의 인라인 <code>visibility:hidden</code> 고착을 확인,
           트리거(모달 닫힘 직후 소켓 알림)까지 특정. <strong>단독 재현 스크립트</strong>를 제작해 제품 버그로 리포트.</p></div>
       <div class="card"><h3>CASE 5 — 40초가 모자라서 실패한 검증</h3>
-        <p>“재현 안 되는 flaky”를 전체 테스트의 시작/종료 시각으로 서버 슬롯 점유를 재구성해 규명 —
-          코드 버그가 아니라 <strong>구조적 대기</strong>. flaky를 “운”이 아니라 원인 있는 결함으로 다뤘습니다.</p></div>
+        <p>“재현 안 되는 flaky”를 전체 테스트의 시작/종료 시각으로 서버 슬롯 점유를 재구성해 확인.
+          원인은 코드 버그가 아니라 <strong>서버 슬롯 대기</strong>였습니다.</p></div>
       <div class="card" style="background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)">
         <h3>공통 접근</h3>
         <ul style="margin-bottom:0">
           <li>trace DOM 스냅샷 시점별 추적</li><li>리포트 타임라인 재구성</li>
           <li>요청 페이로드 가로채기</li><li>단독 재현 스크립트 제작</li>
-          <li>가설과 모순되는 사실을 끝까지 파고들기</li>
+          <li>가설과 맞지 않는 사실 재확인</li>
         </ul></div>
     </div>
-    <h4 class="h">판정의 근거를 리포트에 남긴다</h4>
+    <h4 class="h">리포트에 남기는 판정 근거</h4>
     <div class="shots2">
       <figure class="shot"><img src="assets/img/run-report1.jpg" alt="리포트 상단 요약. 네 상태의 합이 전체 건수와 일치한다." loading="lazy"><figcaption>리포트 상단 요약. 네 상태의 합이 전체 건수와 일치한다.</figcaption></figure>
       <figure class="shot"><img src="assets/img/run-report2.jpg" alt="검증 포인트를 펼친 모습. 줄 끝의 “화면”을 누르면 그 시점 스크린샷이 열린다." loading="lazy"><figcaption>검증 포인트를 펼친 모습. 줄 끝의 “화면”을 누르면 그 시점 스크린샷이 열린다.</figcaption></figure>
     </div>
     <div class="note">
-      <b>통과한 것도 “무엇을 봤는지”를 남깁니다</b> — CASE 3처럼 <strong>통과한 TC가 범인</strong>인 경우가 있기 때문에,
-      PASS/FAIL 숫자만으로는 결과를 신뢰할 수 없습니다. 검증 포인트와 그 시점 화면을 함께 남겨
-      <strong>판정 자체를 검증 가능하게</strong> 만들었습니다.
+      <b>통과한 TC의 기록</b>: CASE 3처럼 <strong>TC가 잘못 통과하는</strong> 경우가 있어서
+      PASS/FAIL 숫자만으로는 부족합니다. 통과한 TC에도 검증 포인트와 그 시점 화면을 함께 남겨
+      <strong>판정이 맞는지 다시 확인</strong>할 수 있게 했습니다.
       <span class="nb">(리포트 설계 상세는 <a href="runner.html">CASE-05</a>)</span>
     </div>
   </div>
 </details>
 
 <details>
-  <summary>리포팅과 성과 — 결과가 팀에 도달해야 자동화가 완성된다<span class="meta">커스텀 Slack 리포터 자작</span></summary>
+  <summary>리포팅과 성과<span class="meta">커스텀 Slack 리포터 자작</span></summary>
   <div class="det">
     <div class="shots2">
       <figure class="shot"><img src="assets/img/run-notify.jpg" alt="실행을 걸면 요청자·환경·규모·예상 시간이 채널에 공지되고, 끝나면 같은 스레드에 실제 소요 시간이 달린다." loading="lazy"><figcaption>실행을 걸면 요청자·환경·규모·예상 시간이 채널에 공지되고, 끝나면 같은 스레드에 실제 소요 시간이 달린다.</figcaption></figure>
       <figure class="shot"><img src="assets/img/e2e-slack.jpg" alt="실행이 끝나면 리포터가 결과 카드를 채널에 올린다. PASS/FAIL/FLAKY/SKIP 네 상태와 소요 시간, 검증한 스위트명이 함께 남는다." loading="lazy"><figcaption>실행이 끝나면 리포터가 결과 카드를 채널에 올린다. PASS/FAIL/FLAKY/SKIP 네 상태와 소요 시간, 검증한 스위트명이 함께 남는다.</figcaption></figure>
     </div>
     <div class="note" style="margin-bottom:16px">
-      <b>예상과 실제가 맞는다</b> — 위 실행은 <strong>예상 1시간 33분 → 실제 1시간 25분 34초</strong>입니다.
-      단순 합산이 아니라 <strong>3-worker 병렬 실행을 반영해 계산</strong>하기 때문에 나오는 오차 범위입니다.
-      아래 결과 카드의 소요 시간(<strong>1시간 30분 28초</strong>)과 함께 보면
-      스위트가 확장돼도 예측 가능한 시간 안에 끝난다는 것이 드러납니다.
+      <b>예상 시간과 실제 시간</b>: 위 실행은 <strong>예상 1시간 33분 → 실제 1시간 25분 34초</strong>입니다.
+      예상 시간은 <strong>3-worker 병렬 실행을 반영해 계산</strong>합니다.
+      아래 결과 카드의 소요 시간은 <strong>1시간 30분 28초</strong>입니다.
     </div>
     <ul>
-      <li><strong>경량 첨부 설계</strong> — video·trace 제외 zip만 첨부(<strong>수 GB → 1~2MB</strong>),
+      <li><strong>경량 첨부 설계</strong>: video·trace 제외 zip만 첨부(<strong>수 GB → 1~2MB</strong>),
         로컬에는 전체 아티팩트를 실행별 폴더로 보존</li>
-      <li><strong>대화형 실행기</strong> — 명령 한 줄로 테스트명·Slack 전송 여부를 묻고 실행.
-        CI에서는 무질문 자동, 부분 실행이 팀 채널을 오염시키지 않도록 <strong>전송은 opt-in</strong></li>
-      <li><strong>보안</strong> — trace에 평문 기록되는 자격 증명을 인지하고
+      <li><strong>대화형 실행기</strong>: 명령 한 줄로 테스트명·Slack 전송 여부를 묻고 실행.
+        CI에서는 무질문 자동, 부분 실행이 팀 채널에 섞이지 않도록 <strong>전송은 opt-in</strong></li>
+      <li><strong>보안</strong>: trace에 평문 기록되는 자격 증명을 인지하고
         계정 정책·gitignore·첨부 제외로 노출 경로 차단</li>
     </ul>
     <h4 class="h">성과</h4>
@@ -162,14 +161,14 @@
         <tr><td>모델 학습 비용</td><td class="before">소비 테스트마다 재학습</td><td class="after">타입당 1회 · 픽스처 재사용</td></tr>
         <tr><td>스위트 확장</td><td class="before">자동화 TC 250개</td><td class="after"><strong>1,000건 이상</strong>으로 확장 · 아키텍처 무변경</td></tr>
         <tr><td>커버리지</td><td class="before">—</td><td class="after">개발 캔버스 <strong>80%</strong></td></tr>
-        <tr><td>검증의 질문</td><td class="before">기능이 도는가</td><td class="after">+ 결과 품질이 유지되는가 · 고친 것이 유지되는가</td></tr>
+        <tr><td>검증 범위</td><td class="before">기능 동작</td><td class="after">기능 동작 + 모델 결과 품질 · 수정된 결함의 재발 여부</td></tr>
       </tbody>
     </table></div>
     <div class="note">
-      <b>확장 비용을 낮추는 설계</b> — 초기 구축 이후 <strong>모델 성능 비교 · 회귀 테스트</strong> 영역이 더해지며
-      자동화 TC는 250건에서 1,000건 이상으로 네 배 넘게 늘었습니다. 그때 한 일은 구조를 고치는 것이 아니라
-      <strong>기존 구조 위에 스위트를 얹는 것</strong>이었습니다.
-      자동화의 진짜 비용은 처음 만들 때가 아니라 <strong>늘려갈 때</strong> 발생하기 때문에 그 지점을 먼저 설계했습니다.
+      <b>확장 비용을 낮추는 설계</b>: 초기 구축 이후 <strong>모델 성능 비교 · 회귀 테스트</strong> 영역이 더해지며
+      자동화 TC는 250건에서 1,000건 이상으로 늘었습니다. 구조는 고치지 않고
+      <strong>기존 구조에 스위트만 추가</strong>했습니다.
+      TC가 계속 늘어날 것을 생각해 처음부터 추가하기 쉽게 설계했습니다.
     </div>
   </div>
 </details>

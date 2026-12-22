@@ -24,11 +24,11 @@
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-03</span></div>
   <h1>QAプロセスを0から1へ</h1>
-  <p class="lede">課題管理の仕組みがなかった環境に、ワークフロー・Priority基準・Root Causeの記入必須化・デプロイゲート・RC検証手順を自ら設計し、ルールが実際に機能するよう自動化まで組み込みました。</p>
+  <p class="lede">課題管理の仕組みがなかった環境に、ワークフロー・Priority基準・Root Causeの記入必須化・デプロイゲート・RC検証手順を自ら設計し、ルールが守られるようトラッカーの自動化もつくりました。</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>優先度は起票者の主観に任され、不具合の原因は記録されず、未検証のビルドが現場にデプロイされる事故もありました。</p></div><div><h5>Action</h5><p>判断基準を明文化し、守られなければ自動で差し戻すルールをトラッカーに設定しました。</p></div><div class="r"><h5>Result</h5><p>「これ、QAに回していいですか？」がフィールドの条件に置き換わり、デプロイを差し止める権限がQAに明示的に与えられました。その後のリリースは、TC 185件・Pass率97.3%（基準95%）、Urgent・High 0件で判定しました。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · ワークフロー・Priority・RCA・デプロイゲート・RC手順の設計と導入を主導、自動化ルール・QA Requestボット・Test Runツールを実装</p><ol><li><b>未検証ビルドのデプロイ事故を、個人のミスではなく仕組みの空白と捉えました。</b> <em>— バージョンラベルだけでデプロイ対象を確認する限り、同じことは誰がやっても再び起きます。そこで責任追及ではなく、ビルド番号基準のデプロイゲートをつくりました。</em></li><li><b>QAにはNO-GOの差し止め権を、最終的なGOはPMに置きました。</b> <em>— QAがビジネス判断まで抱えると、品質の報告が交渉になります。品質の事実の報告とデプロイの決定を分けました。</em></li><li><b>Root Causeフィールドを必須化する前に、不具合272件を全件分析しました。</b> <em>— 自由記述のRoot Causeの43%が1行だけでした。最初は反発もありましたが、この数字と実際のチケットから抽出した10カテゴリーで説得して必須化しました。今ではこのフィールドがイシュー分析・インサイト導出・バグ予防の入力になっています。</em></li><li><b>ルールをドキュメントではなくトラッカーの自動化に組み込みました。</b> <em>— RCA未記入のまま進めると自動で差し戻します。人の注意に頼るルールは、忙しいときに真っ先に破られます。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>優先度は起票者の主観に任され、不具合の原因は記録されず、未検証のビルドが現場にデプロイされる事故もありました。</p></div><div><h5>Action</h5><p>判断基準を文書で定め、守られなければ自動で差し戻すルールをトラッカーに設定しました。</p></div><div class="r"><h5>Result</h5><p>QAを始められるかがフィールドの値ですぐ分かるようになり、QAがデプロイを差し止められるようになりました。その後のリリースは、TC 185件・Pass率97.3%（基準95%）、Urgent・High 0件で判定しました。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · ワークフロー・Priority・RCA・デプロイゲート・RC手順の設計と導入を主導、自動化ルール・QA Requestボット・Test Runツールを実装</p><ol><li><b>未検証ビルドがデプロイされた事故をきっかけに、デプロイゲートをつくりました。</b><em>バージョンラベルだけでデプロイ対象を確認すると同じ事故がまた起きうるため、ビルド番号で確認するようにしました。</em></li><li><b>QAにはNO-GOの差し止め権を、最終的なGOはPMに置きました。</b><em>QAは品質の状態を報告し、デプロイするかどうかはPMが決めるよう役割を分けました。</em></li><li><b>不具合のRoot Causeを記録していなかった環境で、記入を必須化しました。</b><em>蓄積された記録のおかげで、不具合の予防管理が良くなりました。必須化後は誰もが1行だけ書くようになったため、GitLabのコード変更履歴をもとにAIがRoot Causeを作成するように変えました。</em></li><li><b>ルールをトラッカーの自動化にしました。</b><em>文書だけでは忙しいときに守りにくくなります。RCA未記入のまま進めると自動で差し戻します。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
-  <summary>開発・QAワークフロー — コードの流れと仕事の流れをつなぐ<span class="meta">Git × 課題トラッカー × Automation</span></summary>
+  <summary>開発・QAワークフロー<span class="meta">Git × 課題トラッカー × Automation</span></summary>
   <div class="det">
     <h4 class="h">設計した全体の流れ</h4>
     <div class="flow">
@@ -41,12 +41,12 @@
       <div class="node ok"><b>Closed</b><em>QAの最終確認</em></div>
     </div>
     <div class="note">
-      <b>最後の扉はQAが閉じる</b> — <code>Resolved</code>は開発が「直した」と宣言した状態にすぎません。
+      <b>チケットのクローズはQAが行います</b>。<code>Resolved</code>は開発が修正を終えた状態です。
       <strong>QAが最終確認して初めて<code>Closed</code></strong>に進みます。
-      チケットを開く人と閉じる人を分け、<em>「直した」という申告</em>と<em>「直っている」という確認</em>が混ざらないようにしました。
+      修正する人と確認する人を分け、実際に直っているかをQAが確認してから閉じます。
     </div>
     <div class="note warn">
-      <b>差し戻しの道も設計</b> — 検証で差し戻すと<code>In QA → In Development</code>に戻ります。
+      <b>差し戻し</b>：検証で差し戻すと<code>In QA → In Development</code>に戻ります。
       RCA未記入のまま<code>Dev Complete</code>にしようとすると、Automationが自動で<strong>In Developmentに戻します</strong>。
     </div>
 
@@ -63,7 +63,7 @@
       </tbody>
     </table></div>
 
-    <h4 class="h">Priority — 誰が付けても同じ結果になるように</h4>
+    <h4 class="h">Priorityの判断基準</h4>
     <div class="flow">
       <div class="node no"><b>Urgent</b><em>システム自体が使えない？</em></div><div class="arrow">→</div>
       <div class="node"><b>High</b><em>主要機能に影響？</em></div><div class="arrow">→</div>
@@ -72,9 +72,9 @@
     </div>
     <p>「自分のチケットは全部Urgent」が繰り返される状況でした。<strong>主要機能リスト</strong>（検査の実行・判定、結果の照会、
       モデルの学習・デプロイ、ユーザー認証、データの保存・照会）を別途定義し、等級別の対応SLAまで約束することで、
-      Priorityが単なるラベルではなく<strong>実際の対応フロー</strong>につながるようにしました。</p>
+      Priorityに応じて<strong>実際の対応順</strong>が決まるようにしました。</p>
 
-    <h4 class="h">ルールは実際に動いています</h4>
+    <h4 class="h">運用中の自動化ルール</h4>
     <div class="shots2"><figure class="shot"><img src="../assets/img/wf-auto-1.png" alt="ステータス・カスタムフィールドの変更をトリガーに、ステータス遷移とコメントを自動実行する。一番下がRoot Cause未入力時にステータスを差し戻すルール。" loading="lazy"><figcaption>ステータス・カスタムフィールドの変更をトリガーに、ステータス遷移とコメントを自動実行する。一番下がRoot Cause未入力時にステータスを差し戻すルール。</figcaption></figure><figure class="shot"><img src="../assets/img/wf-auto-2.png" alt="優先度・タグ・種別の変更もトリガーとして活用する。Urgentに上がると即座にSlackで告知し、Epicに変わるとサブタスクを自動生成する。" loading="lazy"><figcaption>優先度・タグ・種別の変更もトリガーとして活用する。Urgentに上がると即座にSlackで告知し、Epicに変わるとサブタスクを自動生成する。</figcaption></figure></div>
     <div class="note">
       <b>前の表と照らし合わせると</b><br>
@@ -90,7 +90,7 @@
 </details>
 
 <details>
-  <summary>QA Requestボット — 依頼の受付を仕組みに<span class="meta">Slack · AWS Lambda · ClickUp API</span></summary>
+  <summary>QA Requestボット<span class="meta">Slack · AWS Lambda · ClickUp API</span></summary>
   <div class="det">
     <p>複数プロジェクトのQA依頼がDM・口頭・複数チャンネルに散らばって届き、バージョン・日程・範囲が抜けていることも少なくありませんでした。
       <strong>スラッシュコマンド1つで受付を一元化</strong>し、その後の通知まで自動化しました。</p>
@@ -99,15 +99,15 @@
       <div class="node"><b>AWS Lambda</b><em>モーダル表示 → 検証 → API</em></div><div class="arrow">→</div>
       <div class="node ok"><b>チケット作成 + チャンネル告知</b><em>以降の通知は同じスレッドに蓄積</em></div>
     </div>
-    <div class="shots2"><figure class="shot"><img src="../assets/img/bot-modal.png" alt="Slackで/qa-requestと入力すると表示される依頼フォーム。件名・プロダクト・目的・バージョン・変更範囲・日程・デプロイ予定日・顧客へのデプロイ日を受け付ける。" loading="lazy"><figcaption>Slackで/qa-requestと入力すると表示される依頼フォーム。件名・プロダクト・目的・バージョン・変更範囲・日程・デプロイ予定日・顧客へのデプロイ日を受け付ける。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-validate.png" alt="形式が正しくないとリアルタイムで警告が出て、送信できない。" loading="lazy"><figcaption>形式が正しくないとリアルタイムで警告が出て、送信できない。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-deploydate.png" alt="デプロイ予定時刻。この値がリマインダーの基準になることを、入力欄のすぐ下に説明として添えた。" loading="lazy"><figcaption>デプロイ予定時刻。この値がリマインダーの基準になることを、入力欄のすぐ下に説明として添えた。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-ticket.jpg" alt="送信と同時に作成されたClickUpチケット。本文が[依頼フォーム]ブロックに整理され、日付・カスタムフィールドが自動入力される。" loading="lazy"><figcaption>送信と同時に作成されたClickUpチケット。本文が[依頼フォーム]ブロックに整理され、日付・カスタムフィールドが自動入力される。</figcaption></figure></div><h4 class="h">送信後 — 約束が守られるかまで見守る</h4><div class="shots2"><figure class="shot"><img src="../assets/img/bot-schedule.png" alt="日程が変わると、関係者へのメンションとともに変更前 → 変更後がスレッドに自動で告知される。" loading="lazy"><figcaption>日程が変わると、関係者へのメンションとともに変更前 → 変更後がスレッドに自動で告知される。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-deployed.png" alt="予定時刻より前にビルドが確認できれば「デプロイ確認済み」として自ら完了する。" loading="lazy"><figcaption>予定時刻より前にビルドが確認できれば「デプロイ確認済み」として自ら完了する。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-warn.png" alt="予定時刻までにビルドが見つからなければ警告 + 関係者へのメンション。デプロイされるまで2時間おきに再通知。" loading="lazy"><figcaption>予定時刻までにビルドが見つからなければ警告 + 関係者へのメンション。デプロイされるまで2時間おきに再通知。</figcaption></figure></div>
+    <div class="shots2"><figure class="shot"><img src="../assets/img/bot-modal.png" alt="Slackで/qa-requestと入力すると表示される依頼フォーム。件名・プロダクト・目的・バージョン・変更範囲・日程・デプロイ予定日・顧客へのデプロイ日を受け付ける。" loading="lazy"><figcaption>Slackで/qa-requestと入力すると表示される依頼フォーム。件名・プロダクト・目的・バージョン・変更範囲・日程・デプロイ予定日・顧客へのデプロイ日を受け付ける。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-validate.png" alt="形式が正しくないとリアルタイムで警告が出て、送信できない。" loading="lazy"><figcaption>形式が正しくないとリアルタイムで警告が出て、送信できない。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-deploydate.png" alt="デプロイ予定時刻。この値がリマインダーの基準になることを、入力欄のすぐ下に説明として添えた。" loading="lazy"><figcaption>デプロイ予定時刻。この値がリマインダーの基準になることを、入力欄のすぐ下に説明として添えた。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-ticket.jpg" alt="送信と同時に作成されたClickUpチケット。本文が[依頼フォーム]ブロックに整理され、日付・カスタムフィールドが自動入力される。" loading="lazy"><figcaption>送信と同時に作成されたClickUpチケット。本文が[依頼フォーム]ブロックに整理され、日付・カスタムフィールドが自動入力される。</figcaption></figure></div><h4 class="h">送信後の通知</h4><div class="shots2"><figure class="shot"><img src="../assets/img/bot-schedule.png" alt="日程が変わると、関係者へのメンションとともに変更前 → 変更後がスレッドに自動で告知される。" loading="lazy"><figcaption>日程が変わると、関係者へのメンションとともに変更前 → 変更後がスレッドに自動で告知される。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-deployed.png" alt="予定時刻より前にビルドが確認できれば「デプロイ確認済み」として自ら完了する。" loading="lazy"><figcaption>予定時刻より前にビルドが確認できれば「デプロイ確認済み」として自ら完了する。</figcaption></figure><figure class="shot"><img src="../assets/img/bot-warn.png" alt="予定時刻までにビルドが見つからなければ警告 + 関係者へのメンション。デプロイされるまで2時間おきに再通知。" loading="lazy"><figcaption>予定時刻までにビルドが見つからなければ警告 + 関係者へのメンション。デプロイされるまで2時間おきに再通知。</figcaption></figure></div>
 
-    <h4 class="h">チケットをつくって終わりにしない</h4>
+    <h4 class="h">デプロイの確認</h4>
     <p>ボットが<code>release</code>チャンネルの<strong>Jenkinsのビルドメッセージを監視</strong>し、
       チケットに書かれたバージョンのRC1ビルドが上がったかを自ら確認します。
       予定時刻を過ぎても見つからなければ警告 + 関係者へのメンション、<strong>2時間おきの再通知</strong>、
       <strong>24時間後に自動終了</strong>。</p>
     <div class="tw"><table>
-      <thead><tr><th style="width:170px">状況</th><th>素朴につくると</th><th>実際の設計</th></tr></thead>
+      <thead><tr><th style="width:170px">状況</th><th>単純な実装</th><th>実際の設計</th></tr></thead>
       <tbody>
         <tr><td>日付を<strong>初めて</strong>設定</td><td class="before">変更とみなして通知</td><td class="after">通知しない — 変更・削除のときだけ</td></tr>
         <tr><td>開始日と期日を同時に変更</td><td class="before">通知が2件</td><td class="after">1件にまとめる</td></tr>
@@ -119,18 +119,18 @@
         <tr><td>判定ルールのないプロダクト</td><td class="before">誤検知の通知</td><td class="after">チケットのみ作成 · リマインダーは動かさない</td></tr>
       </tbody>
     </table></div>
-    <div class="why"><b>ここで学んだこと</b>
-      通知システムの本当の難しさは<strong>「いつ送らないか」</strong>にあります。
-      自動通知はつくるのは簡単ですが、嫌われるのも簡単です。チームにボットを止められないようにすることが設計の目標でした。</div>
+    <div class="why"><b>学んだこと</b>
+      通知は、<strong>いつ送らないか</strong>を決めるほうが難しいものでした。
+      通知が多すぎるとチームがボットを止めてしまうため、必要なときだけ送るよう条件を決めました。</div>
   </div>
 </details>
 
 <details>
-  <summary>デプロイゲート — QAのNO-GO差し止め権<span class="meta">インシデントから生まれたプロセス</span></summary>
+  <summary>デプロイゲート — QAのNO-GO差し止め権<span class="meta">デプロイ事故のあとに導入</span></summary>
   <div class="det">
-    <p>未検証のビルドが顧客の現場にデプロイされるインシデントがありました。原因を追うと、個人のミスではなく
-      <strong>仕組みの空白</strong>でした — デプロイ対象の確認がバージョンラベルだけで行われ、
-      QAの検証完了とデプロイの決定の間に<strong>明示的なつながりがなかったのです。</strong></p>
+    <p>未検証のビルドが顧客の現場にデプロイされるインシデントがありました。原因を確認すると、
+      デプロイ対象を<strong>バージョンラベルだけ</strong>で確認しており、
+      デプロイ前に<strong>QAの検証が終わったかを確認する手順がありませんでした。</strong></p>
     <div class="flow">
       <div class="node"><b>1. ビルド成果物の一致</b><em>バージョンラベルではなくビルド番号単位</em></div><div class="arrow">→</div>
       <div class="node"><b>2. QA検証完了のチェック</b><em>デプロイの前提条件</em></div><div class="arrow">→</div>
@@ -138,23 +138,23 @@
       <div class="node ok"><b>4. PMの最終GO</b><em>デプロイの決定権限</em></div>
     </div>
     <div class="note">
-      <b>権限を分けました</b> — QAは品質の状態を報告し、<strong>NO-GOでデプロイを差し止める</strong>ことができ、
-      <strong>GO/NO-GOの最終決定はPM</strong>に置きます。品質を報告する責任とデプロイを決める権限が混ざらないようにした設計です。
+      <b>権限の分離</b>：QAは品質の状態を報告し、<strong>NO-GOでデプロイを差し止める</strong>ことができ、
+      <strong>最終的なGOの決定はPM</strong>が行います。
     </div>
     <div class="note warn">
-      <b>例外をプロセスの中へ</b> — 緊急デプロイを認めないプロセスは迂回されます。
-      緊急レーンを別に設けたうえで、<strong>リスク受容の承認・未検証範囲の文書化・事後QAの義務化</strong>を付けました。
+      <b>緊急デプロイ</b>：緊急デプロイを一切認めないと、手順を飛ばすことになります。
+      そこで緊急デプロイの手順を別に設け、<strong>リスク受容の承認・未検証範囲の文書化・事後QAの義務化</strong>を条件にしました。
     </div>
-    <p>インシデントを<strong>責任追及ではなくプロセス改善</strong>に転換し、
-      QAがリリースパイプラインの形式的な参加者ではなく、<strong>明示的な権限を持つゲートキーパー</strong>になりました。</p>
+    <p>この手順により、
+      QAが<strong>未検証ビルドのデプロイを止められるように</strong>なりました。</p>
   </div>
 </details>
 
 <details>
-  <summary>RC検証手順 — 「いつ終わるか」を数字で<span class="meta">Exit Criteria · 役割の分離</span></summary>
+  <summary>RC検証手順と終了基準<span class="meta">Exit Criteria · 役割の分離</span></summary>
   <div class="det">
-    <p>「状況によって毎回違う」進め方だったRC検証を、<strong>繰り返し使える手順</strong>として確立しました。
-      QAの検証と開発の修正を並行させ、準備ができ次第デプロイ（上限は1営業日以内）して早期に収束させます。</p>
+    <p>状況によって進め方が違っていたRC検証を、<strong>決まった手順</strong>にしました。
+      QAの検証と開発の修正を並行させ、準備ができ次第デプロイします（最大1営業日）。</p>
     <div class="flow">
       <div class="node"><b>RC1</b><em>Full Test · 全テストケース</em></div><div class="arrow">→</div>
       <div class="node git"><b>課題の修正</b><em>Urgent→Highの順</em></div><div class="arrow">→</div>
@@ -171,11 +171,11 @@
         <tr><td>Normal / Low</td><td>個別のゲートは設けずPass Rateに含める → Known Issueとして管理</td></tr>
       </tbody>
     </table></div>
-    <p>個々の案件で毎回議論する代わりに、<strong>数字で判定できる基準</strong>を定義して判定コストを下げました。
-      <strong>QAは基準を満たしているかを報告</strong>し、<strong>GO/NO-GOの決定はPM</strong>が行います —
-      QAがビジネス判断を抱え込まず、品質の事実に集中できるようにするための分離です。
+    <p>案件ごとに議論しなくて済むよう、<strong>数字で判定する基準</strong>を決めました。
+      <strong>QAは基準を満たしているかを報告</strong>し、<strong>GO/NO-GOの決定はPM</strong>が行います。
+      
       本番の緊急修正は、Full Testを省いて自動化による迅速な検証だけを行う<strong>Hotfix専用トラック</strong>に分け、
-      緊急対応が通常の手順を崩さないようにしました。</p>
+      通常の手順と混ざらないようにしました。</p>
     <h4 class="h">適用結果</h4>
     <div class="tw"><table>
       <thead><tr><th style="width:220px">リリース</th><th>判定</th></tr></thead>
@@ -189,7 +189,7 @@
 </details>
 
 <details>
-  <summary>QA Test Run管理ツール — 結果を1つの履歴に<span class="meta">Google Sheets + Apps Script</span></summary>
+  <summary>QA Test Run管理ツール<span class="meta">Google Sheets + Apps Script</span></summary>
   <div class="det">
     <p>バージョンごとにマスターシートからテストケースをコピーし、結果を各バージョンのシートに散らばって記録していたため、
       <strong>「このテストケースはバージョンを経てどうなったか」</strong>を見るには複数のシートを目で追う必要がありました。
@@ -200,78 +200,53 @@
       <div class="node ok"><b>Test Run History</b><em>蓄積 · 参照の元データ</em></div>
     </div>
     <div class="note">
-      <b>貯める場所と見る場所の分離</b> — Historyは結果を縦に積み続ける元データで、
-      人はその上に載せた参照ビューで見ます。
-      <strong>DBの元テーブルを直接探さず、クエリで参照するのと同じ構造</strong>です。
+      <b>記録と参照の分離</b>：Historyは結果を縦に積み続ける元データで、
+      見るときは参照用の画面を使います。
+      DBのテーブルをクエリで参照するのと似ています。
     </div>
     <div class="shots2"><figure class="shot"><img src="../assets/img/tr-menu.jpg" alt="スプレッドシートに追加したQAメニュー。作成・参照・整理・完了の記録が1か所にまとまる。" loading="lazy"><figcaption>スプレッドシートに追加したQAメニュー。作成・参照・整理・完了の記録が1か所にまとまる。</figcaption></figure><figure class="shot"><img src="../assets/img/tr-summary.jpg" alt="📊 バージョン別サマリー — 総テストケース数・PASS・FAIL・NA・Pass Rateがバージョンごとに自動集計される。表をコピーしてそのまま報告書に貼れる。" loading="lazy"><figcaption>📊 バージョン別サマリー — 総テストケース数・PASS・FAIL・NA・Pass Rateがバージョンごとに自動集計される。表をコピーしてそのまま報告書に貼れる。</figcaption></figure><figure class="shot"><img src="../assets/img/tr-history.jpg" alt="🔎 テストケースの履歴照会 — 1つのテストケースがバージョンを経てどうなったかを、縦に積まれたHistoryから取り出して表示する。" loading="lazy"><figcaption>🔎 テストケースの履歴照会 — 1つのテストケースがバージョンを経てどうなったかを、縦に積まれたHistoryから取り出して表示する。</figcaption></figure><figure class="shot"><img src="../assets/img/tr-guide.jpg" alt="ツールと一緒に作成したユーザーガイド。概要・メニュー構成・初期設定・作成/実行/完了/照会・注意事項で構成。" loading="lazy"><figcaption>ツールと一緒に作成したユーザーガイド。概要・メニュー構成・初期設定・作成/実行/完了/照会・注意事項で構成。</figcaption></figure></div>
 
-    <h4 class="h">回帰の引き継ぎ — RC2のつくり方</h4>
+    <h4 class="h">RC2の回帰対象のつくり方</h4>
     <p>ソースを<strong>既存のTest Runシート</strong>のRC1にし、フィルターを<code>P/F = FAIL, NA</code>にすると、
       <strong>RC1で失敗した、または未検証の項目だけ</strong>がP/F空欄のまま引き継がれます。
-      RC検証手順の「Retest + Regression」を、手作業ではなくツールが計算します。</p>
-    <h4 class="h">このツールで答えられるようになった問い</h4>
+      RC検証手順の「Retest + Regression」の対象を、ツールが自動で選びます。</p>
+    <h4 class="h">このツールで確認できること</h4>
     <div class="tw"><table>
       <thead><tr><th>問い</th><th>答え方</th></tr></thead>
       <tbody>
-        <tr><td><strong>カバレッジ</strong> — 今回のバージョンで何を検証したか？</td><td>Test Runシート + 統計ブロック</td></tr>
-        <tr><td><strong>回帰対象</strong> — 過去にFAILしたテストケースは？</td><td>Historyのフィルター / 引き継ぎ作成</td></tr>
-        <tr><td><strong>デプロイ判断</strong> — このバージョンのPass率は？</td><td class="after">バージョン別サマリー（Exit Criteriaに直結）</td></tr>
-        <tr><td><strong>トレーサビリティ</strong> — このテストケースはバージョンごとにどうだったか？</td><td class="after">テストケースの履歴照会</td></tr>
+        <tr><td><strong>カバレッジ</strong>：今回のバージョンで何を検証したか？</td><td>Test Runシート + 統計ブロック</td></tr>
+        <tr><td><strong>回帰対象</strong>：過去にFAILしたテストケースは？</td><td>Historyのフィルター / 引き継ぎ作成</td></tr>
+        <tr><td><strong>デプロイ判断</strong>：このバージョンのPass率は？</td><td class="after">バージョン別サマリー（Exit Criteriaに直結）</td></tr>
+        <tr><td><strong>トレーサビリティ</strong>：このテストケースはバージョンごとにどうだったか？</td><td class="after">テストケースの履歴照会</td></tr>
       </tbody>
     </table></div>
-    <div class="why"><b>定着まで設計</b>
+    <div class="why"><b>インストール方式</b>
       自動入力のトリガーは<strong>スプレッドシート自体にインストール</strong>されており、誰が編集しても動作します。
-      メンバーが各自で有効にする必要はありません。ツールを配ることと、チームに実際に使ってもらうことは別の問題です。</div>
+      メンバーが各自で設定する必要はありません。</div>
   </div>
 </details>
 
 <details>
-  <summary>根本原因分析 — 原因が蓄積される仕組み<span class="meta">全件レビュー · 10カテゴリー</span></summary>
+  <summary>根本原因分析<span class="meta">記入の必須化 · AIによる作成</span></summary>
   <div class="det">
-    <p>不具合チケットは増える一方で、根本原因は自由記述で散らばるか、まったく記録されていませんでした。
-      「どの種類の原因が繰り返されているか」に定量的に答えられる人はおらず、
-      構造化したフィールドの導入を提案しても<strong>説得材料がありませんでした。</strong></p>
-    <div class="tw"><table>
-      <thead><tr><th style="width:220px">導入前の基準（1つのリリースライン）</th><th>数値</th></tr></thead>
-      <tbody>
-        <tr><td>不具合</td><td>272件 — うちreopen 17件・運用イシュー18件</td></tr>
-        <tr><td>自由記述のRoot Cause</td><td class="after"><strong>43%が1行だけ</strong> — 後から原因を分析し直せない水準</td></tr>
-      </tbody>
-    </table></div>
+    <p>不具合のRoot Causeはまったく記録されていませんでした。修正が終わっても「修正完了」だけが残り、どの原因が繰り返されているかを振り返る記録がありませんでした。</p>
     <div class="flow">
-      <div class="node no"><b>自由記述 · 未記録</b><em>集計できない</em></div><div class="arrow">→</div>
-      <div class="node git"><b>全件分析（272件）</b><em>帰納的に10カテゴリーを導出</em></div><div class="arrow">→</div>
-      <div class="node"><b>選択式フィールド + 記入の必須化</b><em>Automationで強制</em></div><div class="arrow">→</div>
-      <div class="node ok"><b>原因分布の自動蓄積</b><em>以後すべての不具合がデータになる</em></div>
+      <div class="node no"><b>原因が未記録</b><em>振り返る記録がない</em></div><div class="arrow">→</div>
+      <div class="node"><b>Root Causeの記入を必須化</b><em>未記入ならAutomationが差し戻す</em></div><div class="arrow">→</div>
+      <div class="node git"><b>1行だけの記録</b><em>必須化後は誰もが1行だけ</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>AIがRoot Causeを作成</b><em>GitLabのコード変更履歴が根拠</em></div>
     </div>
-    <h4 class="h">反発と説得</h4>
-    <p>最初に必須化を持ち出したときは<strong>反発</strong>がありました。
-      そこで意見ではなく数字で話しました — 今のやり方で書かれた原因の43%が1行だけで、後から誰も分析し直せないこと、
-      実際のチケットをまとめると原因が10の類型で繰り返されていること。この根拠で説得して必須化し、
-      今ではこのフィールドがイシュー分析・インサイト導出・バグ予防に使われています。</p>
-    <div class="note warn">
-      <b>272件は出発点にすぎません。</b>
-      分析時点の件数は増え続けますし、それこそがこの仕組みの狙いです。
-      目的は一度きりの正確な集計ではなく、
-      <strong>不具合が増えていく間も、原因の分布が自動で最新に保たれること</strong>でした。
-    </div>
-    <p><strong>サンプルではなく全件を見ました。</strong>分類体系を先に決めてチケットを当てはめたのではなく、
-      実際のチケットから繰り返しのパターンを抽出してカテゴリーをつくったため、現場の不具合の傾向がそのまま反映されています。</p>
-    <h4 class="h">このデータの行き先</h4>
-    <ul>
-      <li>品質状況報告の<strong>定量的な根拠</strong> — 繰り返し発生する原因の上位カテゴリーから改善の優先順位を導出</li>
-      <li>定期トリアージ・Known Issueバックログ管理の基礎データ</li>
-      <li><strong>回帰テストケースの入力</strong> — 最初はTC Creatorが、今はQA Vaultがこのフィールドを読んで回帰テストケースを設計
-        <a href="agent.html">→ CASE-06</a> · <a href="vault.html">CASE-01</a></li>
-      <li><strong>インサイト・バグ予防</strong> — 繰り返す原因を一文の原則として蓄積し、次の機能のテスト観点として再利用</li>
-    </ul>
-    <div class="note"><b>要点</b> — <strong>「提案する前に全件を見る」</strong>という姿勢。
-      フィールドを1つ追加するような小さなプロセス変更でも、データの根拠をもとに提案すれば組織の受け入れの速さが変わります。</div>
+    <h4 class="h">ステップ1 — 記入の必須化</h4>
+    <p>Root CauseなしでDev Completeにしようとすると、トラッカーのAutomationがIn Developmentに戻すようにして、記入を必須化しました。記録が蓄積されるにつれて、<strong>不具合の予防管理</strong>が良くなりました。</p>
+    <h4 class="h">ステップ2 — 1行の記録をAIによる作成へ</h4>
+    <p>必須化後は、誰もが1行だけ書くようになりました。そこで、<strong>GitLabのコード変更履歴をもとにAIがRoot Causeを作成</strong>するように変えました。</p>
+    <h4 class="h">この記録の使い道</h4>
+    <p>蓄積された記録は回帰テストケースの設計にも使われます。最初はTC Creatorが、今はQA Vaultがこのフィールドを読んで回帰テストケースを設計します。<a href="agent.html">→ CASE-06</a> · <a href="vault.html">CASE-01</a></p>
+    <div class="note"><b>現在の方法</b>：記入はトラッカーのルールで必須化し、内容はコード変更履歴を根拠にAIが書きます。</div>
   </div>
 </details>
 </div><footer><div class="wrap">
-  <div class="pager"><a href="askbot.html"><span class="k">PREV · CASE-02</span><span class="t">← Slack質問Agent — 誰でも根拠付きで聞ける</span></a><a href="automation.html" style="text-align:right"><span class="k">NEXT · CASE-04</span><span class="t">Playwrightによるテスト自動化の構築 →</span></a></div>
+  <div class="pager"><a href="askbot.html"><span class="k">PREV · CASE-02</span><span class="t">← Slack質問Agent — 根拠リンク付きで答えるボット</span></a><a href="automation.html" style="text-align:right"><span class="k">NEXT · CASE-04</span><span class="t">Playwrightによるテスト自動化の構築 →</span></a></div>
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--faint)">
     END OF CASE-03 · <a href="mailto:kx2471@gmail.com">kx2471@gmail.com</a> ·
     <a href="https://github.com/kx2471" target="_blank" rel="noopener">github.com/kx2471</a></p>
