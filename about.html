@@ -81,6 +81,17 @@
   .sec-p { margin-top: var(--s-3); max-width: 60ch; }
   .sub-h { margin: var(--s-8) 0 var(--s-5); font-size: var(--t-h3); }
   .r-b a.ext { display: inline-block; margin-top: var(--s-2); color: var(--accent); }
+  /* company logos: a fixed slot, so the names line up; decorative, the name is the text beside it */
+  .co-logo { flex: none; display: inline-flex; align-items: center; width: 76px; height: 32px; }
+  .co-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .car__who:has(.co-logo) { display: flex; align-items: baseline; gap: var(--s-3); }
+  .car__who .co-logo { align-self: center; margin-block: -4px; }
+  .co-logo + span { min-width: 0; max-width: 100%; }
+  .co-logo + span .car__role { display: inline-block; }
+  .co-head h2:has(.co-logo) { display: flex; align-items: center; gap: var(--s-4); }
+  .co-head .co-logo { width: auto; height: 35px; }
+  .co-head .co-logo img { height: 100%; }
+  @media (max-width: 639px) { .co-head h2:has(.co-logo) { flex-direction: column; align-items: flex-start; gap: var(--s-3); } .co-head .co-logo { height: 32px; } }
   @media (max-width: 1023px) {
     .r-a, .r-b, .car__when, .car__who, .car__what { grid-column: 1 / -1; }
     .car__go { grid-column: 1 / -1; justify-self: start; }
@@ -109,16 +120,16 @@
       <h1 id="page-h">프로젝트별 경력</h1>
       <p class="t-lead page-lead">회사 3곳에서 맡은 프로젝트 10건입니다. 프로젝트마다 무엇을 검증했고 무엇을 바꿨는지 적었습니다.</p>
       <ul class="car">
-        <li><span class="car__when">2026.02 – 현재</span><p class="car__who">아하랩스 <span class="car__role">· QA Engineer</span></p><p class="car__what">Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p><a class="car__go" href="#ahalabs">프로젝트 6건 →</a></li>
-        <li><span class="car__when">2025.06 – 2026.01</span><p class="car__who">소디스 기술연구소 <span class="car__role">· 주임연구원</span></p><p class="car__what">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p><a class="car__go" href="#sodis">프로젝트 3건 →</a></li>
-        <li><span class="car__when">2023.02 – 2025.06</span><p class="car__who">와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></p><p class="car__what">TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p><a class="car__go" href="#widenet">프로젝트 1건 →</a></li>
+        <li><span class="car__when">2026.02 – 현재</span><p class="car__who"><span class="co-logo"><img src="assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>아하랩스 <span class="car__role">· QA Engineer</span></span></p><p class="car__what">Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p><a class="car__go" href="#ahalabs">프로젝트 6건 →</a></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><p class="car__who"><span class="co-logo"><img src="assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>소디스 기술연구소 <span class="car__role">· 주임연구원</span></span></p><p class="car__what">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p><a class="car__go" href="#sodis">프로젝트 3건 →</a></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><p class="car__who"><span class="co-logo"><img src="assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></span></p><p class="car__what">TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p><a class="car__go" href="#widenet">프로젝트 1건 →</a></li>
       </ul>
     </div>
   </section>
 
   <section class="section" id="ahalabs" aria-labelledby="ahalabs-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2026.02 – 현재</p><h2 id="ahalabs-h">아하랩스 <span class="co-role">· QA Engineer</span></h2><p class="co-meta">산업 AI 비전 검사 플랫폼 Daisy와 고객사 AI 과제</p></div>
+      <div class="co-head"><p class="co-when">2026.02 – 현재</p><h2 id="ahalabs-h"><span class="co-logo"><img src="assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>아하랩스 <span class="co-role">· QA Engineer</span></span></h2><p class="co-meta">산업 AI 비전 검사 플랫폼 Daisy와 고객사 AI 과제</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>Daisy AI Ops Platform</h3><p class="r-meta">2026.02 – 현재 · 인하우스</p></div><div class="r-b"><p>QA 프로세스를 0에서 세우고, 회귀 자동화와 셀프서비스 러너, 지식 관리 시스템과 정책 도우미 Agent를 직접 만들었습니다. 요구사항, TC, 결함을 연결해 추적할 수 있게 했습니다.</p><div class="r-links"><a href="vault.html">CASE-01</a><a href="askbot.html">CASE-02</a><a href="process.html">CASE-03</a><a href="automation.html">CASE-04</a><a href="runner.html">CASE-05</a><a href="agent.html">CASE-06</a></div></div></li>
           <li><div class="r-a"><h3>대한송유관공사 · AI 누유 검출</h3><p class="r-meta">2026.04 – 현재 · 검증 담당</p></div><div class="r-b"><p>누유감지율·오알람률의 1분 단위 집계 기준부터 검증했습니다. 초당 1,000건 압력 데이터의 준실시간 수집과, 통신 단절·재연결 때의 유실을 확인했습니다.</p></div></li>
@@ -131,7 +142,7 @@
   </section>
   <section class="section" id="sodis" aria-labelledby="sodis-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2025.06 – 2026.01</p><h2 id="sodis-h">소디스 기술연구소 <span class="co-role">· 주임연구원</span></h2><p class="co-meta">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p></div>
+      <div class="co-head"><p class="co-when">2025.06 – 2026.01</p><h2 id="sodis-h"><span class="co-logo"><img src="assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>소디스 기술연구소 <span class="co-role">· 주임연구원</span></span></h2><p class="co-meta">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>커넥티드카 CCU 국책과제</h3><p class="r-meta">2025.08 – 2026.01</p></div><div class="r-b"><p>CANoe 기반 HILs로 CAN 통신과 DCM 연동을 검증하고, KOLAS 공인 소프트웨어 신뢰성 검사를 통과했습니다.</p></div></li>
           <li><div class="r-a"><h3>대전 자율주행 상용화지구</h3><p class="r-meta">2025.06 – 2026.01 · ETRI 주관</p></div><div class="r-b"><p>실차 검증에 참여해 CAN과 서버 프로토콜 송수신을 검증하고, Jira 기반 결함 관리 체계를 세웠습니다.</p></div></li>
@@ -141,7 +152,7 @@
   </section>
   <section class="section" id="widenet" aria-labelledby="widenet-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2023.02 – 2025.06</p><h2 id="widenet-h">와이드넷 엔지니어링 <span class="co-role">· 모빌리티 검증</span></h2><p class="co-meta">미러링검증1팀 주임, 내비게이션 시스템 검증</p></div>
+      <div class="co-head"><p class="co-when">2023.02 – 2025.06</p><h2 id="widenet-h"><span class="co-logo"><img src="assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>와이드넷 엔지니어링 <span class="co-role">· 모빌리티 검증</span></span></h2><p class="co-meta">미러링검증1팀 주임, 내비게이션 시스템 검증</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>TMAP AUTO for Mercedes-Benz</h3><p class="r-meta">2023.03 – 2025.06 · Test Engineer</p></div><div class="r-b"><p>2주 스프린트마다 TC 700건 이상을 작성·검증하고 ASPICE Level 1 SWE.6 인증에 기여했습니다. KPI 스크립트로 검증 리소스를 30% 줄였습니다.</p></div></li>
       </ul>

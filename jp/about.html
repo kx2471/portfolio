@@ -81,6 +81,17 @@
   .sec-p { margin-top: var(--s-3); max-width: 60ch; }
   .sub-h { margin: var(--s-8) 0 var(--s-5); font-size: var(--t-h3); }
   .r-b a.ext { display: inline-block; margin-top: var(--s-2); color: var(--accent); }
+  /* company logos: a fixed slot, so the names line up; decorative, the name is the text beside it */
+  .co-logo { flex: none; display: inline-flex; align-items: center; width: 76px; height: 32px; }
+  .co-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .car__who:has(.co-logo) { display: flex; align-items: baseline; gap: var(--s-3); }
+  .car__who .co-logo { align-self: center; margin-block: -4px; }
+  .co-logo + span { min-width: 0; max-width: 100%; }
+  .co-logo + span .car__role { display: inline-block; }
+  .co-head h2:has(.co-logo) { display: flex; align-items: center; gap: var(--s-4); }
+  .co-head .co-logo { width: auto; height: 35px; }
+  .co-head .co-logo img { height: 100%; }
+  @media (max-width: 639px) { .co-head h2:has(.co-logo) { flex-direction: column; align-items: flex-start; gap: var(--s-3); } .co-head .co-logo { height: 32px; } }
   @media (max-width: 1023px) {
     .r-a, .r-b, .car__when, .car__who, .car__what { grid-column: 1 / -1; }
     .car__go { grid-column: 1 / -1; justify-self: start; }
@@ -109,16 +120,16 @@
       <h1 id="page-h">プロジェクト別の経歴</h1>
       <p class="t-lead page-lead">3社で担当した10件のプロジェクトです。プロジェクトごとに、何を検証し、何を変えたかをまとめました。</p>
       <ul class="car">
-        <li><span class="car__when">2026.02 – 現在</span><p class="car__who">AHHA Labs <span class="car__role">· QA Engineer</span></p><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p><a class="car__go" href="#ahalabs">プロジェクト6件 →</a></li>
-        <li><span class="car__when">2025.06 – 2026.01</span><p class="car__who">ソディス 技術研究所 <span class="car__role">· 主任研究員</span></p><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p><a class="car__go" href="#sodis">プロジェクト3件 →</a></li>
-        <li><span class="car__when">2023.02 – 2025.06</span><p class="car__who">ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></p><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p><a class="car__go" href="#widenet">プロジェクト1件 →</a></li>
+        <li><span class="car__when">2026.02 – 現在</span><p class="car__who"><span class="co-logo"><img src="../assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>AHHA Labs <span class="car__role">· QA Engineer</span></span></p><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p><a class="car__go" href="#ahalabs">プロジェクト6件 →</a></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><p class="car__who"><span class="co-logo"><img src="../assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>ソディス 技術研究所 <span class="car__role">· 主任研究員</span></span></p><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p><a class="car__go" href="#sodis">プロジェクト3件 →</a></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><p class="car__who"><span class="co-logo"><img src="../assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></span></p><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p><a class="car__go" href="#widenet">プロジェクト1件 →</a></li>
       </ul>
     </div>
   </section>
 
   <section class="section" id="ahalabs" aria-labelledby="ahalabs-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2026.02 – 現在</p><h2 id="ahalabs-h">AHHA Labs <span class="co-role">· QA Engineer</span></h2><p class="co-meta">産業AIビジョン検査プラットフォームDaisyと顧客向けAI案件</p></div>
+      <div class="co-head"><p class="co-when">2026.02 – 現在</p><h2 id="ahalabs-h"><span class="co-logo"><img src="../assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>AHHA Labs <span class="co-role">· QA Engineer</span></span></h2><p class="co-meta">産業AIビジョン検査プラットフォームDaisyと顧客向けAI案件</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>Daisy AI Ops Platform</h3><p class="r-meta">2026.02 – 現在 · 自社製品</p></div><div class="r-b"><p>QAプロセスをゼロから整備し、回帰自動化とセルフサービスのランナー、ナレッジ管理システムと仕様Agentを自らつくりました。要件・TC・不具合をつなぎ、追跡できるようにしました。</p><div class="r-links"><a href="vault.html">CASE-01</a><a href="askbot.html">CASE-02</a><a href="process.html">CASE-03</a><a href="automation.html">CASE-04</a><a href="runner.html">CASE-05</a><a href="agent.html">CASE-06</a></div></div></li>
           <li><div class="r-a"><h3>大韓送油管公社 · AI漏油検知</h3><p class="r-meta">2026.04 – 現在 · 検証担当</p></div><div class="r-b"><p>漏油検知率・誤報率の1分単位の集計基準から検証しました。毎秒1,000件の圧力データの準リアルタイム収集と、通信断・再接続時の欠損を確認しました。</p></div></li>
@@ -131,7 +142,7 @@
   </section>
   <section class="section" id="sodis" aria-labelledby="sodis-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2025.06 – 2026.01</p><h2 id="sodis-h">ソディス 技術研究所 <span class="co-role">· 主任研究員</span></h2><p class="co-meta">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p></div>
+      <div class="co-head"><p class="co-when">2025.06 – 2026.01</p><h2 id="sodis-h"><span class="co-logo"><img src="../assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>ソディス 技術研究所 <span class="co-role">· 主任研究員</span></span></h2><p class="co-meta">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>コネクテッドカーCCU 国家プロジェクト</h3><p class="r-meta">2025.08 – 2026.01</p></div><div class="r-b"><p>CANoeベースのHILSでCAN通信とDCM連携を検証し、KOLAS公認のソフトウェア信頼性検査に合格しました。</p></div></li>
           <li><div class="r-a"><h3>大田（テジョン）自動運転 商用化地区</h3><p class="r-meta">2025.06 – 2026.01 · ETRI主管</p></div><div class="r-b"><p>実車検証に参加してCAN・サーバープロトコルの送受信を検証し、Jiraによる不具合管理体制を整えました。</p></div></li>
@@ -141,7 +152,7 @@
   </section>
   <section class="section" id="widenet" aria-labelledby="widenet-h">
     <div class="wrap">
-      <div class="co-head"><p class="co-when">2023.02 – 2025.06</p><h2 id="widenet-h">ワイドネットエンジニアリング <span class="co-role">· モビリティ検証</span></h2><p class="co-meta">ミラーリング検証1チーム 主任、ナビゲーションシステムの検証</p></div>
+      <div class="co-head"><p class="co-when">2023.02 – 2025.06</p><h2 id="widenet-h"><span class="co-logo"><img src="../assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>ワイドネットエンジニアリング <span class="co-role">· モビリティ検証</span></span></h2><p class="co-meta">ミラーリング検証1チーム 主任、ナビゲーションシステムの検証</p></div>
       <ul class="rows12">
           <li><div class="r-a"><h3>TMAP AUTO for Mercedes-Benz</h3><p class="r-meta">2023.03 – 2025.06 · Test Engineer</p></div><div class="r-b"><p>2週間スプリントごとにTC 700件以上を作成・検証し、ASPICE Level 1 SWE.6認証に貢献しました。KPIスクリプトで検証リソースを30%削減しました。</p></div></li>
       </ul>
