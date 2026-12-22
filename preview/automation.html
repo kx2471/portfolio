@@ -22,9 +22,9 @@
 <header class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">← REPORT</a><span style="color:var(--faint)">/</span><span>CASE-04</span></div>
   <h1>Playwright 기반 자동화 구축</h1>
-  <p class="lede">데이터셋 업로드부터 7종 AI 모델 학습·배포까지, 비전 AI 학습 플랫폼의 전체 파이프라인을 Playwright로 자동 검증하는 회귀 시스템을 <strong>1인으로 설계·구축·운영</strong>하고 있습니다.</p>
+  <p class="lede">데이터셋 업로드부터 AI 모델 13종 검증과 배포까지, 비전 AI 학습 플랫폼의 전체 파이프라인을 Playwright로 자동 검증하는 회귀 시스템을 <strong>1인으로 설계·구축·운영</strong>하고 있습니다.</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>릴리스마다 수동으로 3일 걸리던 회귀 검증. 실서버 · 단일 공유 계정 · 30분~3시간짜리 학습이라는 제약까지 걸려 있었습니다.</p></div><div><h5>Action</h5><p>제약을 먼저 정리하고, 테스트끼리 영향을 주지 않게 구조를 설계했습니다.</p></div><div class="r"><h5>Result</h5><p>명령 한 줄 무인 실행 + Slack 자동 보고, 회차당 5시간 이내. 자동화 TC가 250 → 1,000건 이상으로 늘어나는 동안 아키텍처는 다시 쓰지 않았고, 개발 캔버스 커버리지는 80%입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 1인 설계 · 구축 · 운영</p><ol><li><b>테스트를 짜기 전에, 자동화를 어렵게 하는 제약 5가지를 먼저 정리했습니다.</b> <em>실서버 · 단일 계정 · 고비용 학습을 고려하지 않으면 스위트가 커질수록 테스트끼리 영향을 줍니다.</em></li><li><b>판정 기준을 화면 표시에서 데이터로 바꿨습니다.</b> <em>6분짜리 학습이 26초 만에 “완료”로 통과한 사례에서, 토스트 기준 판정이 false PASS를 낸다는 걸 확인했기 때문입니다.</em></li><li><b>병렬 실행이 막힌 원인을 찾아 1 → 3 worker로 복구했습니다.</b> <em>처음에는 계정당 세션이 하나라고 봤지만, 수동으로는 동시 로그인이 됐습니다. 실험해 보니 세션은 기기 단위였습니다.</em></li><li><b>이미 만든 탭 orchestration 구조를 폐기했습니다.</b> <em>원인을 찾고 나니 필요 없는 우회책이었고, 단일 실패점이기도 했습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>릴리스마다 수동으로 3일 걸리던 회귀 검증. 실서버 · 단일 공유 계정 · 30분~3시간짜리 학습이라는 제약까지 걸려 있었습니다.</p></div><div><h5>Action</h5><p>제약을 먼저 정리하고, 테스트끼리 영향을 주지 않게 구조를 설계했습니다.</p></div><div class="r"><h5>Result</h5><p>명령 한 줄 무인 실행 + Slack 자동 보고, 회차당 7시간 이내(클라우드 기준). 자동화 TC가 250 → 1,000건 이상으로 늘어나는 동안 아키텍처는 다시 쓰지 않았고, 개발 캔버스 커버리지는 80%입니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 1인 설계 · 구축 · 운영</p><ol><li><b>테스트를 짜기 전에, 자동화를 어렵게 하는 제약 5가지를 먼저 정리했습니다.</b> <em>실서버 · 단일 계정 · 고비용 학습을 고려하지 않으면 스위트가 커질수록 테스트끼리 영향을 줍니다.</em></li><li><b>판정 기준을 화면 표시에서 데이터로 바꿨습니다.</b> <em>6분짜리 학습이 26초 만에 “완료”로 통과한 사례에서, 토스트 기준 판정이 false PASS를 낸다는 걸 확인했기 때문입니다.</em></li><li><b>병렬 실행이 막힌 원인을 찾아 1 → 3 worker로 복구했습니다.</b> <em>처음에는 계정당 세션이 하나라고 봤지만, 수동으로는 동시 로그인이 됐습니다. 실험해 보니 세션은 기기 단위였습니다.</em></li><li><b>이미 만든 탭 orchestration 구조를 폐기했습니다.</b> <em>원인을 찾고 나니 필요 없는 우회책이었고, 단일 실패점이기도 했습니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <figure class="demo" style="margin-bottom:22px">
   <video src="assets/video/runner-demo.mp4" poster="assets/video/runner-poster.jpg"
          autoplay loop muted playsinline preload="metadata"
@@ -76,8 +76,7 @@
         <p>SSO가 “같은 UA 동시 로그인 = 같은 기기 재로그인”으로 앞 세션을 끊는 것을
           <strong>실험으로 확인</strong>하고, worker마다 UA 토큰을 부여해 <strong>3-worker 동시 로그인</strong> 성립.</p></div>
       <div class="card"><h3>파일 내 병렬</h3>
-        <p>단일 직렬 전처리 스위트를 3그룹으로 분할, 각 그룹이 전용 프로젝트를 갖고 worker에 분산.<br>
-          <strong>19.3분 → 11.8분 (-39%)</strong></p></div>
+        <p>단일 직렬 전처리 스위트를 3그룹으로 분할, 각 그룹이 전용 프로젝트를 갖고 worker에 분산.</p></div>
       <div class="card"><h3>서버 정합</h3>
         <p>서버 <strong>동시 작업 상한(3)</strong>에 맞춰 worker 수와 대기 정책을 정합,
           완료 대기 한도를 “최장 학습 잔여 + 여유”로 산정해 큐 대기 오탐 제거.</p></div>
@@ -154,10 +153,9 @@
     <div class="tw"><table>
       <thead><tr><th>항목</th><th>Before</th><th>After</th></tr></thead>
       <tbody>
-        <tr><td>릴리스 회귀 검증</td><td class="before">수동 · 3일</td><td class="after">명령 한 줄 · 무인 실행 + Slack 자동 보고 · <strong>회차당 5시간 이내</strong></td></tr>
+        <tr><td>릴리스 회귀 검증</td><td class="before">수동 · 3일</td><td class="after">명령 한 줄 · 무인 실행 + Slack 자동 보고 · <strong>회차당 7시간 이내</strong> (클라우드 기준)</td></tr>
         <tr><td>RC 검증 속도</td><td class="before">RC 하나에 하루</td><td class="after"><strong>RC3 · RC4를 같은 날 모두 검증</strong></td></tr>
         <tr><td>cloud 병렬 실행</td><td class="before">SSO 개편 후 1 worker</td><td class="after">3 worker 복구</td></tr>
-        <tr><td>전처리 스위트</td><td class="before">직렬 19.3분</td><td class="after">그룹 병렬 11.8분 (-39%)</td></tr>
         <tr><td>모델 학습 비용</td><td class="before">소비 테스트마다 재학습</td><td class="after">타입당 1회 · 픽스처 재사용</td></tr>
         <tr><td>스위트 확장</td><td class="before">자동화 TC 250개</td><td class="after"><strong>1,000건 이상</strong>으로 확장 · 아키텍처 무변경</td></tr>
         <tr><td>커버리지</td><td class="before">—</td><td class="after">개발 캔버스 <strong>80%</strong></td></tr>

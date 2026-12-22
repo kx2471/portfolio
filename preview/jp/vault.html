@@ -28,7 +28,7 @@
     AIエージェントが<strong>毎朝無人で最新化</strong>するようにしました。
     3.5週間で企画・設計・構築を一人で行い、現在も運用しています。</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>バグはClickUp、テストケースはシート、企画はFigma、決定事項はコメント。「この機能の仕様は何だったか」に答えるには4か所を探す必要があり、企画が変わっても気づきにくい状態でした。</p></div><div><h5>Action</h5><p>スクリプトは収集・比較、AIエージェントは判断・整理、人は承認と役割を分け、ナレッジベースと平日09:00の無人同期を構築しました。</p></div><div class="r"><h5>Result</h5><p>イシュー439・テストケース1,372・仕様18・インサイト38が一か所でつながり、企画の変更は翌朝のレポートで、影響を受けるTCの修正案とあわせて確認します。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 単独で企画・設計・構築・運用（3.5週間、以後運用中）</p><ol><li><b>収集・比較はスクリプト、判断はAI、確定は人と分けました。</b><em>AIに収集まで任せると、同じ入力でも結果が毎回変わったためです。</em></li><li><b>企画の決定を仕様書に自動登録せず、「候補」として挙げるだけにしました。</b><em>コメントを読み違えて誤った仕様が確定すると、その仕様を根拠につくったテストケースまで一緒に誤ります。</em></li><li><b>企画担当に新しいツールを求めず、普段書いているコメントを読みに行きました。</b><em>別に記録するのが手間で、仕様書が蓄積されていなかったためです。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>バグはClickUp、テストケースはシート、企画はFigma、決定事項はコメント。「この機能の仕様は何だったか」に答えるには4か所を探す必要があり、企画が変わっても気づきにくい状態でした。</p></div><div><h5>Action</h5><p>スクリプトは収集・比較、AIエージェントは判断・整理、人は承認と役割を分け、ナレッジベースと平日09:00の無人同期を構築しました。</p></div><div class="r"><h5>Result</h5><p>イシュー597・テストケース1,634・仕様29・インサイト46が一か所でつながり、企画の変更は翌朝のレポートで、影響を受けるTCの修正案とあわせて確認します。</p></div></div><div class="mine"><h5>判断と貢献</h5><p class="role"><b>役割</b> · 単独で企画・設計・構築・運用（3.5週間、以後運用中）</p><ol><li><b>収集・比較はスクリプト、判断はAI、確定は人と分けました。</b><em>AIに収集まで任せると、同じ入力でも結果が毎回変わったためです。</em></li><li><b>企画の決定を仕様書に自動登録せず、「候補」として挙げるだけにしました。</b><em>コメントを読み違えて誤った仕様が確定すると、その仕様を根拠につくったテストケースまで一緒に誤ります。</em></li><li><b>企画担当に新しいツールを求めず、普段書いているコメントを読みに行きました。</b><em>別に記録するのが手間で、仕様書が蓄積されていなかったためです。</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
   <summary>なぜつくったか · システム構成<span class="meta">スクリプト · AI · 人の役割分担</span></summary>
   <div class="det">
@@ -113,7 +113,7 @@
       <tbody>
         <tr><td><strong>チケット</strong></td><td>新機能（EPIC）→ プロジェクト文書4種を生成、バグ → イシューノート、デザインイシュー → 履歴表。類似インサイトを自動リンク</td></tr>
         <tr><td><strong>コメント</strong></td><td>チケット・サブタスクのコメントを収集 → イシューノートに追記、企画の回答を決定ログに反映</td></tr>
-        <tr><td><strong>TC · run</strong></td><td>テストケース1,372件のスナップショット、TCの空白（回帰TCのないバグなど）分析、実行結果をマスターTCに反映</td></tr>
+        <tr><td><strong>TC · run</strong></td><td>テストケース1,634件のスナップショット、TCの空白（回帰TCのないバグなど）分析、実行結果をマスターTCに反映</td></tr>
         <tr><td><strong>Figma</strong></td><td>企画書の全ページの文言・コメントの変更を検知</td></tr>
         <tr><td><strong>自動化</strong></td><td>E2E自動化プロジェクトのTC紐付け・実行結果を追跡</td></tr>
         <tr><td><strong>機能の終了</strong></td><td>EPICが閉じたらインサイトを抽出 → 累積コンテキストを更新 → Archiveへ移動</td></tr>
@@ -181,7 +181,7 @@
         例：新機能のTC <strong>36件の下書き → レビューで3件削除・2件修正 → 33件作成</strong>、要件との紐付けまで自動</li>
       <li><strong>カバレッジ</strong>：回帰TCのないバグ、TCのない機能・仕様を自動集計</li>
       <li><strong>自動化の追跡</strong>：E2Eコードのテストケースアノテーションと実行レポートを読み、
-        <strong>自動化対象760件中391件（51%）</strong>、機能領域別の残り、新しいFailを毎日追跡 <span class="nb">（<a href="automation.html">CASE-04</a>）</span></li>
+        <strong>全テストケース1,634件中1,090件（67%）を自動化</strong>、機能領域別の残り、新しいFailを毎日追跡 <span class="nb">（<a href="automation.html">CASE-04</a>）</span></li>
       <li><strong>runツール</strong>：スプレッドシートのマクロをClickUp用のGUI・CLIとして再実装（条件フィルターでrun作成、完了記録、不具合の紐付け、結果集計）</li>
       <li><strong>Test Plan · Reportスキル</strong>：チームの文書テンプレートを読んで従い、範囲はバージョンのチケット一覧、TCはrun、結果はrun統計・チケットコメントから取得。
         <strong>PlanとReportを一対で</strong>扱い、同じ範囲・合格基準・runを共有し、Planの項目ごとに結果が付く</li>
@@ -232,16 +232,16 @@
 </details>
 
 <details>
-  <summary>成果 · 学び · 次のステップ<span class="meta">3.5週間 · コミット182 · 無人同期21回</span></summary>
+  <summary>成果 · 学び · 次のステップ<span class="meta">3.5週間 · コミット336 · 無人同期53回</span></summary>
   <div class="det">
     <div class="tw"><table>
       <thead><tr><th style="width:200px">指標</th><th>数値</th></tr></thead>
       <tbody>
-        <tr><td><strong>イシューノート</strong></td><td>439（ClickUpのバグ387件を一括移行 + 毎日自動追加）</td></tr>
-        <tr><td><strong>テストケース</strong></td><td>1,372件を同期、自動化対象760件中391件の自動化を追跡</td></tr>
-        <tr><td><strong>仕様ノート · 機能辞書</strong></td><td>18 · 46</td></tr>
-        <tr><td><strong>インサイト（再利用可能な原則）</strong></td><td>38（根拠数の上位10件を累積コンテキストとして保持）</td></tr>
-        <tr><td><strong>自動同期</strong></td><td>21回（平日毎日、無人）</td></tr>
+        <tr><td><strong>イシューノート</strong></td><td>597（ClickUpのバグ387件を一括移行 + 毎日自動追加）</td></tr>
+        <tr><td><strong>テストケース</strong></td><td>1,634件を同期、うち1,090件（67%）を自動化</td></tr>
+        <tr><td><strong>仕様ノート · 機能辞書</strong></td><td>29 · 46</td></tr>
+        <tr><td><strong>インサイト（再利用可能な原則）</strong></td><td>46（根拠数の上位10件を累積コンテキストとして保持）</td></tr>
+        <tr><td><strong>自動同期</strong></td><td>53回（平日毎日、無人）</td></tr>
         <tr><td><strong>構成要素</strong></td><td>Pythonスクリプト18、エージェントスキル7</td></tr>
       </tbody>
     </table></div>

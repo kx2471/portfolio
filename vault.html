@@ -26,7 +26,7 @@
     AI 에이전트가 <strong>매일 아침 무인으로 최신화</strong>하도록 만들었습니다.
     3.5주 동안 혼자 기획 · 설계 · 구축했고 지금도 운영 중입니다.</p>
 </div></header>
-<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>버그는 ClickUp, TC는 시트, 기획은 Figma, 결정은 댓글. “이 기능 정책이 뭐였지?”에 답하려면 네 곳을 찾아봐야 했고, 기획이 바뀌어도 알기 어려웠습니다.</p></div><div><h5>Action</h5><p>스크립트는 수집 · 비교, AI 에이전트는 판단 · 정리, 사람은 승인으로 역할을 나눠 지식 저장소와 평일 09:00 무인 동기화를 구축했습니다.</p></div><div class="r"><h5>Result</h5><p>이슈 439 · TC 1,372 · 정책 18 · 인사이트 38이 한 곳에 연결되고, 기획 변경은 다음 날 아침 리포트에서 영향받는 TC 수정안과 함께 확인합니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 단독 기획 · 설계 · 구축 · 운영 (3.5주, 이후 운영 중)</p><ol><li><b>수집 · 비교는 스크립트, 판단은 AI, 확정은 사람으로 나눴습니다.</b> <em>AI에게 수집까지 맡기면 같은 입력에도 결과가 매번 달라졌기 때문입니다.</em></li><li><b>기획 결정을 정책 문서에 자동 등록하지 않고 “후보”로만 올렸습니다.</b> <em>댓글을 잘못 읽어 틀린 정책이 확정되면, 그 정책을 근거로 만든 TC까지 함께 틀리게 됩니다.</em></li><li><b>기획자에게 새 도구를 요구하지 않고, 평소 쓰는 댓글을 읽어 왔습니다.</b> <em>따로 기록하는 일이 번거로워서 정책 문서가 쌓이지 않았기 때문입니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
+<div class="wrap"><div class="psr"><div><h5>Problem</h5><p>버그는 ClickUp, TC는 시트, 기획은 Figma, 결정은 댓글. “이 기능 정책이 뭐였지?”에 답하려면 네 곳을 찾아봐야 했고, 기획이 바뀌어도 알기 어려웠습니다.</p></div><div><h5>Action</h5><p>스크립트는 수집 · 비교, AI 에이전트는 판단 · 정리, 사람은 승인으로 역할을 나눠 지식 저장소와 평일 09:00 무인 동기화를 구축했습니다.</p></div><div class="r"><h5>Result</h5><p>이슈 597 · TC 1,634 · 정책 29 · 인사이트 46이 한 곳에 연결되고, 기획 변경은 다음 날 아침 리포트에서 영향받는 TC 수정안과 함께 확인합니다.</p></div></div><div class="mine"><h5>제 판단과 기여</h5><p class="role"><b>역할</b> · 단독 기획 · 설계 · 구축 · 운영 (3.5주, 이후 운영 중)</p><ol><li><b>수집 · 비교는 스크립트, 판단은 AI, 확정은 사람으로 나눴습니다.</b> <em>AI에게 수집까지 맡기면 같은 입력에도 결과가 매번 달라졌기 때문입니다.</em></li><li><b>기획 결정을 정책 문서에 자동 등록하지 않고 “후보”로만 올렸습니다.</b> <em>댓글을 잘못 읽어 틀린 정책이 확정되면, 그 정책을 근거로 만든 TC까지 함께 틀리게 됩니다.</em></li><li><b>기획자에게 새 도구를 요구하지 않고, 평소 쓰는 댓글을 읽어 왔습니다.</b> <em>따로 기록하는 일이 번거로워서 정책 문서가 쌓이지 않았기 때문입니다.</em></li></ol></div></div><div class="wrap" style="padding-top:8px;padding-bottom:20px">
 <details open>
   <summary>왜 만들었는가 · 시스템 구조<span class="meta">스크립트 · AI · 사람의 역할 분리</span></summary>
   <div class="det">
@@ -111,7 +111,7 @@
       <tbody>
         <tr><td><strong>티켓</strong></td><td>새 기능(EPIC) → 프로젝트 4종 문서 생성, 버그 → 이슈 노트, 디자인 이슈 → 이력 표. 비슷한 인사이트 자동 연결</td></tr>
         <tr><td><strong>댓글</strong></td><td>티켓 · 하위 태스크 댓글 수집 → 이슈 노트에 덧붙임, 기획 답변을 결정로그에 반영</td></tr>
-        <tr><td><strong>TC · run</strong></td><td>TC 1,372건 스냅샷, TC 공백(회귀 TC 없는 버그 등) 분석, 실행 결과를 마스터 TC에 반영</td></tr>
+        <tr><td><strong>TC · run</strong></td><td>TC 1,634건 스냅샷, TC 공백(회귀 TC 없는 버그 등) 분석, 실행 결과를 마스터 TC에 반영</td></tr>
         <tr><td><strong>Figma</strong></td><td>기획서 전 페이지 문구 · 코멘트 변경 감지</td></tr>
         <tr><td><strong>자동화</strong></td><td>E2E 자동화 프로젝트의 TC 연결 · 실행 결과 추적</td></tr>
         <tr><td><strong>종료 기능</strong></td><td>EPIC이 닫히면 인사이트 추출 → 누적 컨텍스트 갱신 → Archive 이동</td></tr>
@@ -179,7 +179,7 @@
         예: 신규 기능 TC <strong>36건 초안 → 검토로 3건 삭제 · 2건 수정 → 33건 생성</strong>, 요구사항 연결까지 자동</li>
       <li><strong>커버리지</strong>: 회귀 TC 없는 버그, TC 없는 기능 · 정책을 자동 집계</li>
       <li><strong>자동화 추적</strong>: E2E 코드의 TC 어노테이션과 실행 리포트를 읽어
-        <strong>자동화 대상 760 중 391건(51%)</strong>, 기능 영역별 남은 대상, 새 Fail을 매일 추적 <span class="nb">(<a href="automation.html">CASE-04</a>)</span></li>
+        <strong>전체 TC 1,634 중 1,090건(67%) 자동화</strong>, 기능 영역별 남은 대상, 새 Fail을 매일 추적 <span class="nb">(<a href="automation.html">CASE-04</a>)</span></li>
       <li><strong>run 도구</strong>: 스프레드시트 매크로를 ClickUp용 GUI · CLI로 재구현 (조건 필터로 run 생성, 완료 기록, 결함 연결, 결과 집계)</li>
       <li><strong>Test Plan · Report 스킬</strong>: 팀 문서 양식을 읽어 따르고, 범위는 버전 티켓 목록, TC는 run, 결과는 run 통계 · 티켓 댓글에서 가져옴.
         <strong>Plan과 Report를 한 쌍으로</strong> 다뤄 같은 범위 · 합격 기준 · run을 공유하고 Plan 항목마다 결과가 붙는다</li>
@@ -230,16 +230,16 @@
 </details>
 
 <details>
-  <summary>결과 · 배운 점 · 다음 단계<span class="meta">3.5주 · 커밋 182 · 무인 동기화 21회</span></summary>
+  <summary>결과 · 배운 점 · 다음 단계<span class="meta">3.5주 · 커밋 336 · 무인 동기화 53회</span></summary>
   <div class="det">
     <div class="tw"><table>
       <thead><tr><th style="width:200px">지표</th><th>수치</th></tr></thead>
       <tbody>
-        <tr><td><strong>이슈 노트</strong></td><td>439 (ClickUp 버그 387건 일괄 이관 + 매일 자동 추가)</td></tr>
-        <tr><td><strong>TC</strong></td><td>1,372 동기화, 자동화 대상 760 중 391 자동화 추적</td></tr>
-        <tr><td><strong>정책 노트 · 기능 사전</strong></td><td>18 · 46</td></tr>
-        <tr><td><strong>인사이트 (재사용 원칙)</strong></td><td>38 (근거 수 기준 상위 10개를 누적 컨텍스트로 유지)</td></tr>
-        <tr><td><strong>자동 동기화</strong></td><td>21회 (평일 매일, 무인)</td></tr>
+        <tr><td><strong>이슈 노트</strong></td><td>597 (ClickUp 버그 387건 일괄 이관 + 매일 자동 추가)</td></tr>
+        <tr><td><strong>TC</strong></td><td>1,634 동기화, 그중 1,090건(67%) 자동화</td></tr>
+        <tr><td><strong>정책 노트 · 기능 사전</strong></td><td>29 · 46</td></tr>
+        <tr><td><strong>인사이트 (재사용 원칙)</strong></td><td>46 (근거 수 기준 상위 10개를 누적 컨텍스트로 유지)</td></tr>
+        <tr><td><strong>자동 동기화</strong></td><td>53회 (평일 매일, 무인)</td></tr>
         <tr><td><strong>구성 요소</strong></td><td>Python 스크립트 18, 에이전트 스킬 7</td></tr>
       </tbody>
     </table></div>

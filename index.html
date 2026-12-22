@@ -152,7 +152,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h"><span class="h1-a">산업 AI 제품을 검증하는</span> <span class="h1-b"><span class="h1-acc">SW QA</span> 엔지니어</span> <span class="h1-c">김상옥</span></h1>
-        <p class="hero__lead">QA 체계가 없던 곳에 판정 기준과 배포 게이트를 세우고, AI 에이전트로 지식 관리와 TC 작성을 자동화합니다. 3일 걸리던 회귀 검증은 자동화 TC 1,000건 이상을 무인으로 돌려 5시간 이내로 줄였습니다.</p>
+        <p class="hero__lead">QA 체계가 없던 곳에 판정 기준과 배포 게이트를 세우고, AI 에이전트로 지식 관리와 TC 작성을 자동화합니다. 3일 걸리던 회귀 검증은 자동화 TC 1,000건 이상을 무인으로 돌려 7시간 이내(클라우드 기준)로 줄였습니다.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#work">작업 사례 보기</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -166,7 +166,7 @@
       <div class="section-head"><h2 id="work-h">대표 작업 사례</h2><p>사례를 누르면 문제, 한 일, 결과가 티켓 형태로 열립니다.</p></div>
       <div class="grid grid--top fill">
         <ul class="rows span-6">
-          <li><a class="case" href="vault.html"><span class="rows__name">QA 지식 관리 시스템 구축</span><p>흩어진 티켓과 TC를 한 저장소에 모아 매일 무인으로 갱신합니다.</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>이슈 439 · TC 1,372</b> 지식</div><div><b>평일 09:00 무인</b> 동기화</div><div><b>사람 승인 후</b> 외부 쓰기</div></div></div></a></li>
+          <li><a class="case" href="vault.html"><span class="rows__name">QA 지식 관리 시스템 구축</span><p>흩어진 티켓과 TC를 한 저장소에 모아 매일 무인으로 갱신합니다.</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>이슈 597 · TC 1,634</b> 지식</div><div><b>평일 09:00 무인</b> 동기화</div><div><b>사람 승인 후</b> 외부 쓰기</div></div></div></a></li>
           <li><a class="case" href="askbot.html"><span class="rows__name">지식 관리 시스템 기반 정책 도우미 Agent</span><p>멘션 한 줄에 원본 링크가 붙은 답을 약 15초 안에 줍니다.</p><span class="rows__value"><span class="case-id">CASE-02</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>멘션 한 줄 · 약 15초</b> 질문</div><div><b>읽기 전용</b> 권한</div></div></div></a></li>
           <li><a class="case" href="process.html"><span class="rows__name">QA 프로세스와 배포 게이트 설계</span><p>Root Cause 작성을 의무화하고 배포 게이트에 NO-GO 차단권을 붙였습니다.</p><span class="rows__value"><span class="case-id">CASE-03</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>Root Cause 의무화 · AI 작성</b> RCA</div><div><b>NO-GO 차단권</b> 배포 게이트</div><div><b>Pass 97.3% 판정</b> Exit Criteria</div></div></div></a></li>
           <li><a class="case" href="automation.html"><span class="rows__name">Playwright 회귀 자동화</span><p>실서버 환경에서 자동화 TC를 250건에서 1,000건 이상으로 늘렸습니다.</p><span class="rows__value"><span class="case-id">CASE-04</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">운영 중</span><div class="metrics"><div><b>250 → 1,000+</b> 자동화 TC</div><div><b>3 worker</b> 병렬</div><div><b>하루 2회 검증</b> RC</div></div></div></a></li>
@@ -199,7 +199,7 @@
       <div class="section-head"><h2 id="standards-h">일할 때 지키는 기준</h2><p>기준마다 실제 업무 화면을 붙였습니다.</p></div>
       <ul class="std">
         <li><img src="assets/img/wf-auto-2.png" alt="우선순위가 Urgent로 오르면 Slack에 공지하는 트래커 자동화 규칙" loading="lazy" data-source="client"><h3>누가 봐도 같은 판정</h3><p>Priority는 4단계 판단 흐름으로, RC 종료는 잔여 Urgent 0건과 Pass Rate 95%로 정했습니다.</p></li>
-        <li><img src="assets/img/xray-req.png" alt="요구사항 하나에서 연결된 TC와 버전별 실행 결과를 따라가는 추적성 화면" loading="lazy" data-source="client"><h3>통과한 테스트도 근거를 남긴다</h3><p>요구사항, TC, 결함을 한 줄로 이어 신규 기능 요구사항 커버리지 100%를 맞췄습니다.</p></li>
+        <li><img src="assets/img/xray-req.png" alt="요구사항 하나에서 연결된 TC와 버전별 실행 결과를 따라가는 추적성 화면" loading="lazy" data-source="client"><h3>통과한 테스트도 근거를 남긴다</h3><p>요구사항, TC, 결함을 한 줄로 이어 어느 버전에서 확인했는지 따라갈 수 있습니다.</p></li>
         <li><img src="assets/img/api-postman.png" alt="Postman으로 타입·정밀도 경계값을 직접 보내 서버의 수용 범위를 확인하는 화면" loading="lazy" data-source="client"><h3>화면 뒤 서버까지 확인한다</h3><p>프론트에서 막힌 값을 API로 직접 보내, 서버 검증 부재와 관리자 화면의 XSS 경로를 찾았습니다.</p></li>
         <li><img src="assets/img/tc-ticket.jpg" alt="티켓에 분석 코멘트가 붙고 Related TC 필드에 TC가 연결된 화면" loading="lazy" data-source="client"><h3>AI 결과는 사람이 확인한 뒤 확정</h3><p>에이전트가 쓴 TC는 색으로 표시되어 시트에 들어가고, 담당자가 확인해야 확정됩니다.</p></li>
       </ul>

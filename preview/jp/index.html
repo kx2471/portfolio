@@ -154,7 +154,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h"><span class="h1-a">産業AIを検証する</span> <span class="h1-b"><span class="h1-acc">SW QA</span> <span class="nw">エンジニア</span></span> <span class="h1-c">キム・サンオク</span></h1>
-        <p class="hero__lead">QA体制のない環境に判定基準とデプロイゲートを設け、AIエージェントでナレッジ管理とTC作成を自動化しています。3日かかっていた回帰検証は、自動化TC 1,000件以上の無人実行で5時間以内に短縮しました。</p>
+        <p class="hero__lead">QA体制のない環境に判定基準とデプロイゲートを設け、AIエージェントでナレッジ管理とTC作成を自動化しています。3日かかっていた回帰検証は、自動化TC 1,000件以上の無人実行で7時間以内（クラウド環境）に短縮しました。</p>
         <div class="btn-row"><a class="btn btn--primary" href="#work">取り組みを見る</a></div>
       </div>
       <div class="hero__media span-6 start-7">
@@ -168,7 +168,7 @@
       <div class="section-head"><h2 id="work-h">代表的な取り組み</h2><p>押すと課題・取り組み・成果がチケット形式で開きます。</p></div>
       <div class="grid grid--top fill">
         <ul class="rows span-6">
-          <li><a class="case" href="vault.html"><span class="rows__name">QAナレッジ管理システム</span><p>散らばったチケットとTCを一つのリポジトリに集め、毎日無人で更新します。</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>イシュー439 · TC 1,372</b> ナレッジ</div><div><b>平日09:00 無人</b> 同期</div><div><b>人の承認後のみ</b> 外部書き込み</div></div></div></a></li>
+          <li><a class="case" href="vault.html"><span class="rows__name">QAナレッジ管理システム</span><p>散らばったチケットとTCを一つのリポジトリに集め、毎日無人で更新します。</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>イシュー597 · TC 1,634</b> ナレッジ</div><div><b>平日09:00 無人</b> 同期</div><div><b>人の承認後のみ</b> 外部書き込み</div></div></div></a></li>
           <li><a class="case" href="askbot.html"><span class="rows__name">ナレッジ基盤の仕様Agent</span><p>メンション一行で、元資料のリンク付きの回答を約15秒で返します。</p><span class="rows__value"><span class="case-id">CASE-02</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>メンション一行 · 約15秒</b> 質問</div><div><b>読み取り専用</b> 権限</div></div></div></a></li>
           <li><a class="case" href="process.html"><span class="rows__name">QAプロセスとデプロイゲート</span><p>Root Causeの記入を必須化し、デプロイゲートにNO-GOの差し止め権を設けました。</p><span class="rows__value"><span class="case-id">CASE-03</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>Root Cause必須化・AI作成</b> RCA</div><div><b>NO-GOによる差し止め権</b> デプロイゲート</div><div><b>Pass 97.3%で判定</b> Exit Criteria</div></div></div></a></li>
           <li><a class="case" href="automation.html"><span class="rows__name">Playwright回帰自動化</span><p>実サーバー環境で、自動化TCを250件から1,000件以上に増やしました。</p><span class="rows__value"><span class="case-id">CASE-04</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>250 → 1,000+</b> 自動化TC</div><div><b>3 worker</b> 並列</div><div><b>1日2回検証</b> RC</div></div></div></a></li>
@@ -201,7 +201,7 @@
       <div class="section-head"><h2 id="standards-h">仕事で守っている基準</h2><p>基準ごとに、実際の業務画面を添えました。</p></div>
       <ul class="std">
         <li><img src="../assets/img/wf-auto-2.png" alt="PriorityがUrgentに上がるとSlackへ通知するトラッカーの自動化ルール" loading="lazy" data-source="client"><h3>誰が見ても同じ判定</h3><p>Priorityは4段階の判断フローで、RCの終了は残りUrgent 0件・Pass率95%で決めました。</p></li>
-        <li><img src="../assets/img/xray-req.png" alt="一つの要件から、つながるTCとバージョン別の実行結果をたどるトレーサビリティ画面" loading="lazy" data-source="client"><h3>通過したテストも根拠を残す</h3><p>要件・TC・不具合を一本につなぎ、新機能の要件カバレッジを100%にしました。</p></li>
+        <li><img src="../assets/img/xray-req.png" alt="一つの要件から、つながるTCとバージョン別の実行結果をたどるトレーサビリティ画面" loading="lazy" data-source="client"><h3>通過したテストも根拠を残す</h3><p>要件・TC・不具合を一本につなぎ、どのバージョンで確認したかをたどれます。</p></li>
         <li><img src="../assets/img/api-postman.png" alt="Postmanで型・精度の境界値を直接送り、サーバーの受け入れ範囲を確かめる画面" loading="lazy" data-source="client"><h3>画面の裏のサーバーまで確かめる</h3><p>フロントで止まった値をAPIで直接送り、サーバー側検証の欠如と管理画面のXSS経路を見つけました。</p></li>
         <li><img src="../assets/img/tc-ticket.jpg" alt="チケットに分析コメントが付き、Related TCフィールドにTCが連携された画面" loading="lazy" data-source="client"><h3>AIの結果は人が確認して確定</h3><p>エージェントが書いたTCは色付きの行としてシートに入り、担当者の確認で確定します。</p></li>
       </ul>
