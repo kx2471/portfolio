@@ -1,21 +1,9 @@
 /* ---- UI 문구 (페이지 언어에 따라) ---- */
 var PF_JA = (document.documentElement.lang || '').toLowerCase().indexOf('ja') === 0;
 var PF_T = PF_JA ? {
-  overview:'概要', overviewSub:'課題 · 取り組み · 成果',
-  detail:'詳細な記録', detailSub:'設計判断 · 運用画面',
-  close:'閉じる', openFull:'ページ全体で開く →', loading:'読み込み中…',
-  cantShow:'内容を表示できません。', assignee:'キム・サンオク',
-  detailCount:function(n){ return '詳細な記録 ' + n + '件'; },
-  detailNext:'設計判断 · 実際の運用画面 · トラブルシューティング',
-  zoom:'拡大表示', swipe:'← 横にスワイプして表示 →'
+  close:'閉じる', zoom:'拡大表示', swipe:'← 横にスワイプして表示 →'
 } : {
-  overview:'개요', overviewSub:'문제 · 한 일 · 결과',
-  detail:'상세 기록', detailSub:'설계 판단 · 운영 화면',
-  close:'닫기', openFull:'전체 페이지로 열기 →', loading:'불러오는 중…',
-  cantShow:'내용을 표시할 수 없습니다.', assignee:'김상옥',
-  detailCount:function(n){ return '상세 기록 ' + n + '개'; },
-  detailNext:'설계 판단 · 실제 운영 화면 · 트러블슈팅',
-  zoom:'확대 보기', swipe:'← 옆으로 밀어서 보기 →'
+  close:'닫기', zoom:'확대 보기', swipe:'← 옆으로 밀어서 보기 →'
 };
 
 (function(){
@@ -111,229 +99,8 @@ var PF_T = PF_JA ? {
 })();
 
 /* ==========================================================
-   Task Modal — 케이스 카드를 태스크 창으로 열기
-   ========================================================== */
-(function(){
-  var cases = [].slice.call(document.querySelectorAll('a.case[href$=".html"]'));
-  if(!cases.length || !window.fetch || !window.DOMParser) return;   // 미지원 → 일반 링크로 동작
-
-  var cache = {}, lastFocus = null, back = null, open = false;
-
-  function build(){
-    back = document.createElement('div');
-    back.className = 'tm-back';
-    back.setAttribute('role','dialog');
-    back.setAttribute('aria-modal','true');
-    back.innerHTML =
-      '<div class="tm" role="document">' +
-        '<div class="tm-tabs">' +
-          '<div class="tm-seg" role="tablist">' +
-            '<button type="button" class="on" data-tab="task" role="tab" aria-selected="true">' +
-              '<span class="ic">📋</span><span class="tx">' +
-              '<span class="tt">' + PF_T.overview + '</span><span class="sb">' + PF_T.overviewSub + '</span></span></button>' +
-            '<button type="button" data-tab="detail" role="tab" aria-selected="false">' +
-              '<span class="ic">🔍</span><span class="tx">' +
-              '<span class="tt">' + PF_T.detail + '</span><span class="sb">' + PF_T.detailSub + '</span></span>' +
-              '<span class="ct">0</span></button>' +
-          '</div>' +
-          '<button type="button" class="tm-x" aria-label="' + PF_T.close + '">✕</button>' +
-        '</div>' +
-        '<div class="tm-body"></div>' +
-        '<div class="tm-foot">' +
-          '<span class="meta"></span>' +
-          '<button type="button" class="tm-btn tm-close">' + PF_T.close + '</button>' +
-          '<a class="tm-btn pri tm-full" href="#">' + PF_T.openFull + '</a>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(back);
-
-    back.addEventListener('click', function(e){
-      if(e.target === back) close();
-      if(e.target.closest('.tm-x, .tm-close')) close();
-      var tab = e.target.closest('[data-tab]');
-      if(tab) switchTab(tab.dataset.tab);
-    });
-    document.addEventListener('keydown', function(e){
-      if(!open) return;
-      if(e.key === 'Escape'){ close(); return; }
-      if(e.key === 'ArrowRight'){ cycleTab(1); e.preventDefault(); return; }
-      if(e.key === 'ArrowLeft'){ cycleTab(-1); e.preventDefault(); return; }
-      if(e.key === 'Tab') trap(e);
-    });
-  }
-
-  function trap(e){
-    var f = back.querySelectorAll('button, a[href], summary, [tabindex]:not([tabindex="-1"])');
-    if(!f.length) return;
-    var first = f[0], last = f[f.length-1];
-    if(e.shiftKey && document.activeElement === first){ last.focus(); e.preventDefault(); }
-    else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
-  }
-
-  function switchTab(name){
-    [].slice.call(back.querySelectorAll('.tm-seg .pulse')).forEach(function(b){ b.classList.remove('pulse'); });
-    [].slice.call(back.querySelectorAll('[data-tab]')).forEach(function(b){
-      var on = b.dataset.tab === name;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    var body = back.querySelector('.tm-body');
-    body.removeAttribute('data-anim');
-    [].slice.call(body.querySelectorAll('[data-pane]')).forEach(function(p){
-      p.style.display = (p.dataset.pane === name) ? '' : 'none';
-    });
-    void body.offsetWidth;                 // 리플로우 → 애니메이션 재생
-    body.setAttribute('data-anim','1');
-    body.scrollTop = 0;
-  }
-
-  function cycleTab(dir){
-    var tabs = [].slice.call(back.querySelectorAll('[data-tab]'));
-    var i = tabs.findIndex(function(t){ return t.classList.contains('on'); });
-    if(i < 0) return;
-    switchTab(tabs[(i + dir + tabs.length) % tabs.length].dataset.tab);
-  }
-
-  function esc(s){ return (s||'').replace(/[&<>"]/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-
-  function render(data, card){
-    var body = back.querySelector('.tm-body');
-    var id = card.querySelector('.case-id') ? card.querySelector('.case-id').textContent.trim() : '';
-    var state = card.querySelector('.chip-st') ? card.querySelector('.chip-st').textContent.trim() : '';
-    var metrics = [].slice.call(card.querySelectorAll('.metrics div')).map(function(d){
-      var b = d.querySelector('b');
-      return b ? '<span class="f"><b>' + esc(b.textContent.trim()) + '</b> ' +
-                 esc(d.textContent.replace(b.textContent,'').trim()) + '</span>' : '';
-    }).join('');
-
-    back.querySelector('.tm-full').href = data.href;
-    back.querySelector('.tm-foot .meta').textContent = id + ' · ' + data.sections + ' sections';
-    var ct = back.querySelector('.tm-seg .ct');
-    if(ct) ct.textContent = data.sections;
-
-    body.innerHTML =
-      '<div data-pane="task">' +
-        '<div class="tm-crumb"><span class="pill">PORTFOLIO</span><span class="sep">/</span>' +
-          '<span class="pill">CASES</span><span class="sep">/</span><span>' + esc(id) + '</span></div>' +
-        '<h2 class="tm-title">' + esc(data.title) + '</h2>' +
-        '<div class="tm-chips">' +
-          (state ? '<span class="f state">' + esc(state) + '</span>' : '') +
-          '<span class="f">Assignee <b>' + PF_T.assignee + '</b></span>' +
-          '<span class="f">Type <b>Case Study</b></span>' +
-          metrics +
-        '</div>' +
-        (data.psr || '') +
-        (data.mine || '') +
-        '<div class="tm-prog"><div class="lb"><span>Progress</span><span>100%</span></div>' +
-          '<div class="track"><div class="fill"></div></div></div>' +
-        '<div class="tm-lede">' + (data.lede || '') + '</div>' +
-        '<button type="button" class="tm-next" data-tab="detail">' +
-          '<span class="l"><b>' + PF_T.detailCount(data.sections) + '</b>' +
-          '<em>' + PF_T.detailNext + '</em></span>' +
-          '<span class="a">→</span></button>' +
-      '</div>' +
-      '<div data-pane="detail" style="display:none">' + (data.detail || '') + '</div>';
-
-    switchTab('task');
-    var dt = back.querySelector('[data-tab="detail"]');
-    if(dt && data.sections > 0){
-      dt.classList.remove('pulse');
-      void dt.offsetWidth;
-      dt.classList.add('pulse');
-    }
-    requestAnimationFrame(function(){
-      var f = body.querySelector('.tm-prog .fill');
-      if(f) f.style.width = '100%';
-    });
-  }
-
-  function load(href){
-    if(cache[href]) return Promise.resolve(cache[href]);
-    return fetch(href).then(function(r){ return r.text(); }).then(function(html){
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      var h1 = doc.querySelector('.phead h1');
-      var lede = doc.querySelector('.phead .lede');
-      var psr = doc.querySelector('.psr');
-      var mine = doc.querySelector('.mine');
-      var wrap = doc.querySelectorAll('.wrap');
-      var detail = '';
-      // 본문(details 블록들)이 들어있는 마지막 .wrap
-      for(var i = wrap.length - 1; i >= 0; i--){
-        if(wrap[i].querySelector('details')){ detail = wrap[i].innerHTML; break; }
-      }
-      // 이미지 지연 로딩 유지
-      var d = {
-        title: h1 ? h1.textContent.trim() : '',
-        lede: lede ? '<p style="font-size:14.6px;color:var(--ink2)">' + lede.innerHTML + '</p>' : '',
-        psr: psr ? '<div class="tm-psr">' + psr.innerHTML + '</div>' : '',
-        mine: mine ? mine.outerHTML : '',
-        detail: detail,
-        sections: (detail.match(/<details/g) || []).length,
-        href: href
-      };
-      cache[href] = d;
-      return d;
-    });
-  }
-
-  function show(card){
-    if(!back) build();
-    lastFocus = document.activeElement;
-    open = true;
-    document.body.classList.add('tm-open');
-    back.classList.add('on');
-    var body = back.querySelector('.tm-body');
-    body.innerHTML = '<div class="tm-load"><span>' + PF_T.loading + '</span></div>';
-    back.querySelector('.tm-x').focus();
-
-    load(card.getAttribute('href')).then(function(d){
-      if(!open) return;
-      try{
-        render(d, card);
-      }catch(err){
-        // 렌더 실패는 네트워크 실패와 구분 — 모달만 닫고 페이지로 넘기지 않음
-        console.error('[modal] render failed', err);
-        body.innerHTML = '<div class="tm-load">' + PF_T.cantShow + ' ' +
-          '<a href="' + card.getAttribute('href') + '">' + PF_T.openFull + '</a></div>';
-      }
-    }).catch(function(err){
-      // fetch 자체가 실패한 경우에만 이동 (file:// 등)
-      console.warn('[modal] fetch failed → 페이지 이동', err);
-      if(open){ close(); location.href = card.getAttribute('href'); }
-    });
-  }
-
-  function close(){
-    if(!open) return;
-    open = false;
-    back.classList.remove('on');
-    document.body.classList.remove('tm-open');
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  function onClick(e){
-    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // 새 탭 열기는 그대로
-    e.preventDefault();
-    show(this);
-  }
-  cases.forEach(function(a){
-    if(a.dataset.tmBound) return;
-    a.dataset.tmBound = '1';
-    a.addEventListener('click', onClick);
-  });
-
-  /* 뒤로가기(bfcache) 복원 시 모달이 열린 채 남아 있으면 정리 */
-  window.addEventListener('pageshow', function(){
-    if(open) close();
-    document.body.classList.remove('tm-open');
-    if(back) back.classList.remove('on');
-  });
-})();
-
-/* ==========================================================
    Lightbox — 사진·영상을 누르면 확대, 다시 누르면 닫힘
-   모달 안에 나중에 들어온 사진에도 동작하도록 문서 전체에서 위임 처리
+   문서 전체에서 위임 처리
    ========================================================== */
 (function(){
   var lb = null, last = null;
@@ -394,7 +161,7 @@ var PF_T = PF_JA ? {
     lb.classList.remove('on');
     var v = lb.querySelector('video'); if(v) v.pause();
     lb.querySelector('.media').innerHTML = '';
-    document.body.classList.remove('zoom-open');   // 태스크 모달의 스크롤 잠금(tm-open)은 따로 유지됨
+    document.body.classList.remove('zoom-open');
     if(last && last.focus) last.focus();
   }
 
@@ -407,7 +174,7 @@ var PF_T = PF_JA ? {
     open(el);
   });
 
-  // ESC는 확대 보기를 먼저 닫고, 뒤의 태스크 모달까지 닫히지 않게 막음
+  // ESC로 확대 보기 닫기
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && lb && lb.classList.contains('on')){
       e.stopImmediatePropagation(); e.preventDefault(); close();

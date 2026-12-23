@@ -42,12 +42,11 @@
   --display-tracking-xl: -0.026em;
 }
 </style>
-<link rel="stylesheet" href="../assets/case-modal.css">
 <style>
   /* page CSS: Japanese breaks at phrase boundaries where the browser can */
   html[lang="ja"] body { word-break: auto-phrase; overflow-wrap: anywhere; line-break: strict; }
   html[lang="ja"] h1 { word-break: normal; }
-  /* the case rows: each row is a link that opens the case as a ticket */
+  /* the case rows: each row is a link that opens the case page */
   #work .rows > li > a.case { display: contents; color: inherit; text-decoration: none; }
   #work .rows > li { cursor: pointer; }
   #work .case-meta { display: none; }
@@ -122,7 +121,7 @@
   .std h3 { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; }
   .std p { margin-top: var(--s-2); color: var(--ink); max-width: 52ch; }
   @media (max-width: 639px) { #standards { --hm: 2; } .std { grid-template-columns: minmax(0, 1fr); } .std img { aspect-ratio: 16 / 6; } }
-  /* tablet: the case lines go to the ticket; the list stays one screen */
+  /* tablet: the case lines go to the case page; the list stays one screen */
   @media (max-width: 1279px) { #work .rows > li p { display: none; } }
   @media (max-width: 1023px) { .shots { margin-top: var(--s-5); } }
   @media (max-width: 639px) { .shots img:not(.shots__main) { display: none; } }
@@ -188,7 +187,7 @@
 
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="work-h">代表的な取り組み</h2><p>押すと課題・取り組み・成果がチケット形式で開きます。</p></div>
+      <div class="section-head"><h2 id="work-h">代表的な取り組み</h2><p>押すと課題・取り組み・成果を確認できます。</p></div>
       <div class="grid grid--top fill">
         <ul class="rows span-6">
           <li><a class="case" href="vault.html"><span class="rows__name">QAナレッジ管理システム</span><p>散らばったチケットとTCを一つのリポジトリに集め、毎日無人で更新します。</p><span class="rows__value"><span class="case-id">CASE-01</span><span class="case-go" aria-hidden="true">→</span></span><div class="case-meta" hidden><span class="chip-st">運用中</span><div class="metrics"><div><b>イシュー597 · TC 1,634</b> ナレッジ</div><div><b>平日09:00 無人</b> 同期</div><div><b>人の承認後のみ</b> 外部書き込み</div></div></div></a></li>
