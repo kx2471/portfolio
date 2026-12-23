@@ -32,7 +32,16 @@
       그런데 기록만 되고 쓰는 곳이 없었습니다.
       매 스프린트마다 버그 티켓을 일일이 읽고, 회귀 TC를 설계하고, 시트에 기록하고,
       원본 티켓에 연결하는 일을 <strong>손으로 반복</strong>했습니다.</p>
-    <figure class="shot"><img src="assets/img/tc-flow.jpg" alt="설계 단계에서 그린 실제 동작 흐름. 티켓 본문·Custom Fields와 댓글·쓰레드를 병렬 조회한 뒤 설계하고, 세 개의 쓰기를 순차 게이팅으로 묶었다." loading="lazy"><figcaption>설계 단계에서 그린 실제 동작 흐름. 티켓 본문·Custom Fields와 댓글·쓰레드를 병렬 조회한 뒤 설계하고, 세 개의 쓰기를 순차 게이팅으로 묶었다.</figcaption></figure>
+    <div class="flow only-m">
+      <div class="node git"><b>티켓 ID 입력</b><em>DAISY-XXXX</em></div><div class="arrow">→</div>
+      <div class="node"><b>Claude Agent</b><em>티켓 조회 시작</em></div><div class="arrow">→</div>
+      <div class="node"><b>읽기 (병렬 조회)</b><em>댓글·쓰레드 / 티켓 본문·Custom Fields</em></div><div class="arrow">→</div>
+      <div class="node"><b>설계</b><em>회귀 TC 설계</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>1. Google Sheets</b><em>TC 행 추가 · 성공하면 다음으로</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>2. 티켓 코멘트 게시</b><em>plain text · 성공하면 다음으로</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>3. Related TC 필드</b><em>TC_ID append</em></div>
+    </div>
+    <figure class="shot only-w"><img src="assets/img/tc-flow.jpg" alt="설계 단계에서 그린 실제 동작 흐름. 티켓 본문·Custom Fields와 댓글·쓰레드를 병렬 조회한 뒤 설계하고, 세 개의 쓰기를 순차 게이팅으로 묶었다." loading="lazy"><figcaption>설계 단계에서 그린 실제 동작 흐름. 티켓 본문·Custom Fields와 댓글·쓰레드를 병렬 조회한 뒤 설계하고, 세 개의 쓰기를 순차 게이팅으로 묶었다.</figcaption></figure>
     <div class="note">
       세 가지 쓰기 작업은 <strong>앞 단계가 성공해야 다음이 진행</strong>됩니다.
       일부만 게시되는 일을 막기 위해서입니다.

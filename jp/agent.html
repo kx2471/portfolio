@@ -34,7 +34,16 @@
       しかし記録されるだけで、使う場がありませんでした。
       毎スプリント、不具合チケットを1件ずつ読み、回帰テストケースを設計し、シートに記録し、
       元のチケットに紐づける作業を<strong>手で繰り返して</strong>いました。</p>
-    <figure class="shot"><img src="../assets/img/tc-flow.jpg" alt="設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。" loading="lazy"><figcaption>設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。</figcaption></figure>
+    <div class="flow only-m">
+      <div class="node git"><b>チケットIDを入力</b><em>DAISY-XXXX</em></div><div class="arrow">→</div>
+      <div class="node"><b>Claude Agent</b><em>チケットの取得を開始</em></div><div class="arrow">→</div>
+      <div class="node"><b>読み取り（並行取得）</b><em>コメント・スレッド / チケット本文・Custom Fields</em></div><div class="arrow">→</div>
+      <div class="node"><b>設計</b><em>回帰TCを設計</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>1. Google Sheets</b><em>TC行を追加 · 成功したら次へ</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>2. チケットにコメント投稿</b><em>plain text · 成功したら次へ</em></div><div class="arrow">→</div>
+      <div class="node ok"><b>3. Related TCフィールド</b><em>TC_ID append</em></div>
+    </div>
+    <figure class="shot only-w"><img src="../assets/img/tc-flow.jpg" alt="設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。" loading="lazy"><figcaption>設計段階で描いた実際の動作フロー。チケット本文・Custom Fieldsとコメント・スレッドを並行して取得してから設計し、3つの書き込みを順次ゲーティングでつないだ。</figcaption></figure>
     <div class="note">
       3つの書き込みは、<strong>前の段階が成功して初めて次に進みます</strong>。
       一部だけが反映されるのを防ぐためです。

@@ -377,8 +377,12 @@ var PF_T = PF_JA ? {
     media.appendChild(node);
     lb.querySelector('.cap').textContent = cap ? cap.textContent.trim() : '';
     // 휴대폰에서 가로로 긴 사진은 옆으로 밀어서 보게
-    var w = el.naturalWidth || el.videoWidth || 0, h = el.naturalHeight || el.videoHeight || 1;
-    lb.classList.toggle('wide', node.tagName === 'IMG' && w / h > 1.25 && window.innerWidth <= 640);
+    function fit(){
+      var w = node.naturalWidth || el.naturalWidth || 0, h = node.naturalHeight || el.naturalHeight || 1;
+      lb.classList.toggle('wide', node.tagName === 'IMG' && w / h > 1.25 && w > window.innerWidth && window.innerWidth <= 640);
+    }
+    fit();
+    node.addEventListener('load', fit);   // 아직 덜 불러온 사진도 크기를 안 뒤에 다시 판단
     lb.classList.add('on');
     lb.scrollTop = 0; lb.scrollLeft = 0;
     document.body.classList.add('zoom-open');
@@ -409,4 +413,17 @@ var PF_T = PF_JA ? {
       e.stopImmediatePropagation(); e.preventDefault(); close();
     }
   }, true);
+})();
+
+/* 좁은 화면: 상단 CASE 메뉴에서 현재 페이지가 잘리지 않게 가운데로 */
+(function(){
+  var on = document.querySelector('.nav .menu a.on'), m = on && on.parentElement;
+  if(!m) return;
+  function center(){
+    if(m.scrollWidth <= m.clientWidth) return;
+    var a = on.getBoundingClientRect(), b = m.getBoundingClientRect();
+    m.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+  }
+  center();
+  window.addEventListener('load', center);
 })();

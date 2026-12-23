@@ -43,20 +43,20 @@
       <thead><tr><th style="width:190px">제약</th><th>그래서 무엇이 어려워지는가</th><th>해결 방식</th></tr></thead>
       <tbody>
         <tr><td><strong>산출물의 소속</strong><br><span class="before">모든 노드는 자기 프로젝트 안에서만 유효</span></td>
-            <td class="before">고정 프로젝트를 재사용하면 실행할 때마다 노드가 쌓여 결국 깨진다</td>
-            <td class="after">테스트마다 <strong>전용 프로젝트 생성 → 종료 시 삭제</strong>를 공용 헬퍼로 강제</td></tr>
+            <td data-label="그래서 무엇이 어려워지는가" class="before">고정 프로젝트를 재사용하면 실행할 때마다 노드가 쌓여 결국 깨진다</td>
+            <td data-label="해결 방식" class="after">테스트마다 <strong>전용 프로젝트 생성 → 종료 시 삭제</strong>를 공용 헬퍼로 강제</td></tr>
         <tr><td><strong>실서버 대상</strong><br><span class="before">목(mock) 없이 3개 실환경</span></td>
-            <td class="before">실패를 임의로 만들 수 없고, 서버 상태가 결과에 개입한다</td>
-            <td class="after">서버 정책을 <strong>실험으로 확인</strong>해 전제로 삼고, 장애는 요청 차단·주입으로 재현</td></tr>
+            <td data-label="그래서 무엇이 어려워지는가" class="before">실패를 임의로 만들 수 없고, 서버 상태가 결과에 개입한다</td>
+            <td data-label="해결 방식" class="after">서버 정책을 <strong>실험으로 확인</strong>해 전제로 삼고, 장애는 요청 차단·주입으로 재현</td></tr>
         <tr><td><strong>단일 공유 계정 + SSO</strong></td>
-            <td class="before">동시 로그인이 앞 세션을 끊어 병렬 실행이 성립하지 않는다</td>
-            <td class="after">세션 단위가 계정이 아니라 <strong>기기(User-Agent)</strong>임을 확인 → worker별 UA 분리</td></tr>
+            <td data-label="그래서 무엇이 어려워지는가" class="before">동시 로그인이 앞 세션을 끊어 병렬 실행이 성립하지 않는다</td>
+            <td data-label="해결 방식" class="after">세션 단위가 계정이 아니라 <strong>기기(User-Agent)</strong>임을 확인 → worker별 UA 분리</td></tr>
         <tr><td><strong>고비용 작업</strong><br><span class="before">모델 학습 30분~3시간</span></td>
-            <td class="before">소비 테스트마다 재학습하면 스위트를 운영할 수 없다</td>
-            <td class="after">학습 결과를 <strong>픽스처에 기록해 재사용</strong>: 타입당 1회로 고정</td></tr>
+            <td data-label="그래서 무엇이 어려워지는가" class="before">소비 테스트마다 재학습하면 스위트를 운영할 수 없다</td>
+            <td data-label="해결 방식" class="after">학습 결과를 <strong>픽스처에 기록해 재사용</strong>: 타입당 1회로 고정</td></tr>
         <tr><td><strong>비동기 장기 작업</strong><br><span class="before">완료 신호가 일시적 UI</span></td>
-            <td class="before">토스트를 기준으로 삼으면 부하 시 <strong>false PASS</strong>가 난다</td>
-            <td class="after">노드 상태 · 다운로드 파일 · <strong>요청 페이로드</strong>를 판정 근거로</td></tr>
+            <td data-label="그래서 무엇이 어려워지는가" class="before">토스트를 기준으로 삼으면 부하 시 <strong>false PASS</strong>가 난다</td>
+            <td data-label="해결 방식" class="after">노드 상태 · 다운로드 파일 · <strong>요청 페이로드</strong>를 판정 근거로</td></tr>
       </tbody>
     </table></div>
     <div class="note">
@@ -153,13 +153,13 @@
     <div class="tw"><table>
       <thead><tr><th>항목</th><th>Before</th><th>After</th></tr></thead>
       <tbody>
-        <tr><td>릴리스 회귀 검증</td><td class="before">수동 · 3일</td><td class="after">명령 한 줄 · 무인 실행 + Slack 자동 보고 · <strong>회차당 7시간 이내</strong> (클라우드 기준)</td></tr>
-        <tr><td>RC 검증 속도</td><td class="before">RC 하나에 하루</td><td class="after"><strong>RC3 · RC4를 같은 날 모두 검증</strong></td></tr>
-        <tr><td>cloud 병렬 실행</td><td class="before">SSO 개편 후 1 worker</td><td class="after">3 worker 복구</td></tr>
-        <tr><td>모델 학습 비용</td><td class="before">소비 테스트마다 재학습</td><td class="after">타입당 1회 · 픽스처 재사용</td></tr>
-        <tr><td>스위트 확장</td><td class="before">자동화 TC 250개</td><td class="after"><strong>1,000건 이상</strong>으로 확장 · 아키텍처 무변경</td></tr>
-        <tr><td>커버리지</td><td class="before">—</td><td class="after">개발 캔버스 <strong>80%</strong></td></tr>
-        <tr><td>검증 범위</td><td class="before">기능 동작</td><td class="after">기능 동작 + 모델 결과 품질 · 수정된 결함의 재발 여부</td></tr>
+        <tr><td>릴리스 회귀 검증</td><td data-label="Before" class="before">수동 · 3일</td><td data-label="After" class="after">명령 한 줄 · 무인 실행 + Slack 자동 보고 · <strong>회차당 7시간 이내</strong> (클라우드 기준)</td></tr>
+        <tr><td>RC 검증 속도</td><td data-label="Before" class="before">RC 하나에 하루</td><td data-label="After" class="after"><strong>RC3 · RC4를 같은 날 모두 검증</strong></td></tr>
+        <tr><td>cloud 병렬 실행</td><td data-label="Before" class="before">SSO 개편 후 1 worker</td><td data-label="After" class="after">3 worker 복구</td></tr>
+        <tr><td>모델 학습 비용</td><td data-label="Before" class="before">소비 테스트마다 재학습</td><td data-label="After" class="after">타입당 1회 · 픽스처 재사용</td></tr>
+        <tr><td>스위트 확장</td><td data-label="Before" class="before">자동화 TC 250개</td><td data-label="After" class="after"><strong>1,000건 이상</strong>으로 확장 · 아키텍처 무변경</td></tr>
+        <tr><td>커버리지</td><td data-label="Before" class="before">—</td><td data-label="After" class="after">개발 캔버스 <strong>80%</strong></td></tr>
+        <tr><td>검증 범위</td><td data-label="Before" class="before">기능 동작</td><td data-label="After" class="after">기능 동작 + 모델 결과 품질 · 수정된 결함의 재발 여부</td></tr>
       </tbody>
     </table></div>
     <div class="note">

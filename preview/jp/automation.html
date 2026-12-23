@@ -45,20 +45,20 @@
       <thead><tr><th style="width:190px">制約</th><th>そのため何が難しくなるか</th><th>解決方法</th></tr></thead>
       <tbody>
         <tr><td><strong>成果物の所属</strong><br><span class="before">すべてのノードは自分のプロジェクト内でのみ有効</span></td>
-            <td class="before">固定プロジェクトを使い回すと、実行のたびにノードが溜まり、いずれ壊れる</td>
-            <td class="after">テストごとに<strong>専用プロジェクトを作成 → 終了時に削除</strong>を共通ヘルパーで強制</td></tr>
+            <td data-label="そのため何が難しくなるか" class="before">固定プロジェクトを使い回すと、実行のたびにノードが溜まり、いずれ壊れる</td>
+            <td data-label="解決方法" class="after">テストごとに<strong>専用プロジェクトを作成 → 終了時に削除</strong>を共通ヘルパーで強制</td></tr>
         <tr><td><strong>実サーバーが対象</strong><br><span class="before">モックなしの実環境3つ</span></td>
-            <td class="before">失敗を意図的につくれず、サーバーの状態が結果に影響する</td>
-            <td class="after">サーバーの挙動を<strong>実験で確認して</strong>前提にし、障害はリクエストの遮断・注入で再現</td></tr>
+            <td data-label="そのため何が難しくなるか" class="before">失敗を意図的につくれず、サーバーの状態が結果に影響する</td>
+            <td data-label="解決方法" class="after">サーバーの挙動を<strong>実験で確認して</strong>前提にし、障害はリクエストの遮断・注入で再現</td></tr>
         <tr><td><strong>単一の共有アカウント + SSO</strong></td>
-            <td class="before">同時ログインが前のセッションを切るため、並列実行が成り立たない</td>
-            <td class="after">セッションの単位がアカウントではなく<strong>端末（User-Agent）</strong>であることを確認 → workerごとにUAを分離</td></tr>
+            <td data-label="そのため何が難しくなるか" class="before">同時ログインが前のセッションを切るため、並列実行が成り立たない</td>
+            <td data-label="解決方法" class="after">セッションの単位がアカウントではなく<strong>端末（User-Agent）</strong>であることを確認 → workerごとにUAを分離</td></tr>
         <tr><td><strong>高コストな処理</strong><br><span class="before">モデル学習に30分〜3時間</span></td>
-            <td class="before">利用するテストのたびに再学習すると、スイートを運用できない</td>
-            <td class="after">学習結果を<strong>フィクスチャに記録して再利用</strong>：タイプごとに1回に固定</td></tr>
+            <td data-label="そのため何が難しくなるか" class="before">利用するテストのたびに再学習すると、スイートを運用できない</td>
+            <td data-label="解決方法" class="after">学習結果を<strong>フィクスチャに記録して再利用</strong>：タイプごとに1回に固定</td></tr>
         <tr><td><strong>非同期の長時間処理</strong><br><span class="before">完了の合図が一時的なUI</span></td>
-            <td class="before">トーストを基準にすると、高負荷時に<strong>誤ったPASS</strong>が出る</td>
-            <td class="after">ノードの状態・ダウンロードファイル・<strong>リクエストペイロード</strong>を判定の根拠に</td></tr>
+            <td data-label="そのため何が難しくなるか" class="before">トーストを基準にすると、高負荷時に<strong>誤ったPASS</strong>が出る</td>
+            <td data-label="解決方法" class="after">ノードの状態・ダウンロードファイル・<strong>リクエストペイロード</strong>を判定の根拠に</td></tr>
       </tbody>
     </table></div>
     <div class="note">
@@ -155,13 +155,13 @@
     <div class="tw"><table>
       <thead><tr><th>項目</th><th>Before</th><th>After</th></tr></thead>
       <tbody>
-        <tr><td>リリース回帰テスト</td><td class="before">手作業 · 3日</td><td class="after">コマンド1行 · 無人実行 + Slackへ自動報告 · <strong>1回あたり7時間以内</strong>（クラウド環境）</td></tr>
-        <tr><td>RC検証のスピード</td><td class="before">RC 1つに1日</td><td class="after"><strong>RC3・RC4を同じ日に両方検証</strong></td></tr>
-        <tr><td>cloudでの並列実行</td><td class="before">SSO刷新後は1 worker</td><td class="after">3 workerに復旧</td></tr>
-        <tr><td>モデル学習のコスト</td><td class="before">利用するテストのたびに再学習</td><td class="after">タイプごとに1回 · フィクスチャを再利用</td></tr>
-        <tr><td>スイートの拡張</td><td class="before">自動化テストケース250件</td><td class="after"><strong>1,000件以上</strong>に拡張 · アーキテクチャ変更なし</td></tr>
-        <tr><td>カバレッジ</td><td class="before">—</td><td class="after">開発キャンバス<strong>80%</strong></td></tr>
-        <tr><td>検証範囲</td><td class="before">機能の動作</td><td class="after">機能の動作 + モデルの結果品質 · 修正した不具合の再発有無</td></tr>
+        <tr><td>リリース回帰テスト</td><td data-label="Before" class="before">手作業 · 3日</td><td data-label="After" class="after">コマンド1行 · 無人実行 + Slackへ自動報告 · <strong>1回あたり7時間以内</strong>（クラウド環境）</td></tr>
+        <tr><td>RC検証のスピード</td><td data-label="Before" class="before">RC 1つに1日</td><td data-label="After" class="after"><strong>RC3・RC4を同じ日に両方検証</strong></td></tr>
+        <tr><td>cloudでの並列実行</td><td data-label="Before" class="before">SSO刷新後は1 worker</td><td data-label="After" class="after">3 workerに復旧</td></tr>
+        <tr><td>モデル学習のコスト</td><td data-label="Before" class="before">利用するテストのたびに再学習</td><td data-label="After" class="after">タイプごとに1回 · フィクスチャを再利用</td></tr>
+        <tr><td>スイートの拡張</td><td data-label="Before" class="before">自動化テストケース250件</td><td data-label="After" class="after"><strong>1,000件以上</strong>に拡張 · アーキテクチャ変更なし</td></tr>
+        <tr><td>カバレッジ</td><td data-label="Before" class="before">—</td><td data-label="After" class="after">開発キャンバス<strong>80%</strong></td></tr>
+        <tr><td>検証範囲</td><td data-label="Before" class="before">機能の動作</td><td data-label="After" class="after">機能の動作 + モデルの結果品質 · 修正した不具合の再発有無</td></tr>
       </tbody>
     </table></div>
     <div class="note">

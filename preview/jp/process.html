@@ -54,12 +54,12 @@
     <div class="tw"><table>
       <thead><tr><th>領域</th><th>以前</th><th>導入した変化</th></tr></thead>
       <tbody>
-        <tr><td>Priorityの判断</td><td class="before">起票者の主観に依存</td><td class="after">4段階の判断フロー + 主要機能リスト・等級別の対応SLA</td></tr>
-        <tr><td>チケット種別</td><td class="before">Bug/Taskが混在し、集計不可</td><td class="after">Task Typeを分離 → BugだけにRCAの自動化を連携</td></tr>
-        <tr><td>不具合の記録</td><td class="before">「修正完了」だけが残り、原因が失われる</td><td class="after">Root Cause / Corrective Actionの記入を必須化</td></tr>
-        <tr><td>ステータス遷移</td><td class="before">手動で遷移し、漏れや逆行が多発</td><td class="after">Gitイベント → トラッカーのステータスを自動遷移</td></tr>
-        <tr><td>QA開始の条件</td><td class="before">口頭での確認が必要</td><td class="after">Fix/RC Versionの記入を条件に自動化</td></tr>
-        <tr><td>ブランチ運用</td><td class="before">命名規則がなく、削除タイミングも曖昧</td><td class="after">4種類のブランチを定義 + 命名・ライフサイクルのルール</td></tr>
+        <tr><td>Priorityの判断</td><td data-label="以前" class="before">起票者の主観に依存</td><td data-label="導入した変化" class="after">4段階の判断フロー + 主要機能リスト・等級別の対応SLA</td></tr>
+        <tr><td>チケット種別</td><td data-label="以前" class="before">Bug/Taskが混在し、集計不可</td><td data-label="導入した変化" class="after">Task Typeを分離 → BugだけにRCAの自動化を連携</td></tr>
+        <tr><td>不具合の記録</td><td data-label="以前" class="before">「修正完了」だけが残り、原因が失われる</td><td data-label="導入した変化" class="after">Root Cause / Corrective Actionの記入を必須化</td></tr>
+        <tr><td>ステータス遷移</td><td data-label="以前" class="before">手動で遷移し、漏れや逆行が多発</td><td data-label="導入した変化" class="after">Gitイベント → トラッカーのステータスを自動遷移</td></tr>
+        <tr><td>QA開始の条件</td><td data-label="以前" class="before">口頭での確認が必要</td><td data-label="導入した変化" class="after">Fix/RC Versionの記入を条件に自動化</td></tr>
+        <tr><td>ブランチ運用</td><td data-label="以前" class="before">命名規則がなく、削除タイミングも曖昧</td><td data-label="導入した変化" class="after">4種類のブランチを定義 + 命名・ライフサイクルのルール</td></tr>
       </tbody>
     </table></div>
 
@@ -109,14 +109,14 @@
     <div class="tw"><table>
       <thead><tr><th style="width:170px">状況</th><th>単純な実装</th><th>実際の設計</th></tr></thead>
       <tbody>
-        <tr><td>日付を<strong>初めて</strong>設定</td><td class="before">変更とみなして通知</td><td class="after">通知しない — 変更・削除のときだけ</td></tr>
-        <tr><td>開始日と期日を同時に変更</td><td class="before">通知が2件</td><td class="after">1件にまとめる</td></tr>
-        <tr><td>予定時刻より前にデプロイ</td><td class="before">予定時刻まで待つ</td><td class="after">確認次第すぐ✅で完了</td></tr>
-        <tr><td>未デプロイが続く</td><td class="before">1回警告して放置</td><td class="after">2時間おきに再通知</td></tr>
-        <tr><td>いつまでも出てこない</td><td class="before">無限に繰り返す → 通知疲れ</td><td class="after"><strong>24時間後に自動終了</strong></td></tr>
-        <tr><td>デプロイ日が変更された</td><td class="before">古い時刻を基準に誤検知</td><td class="after"><strong>1分以内に検知</strong> → 新しい基準で再始動</td></tr>
-        <tr><td>チケットが削除された</td><td class="before">孤立したリマインダーが鳴り続ける</td><td class="after">1分以内に自動で片付ける</td></tr>
-        <tr><td>判定ルールのないプロダクト</td><td class="before">誤検知の通知</td><td class="after">チケットのみ作成 · リマインダーは動かさない</td></tr>
+        <tr><td>日付を<strong>初めて</strong>設定</td><td data-label="単純な実装" class="before">変更とみなして通知</td><td data-label="実際の設計" class="after">通知しない — 変更・削除のときだけ</td></tr>
+        <tr><td>開始日と期日を同時に変更</td><td data-label="単純な実装" class="before">通知が2件</td><td data-label="実際の設計" class="after">1件にまとめる</td></tr>
+        <tr><td>予定時刻より前にデプロイ</td><td data-label="単純な実装" class="before">予定時刻まで待つ</td><td data-label="実際の設計" class="after">確認次第すぐ✅で完了</td></tr>
+        <tr><td>未デプロイが続く</td><td data-label="単純な実装" class="before">1回警告して放置</td><td data-label="実際の設計" class="after">2時間おきに再通知</td></tr>
+        <tr><td>いつまでも出てこない</td><td data-label="単純な実装" class="before">無限に繰り返す → 通知疲れ</td><td data-label="実際の設計" class="after"><strong>24時間後に自動終了</strong></td></tr>
+        <tr><td>デプロイ日が変更された</td><td data-label="単純な実装" class="before">古い時刻を基準に誤検知</td><td data-label="実際の設計" class="after"><strong>1分以内に検知</strong> → 新しい基準で再始動</td></tr>
+        <tr><td>チケットが削除された</td><td data-label="単純な実装" class="before">孤立したリマインダーが鳴り続ける</td><td data-label="実際の設計" class="after">1分以内に自動で片付ける</td></tr>
+        <tr><td>判定ルールのないプロダクト</td><td data-label="単純な実装" class="before">誤検知の通知</td><td data-label="実際の設計" class="after">チケットのみ作成 · リマインダーは動かさない</td></tr>
       </tbody>
     </table></div>
     <div class="why"><b>学んだこと</b>

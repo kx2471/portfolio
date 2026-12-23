@@ -116,10 +116,10 @@
     <div class="tw"><table>
       <thead><tr><th>表示</th><th>意味</th><th>扱い</th></tr></thead>
       <tbody>
-        <tr><td><strong>完了</strong></td><td>検証に合格</td><td>正常</td></tr>
-        <tr><td><strong>失敗</strong></td><td>期待結果と異なる — 理由と画面を一緒に提示</td><td>原因を確認</td></tr>
-        <tr><td><strong>不安定</strong></td><td>リトライで合格</td><td class="after">緑ではない · 確認が必要</td></tr>
-        <tr><td><strong>スキップ</strong></td><td>前提の失敗または中断により未実行</td><td>前提の結果から確認</td></tr>
+        <tr><td><strong>完了</strong></td><td data-label="意味">検証に合格</td><td data-label="扱い">正常</td></tr>
+        <tr><td><strong>失敗</strong></td><td data-label="意味">期待結果と異なる — 理由と画面を一緒に提示</td><td data-label="扱い">原因を確認</td></tr>
+        <tr><td><strong>不安定</strong></td><td data-label="意味">リトライで合格</td><td data-label="扱い" class="after">緑ではない · 確認が必要</td></tr>
+        <tr><td><strong>スキップ</strong></td><td data-label="意味">前提の失敗または中断により未実行</td><td data-label="扱い">前提の結果から確認</td></tr>
       </tbody>
     </table></div>
     <div class="why"><b>なぜ4つに分けたか</b>
@@ -151,12 +151,12 @@
     <div class="tw"><table>
       <thead><tr><th>項目</th><th>Before</th><th>After</th></tr></thead>
       <tbody>
-        <tr><td>実行できる人</td><td class="before">ターミナルを使えるQA 1人</td><td class="after">ブラウザのURL 1つで誰でも <span class="nb">（現在の主な利用者はQA）</span></td></tr>
-        <tr><td>実行の準備</td><td class="before">クローン・依存関係のインストール・環境変数・コマンドの習得</td><td class="after">インストール0ステップ · コマンド0行</td></tr>
-        <tr><td>同時実行の事故</td><td class="before">共有アカウントの衝突で両方とも失敗</td><td class="after">単独実行を保証 + 実行者・経過時間を表示</td></tr>
-        <tr><td>前提条件</td><td class="before">ユーザーが依存関係を把握して自分で選択</td><td class="after">ランナーが自動選択 · 含めた理由を表示</td></tr>
-        <tr><td>実行中の離脱</td><td class="before">セッションが切れると進捗が失われる</td><td class="after">再接続時にログ・進捗を復元（他の人の実行も含む）</td></tr>
-        <tr><td>結果の取得</td><td class="before">サーバーに残り、個人のPCに持ってくる手段がない</td><td class="after">レポート・スクリーンショットzipをワンクリックでダウンロード</td></tr>
+        <tr><td>実行できる人</td><td data-label="Before" class="before">ターミナルを使えるQA 1人</td><td data-label="After" class="after">ブラウザのURL 1つで誰でも <span class="nb">（現在の主な利用者はQA）</span></td></tr>
+        <tr><td>実行の準備</td><td data-label="Before" class="before">クローン・依存関係のインストール・環境変数・コマンドの習得</td><td data-label="After" class="after">インストール0ステップ · コマンド0行</td></tr>
+        <tr><td>同時実行の事故</td><td data-label="Before" class="before">共有アカウントの衝突で両方とも失敗</td><td data-label="After" class="after">単独実行を保証 + 実行者・経過時間を表示</td></tr>
+        <tr><td>前提条件</td><td data-label="Before" class="before">ユーザーが依存関係を把握して自分で選択</td><td data-label="After" class="after">ランナーが自動選択 · 含めた理由を表示</td></tr>
+        <tr><td>実行中の離脱</td><td data-label="Before" class="before">セッションが切れると進捗が失われる</td><td data-label="After" class="after">再接続時にログ・進捗を復元（他の人の実行も含む）</td></tr>
+        <tr><td>結果の取得</td><td data-label="Before" class="before">サーバーに残り、個人のPCに持ってくる手段がない</td><td data-label="After" class="after">レポート・スクリーンショットzipをワンクリックでダウンロード</td></tr>
       </tbody>
     </table></div>
     <div class="note">

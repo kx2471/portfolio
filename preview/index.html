@@ -86,6 +86,7 @@
   .car__who:has(.co-logo) { display: flex; align-items: baseline; gap: var(--s-3); }
   .car__who .co-logo { align-self: center; margin-block: -4px; }
   .co-logo + span { min-width: 0; max-width: 100%; }
+  @media (max-width: 639px) { .car__who .co-logo { width: auto; max-width: 76px; } }
   .co-logo + span .car__role { display: inline-block; }
   #career .t-small { margin-top: var(--s-6); }
   @media (max-width: 1023px) { .car__when, .car__who, .car__what { grid-column: 1 / -1; } .car__go { grid-column: 1 / -1; justify-self: start; } }
@@ -127,6 +128,22 @@
   @media (min-width: 640px) and (max-width: 1023px), (max-width: 379px) { #work { --hm: 2; } }
   #work .rows > li { padding-block: var(--s-3); }
   #work .rows > li:first-child { padding-top: 0; }
+  /* tablet and phone: a section takes its content's height, with even, shorter gaps between sections */
+  @media (max-width: 1023px) {
+    html { scroll-padding-top: var(--nav); }
+    main > :is(section, .section):is(*, .hero):not(#_), footer.closing:not(#_) { height: auto; min-height: 0; }
+    main > .section:not(#_) { padding-block: var(--gap-y); }
+    footer.closing:not(#_) { padding-block: var(--s-8) var(--s-6); }
+    :root { --gap-y: 56px; }
+    main > .hero:not(#_) { padding-block: calc(var(--nav) + var(--s-6)) var(--gap-y); }
+    main > .section.g2m:not(#_) > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+    main > .section:not(#_) > .wrap > .fill, main > .section:not(#_) .group, main > .section:not(#_) .group > .fill { flex: none; min-height: auto; height: auto; }
+    .hero-split > .hero-visual { flex: none; min-height: 0; height: auto; }
+  }
+  @media (max-width: 639px) {
+    :root { --gap-y: 40px; }
+    footer.closing:not(#_) { padding-block: var(--s-7) var(--s-6); }
+  }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>

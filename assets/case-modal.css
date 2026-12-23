@@ -169,7 +169,7 @@
 .tm-back .case > *{grid-column:1}
 .tm-back .case-top{grid-row:auto; flex-direction:row; align-items:center; gap:10px; margin-bottom:10px; padding:0}}
 .tm-back .grid{display:grid; gap:12px}
-.tm-back .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tm-back .g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .tm-back .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .tm-back .card{background:var(--card); border:1px solid var(--line); padding:20px 22px}
 .tm-back .card h3{font-size:16px; font-weight:700; margin-bottom:8px}
@@ -199,7 +199,7 @@
 .shot img{display:block; width:100%; height:auto}
 .tm-back .shot figcaption{font-size:12.5px; color:var(--muted); padding:9px 12px;
   border-top:1px solid var(--line-soft); line-height:1.55; background:var(--card)}
-.tm-back .shots2{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tm-back .shots2{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .tm-back h4.h{font-size:16px; font-weight:700; color:var(--ink); margin:26px 0 10px}
 .tm-back h4.h:first-child{margin-top:0}
 .tm-back .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0 16px}
@@ -445,7 +445,7 @@ body.tm-open{overflow:hidden}
 .zoom .x:hover{background:rgba(255,255,255,.18)}
 @media (max-width:640px){.zoom.on.wide{justify-content:flex-start; align-items:flex-start; padding-top:64px}
 .zoom video{max-width:100%; width:100%}
-.zoom.wide img{max-width:none; width:auto; height:calc(100dvh - 120px); max-height:none}
+.zoom.wide img{max-width:none; min-width:100%; width:auto; height:auto; max-height:calc(100dvh - 160px)}
 .zoom .cap{font-size:13px; text-align:left; position:sticky; left:0}
 .zoom .hint{display:block}}
 .zoom .hint{display:none; position:fixed; bottom:max(14px, env(safe-area-inset-bottom)); left:50%;
@@ -480,3 +480,25 @@ html[lang="ja"] .tm-back .nb{white-space:normal}
 .tm-back .phead h1, .tm-back h2.sec, .tm-back .rpt h1 .h1-b{font-family:var(--display); font-weight:700; letter-spacing:-.025em}
 .tm-back{font-family:var(--sans); color:var(--ink); line-height:1.7; font-size:16px; word-break:keep-all}
 .tm-back .tm h2.tm-title{font-family:var(--display); font-weight:700}
+
+/* ---- 좁은 화면: 표는 행마다 쌓고, 구성도는 세로 흐름으로 ---- */
+.tm-back .tw{container-type:inline-size}
+@container (max-width:480px){
+  .tm-back .tw table{display:block; min-width:0}
+  .tm-back .tw thead{display:none}
+  .tm-back .tw tbody, .tm-back .tw tr, .tm-back .tw td{display:block; width:auto}
+  .tm-back .tw tr{padding:12px 14px; border-bottom:1px solid var(--line)}
+  .tm-back .tw tr:last-child{border-bottom:0}
+  .tm-back .tw td{padding:0; border:0}
+  .tm-back .tw td:first-child{font-weight:600; color:var(--ink)}
+  .tm-back .tw td + td{margin-top:6px}
+  .tm-back .tw td[data-label]::before{content:attr(data-label); display:block; font-size:12px; font-weight:500; line-height:1.5; color:var(--muted)}
+}
+.tm-back .only-m{display:none}
+@media (max-width:640px){
+  .tm-back .only-w{display:none}
+  .tm-back .flow.only-m{display:flex}
+  .tm-back .shot figcaption::after{content:"눌러서 크게 보기"; display:block; margin-top:4px; font-weight:600; color:var(--accent-ink)}
+  html[lang="ja"] .tm-back .shot figcaption::after{content:"タップで拡大"}
+}
+@media (max-width:379px){ .tm-back .tm-seg button .ic{display:none} }

@@ -114,10 +114,10 @@
     <div class="tw"><table>
       <thead><tr><th>표시</th><th>뜻</th><th>취급</th></tr></thead>
       <tbody>
-        <tr><td><strong>완료</strong></td><td>검증을 통과</td><td>정상</td></tr>
-        <tr><td><strong>실패</strong></td><td>기대 결과와 다름 — 사유와 화면이 함께 제공</td><td>원인 확인</td></tr>
-        <tr><td><strong>불안정</strong></td><td>재시도해서 통과</td><td class="after">초록이 아님 · 확인 필요</td></tr>
-        <tr><td><strong>건너뜀</strong></td><td>선행 실패 또는 중단으로 미실행</td><td>선행 결과부터 확인</td></tr>
+        <tr><td><strong>완료</strong></td><td data-label="뜻">검증을 통과</td><td data-label="취급">정상</td></tr>
+        <tr><td><strong>실패</strong></td><td data-label="뜻">기대 결과와 다름 — 사유와 화면이 함께 제공</td><td data-label="취급">원인 확인</td></tr>
+        <tr><td><strong>불안정</strong></td><td data-label="뜻">재시도해서 통과</td><td data-label="취급" class="after">초록이 아님 · 확인 필요</td></tr>
+        <tr><td><strong>건너뜀</strong></td><td data-label="뜻">선행 실패 또는 중단으로 미실행</td><td data-label="취급">선행 결과부터 확인</td></tr>
       </tbody>
     </table></div>
     <div class="why"><b>왜 네 가지로 나눴나</b>
@@ -149,12 +149,12 @@
     <div class="tw"><table>
       <thead><tr><th>항목</th><th>Before</th><th>After</th></tr></thead>
       <tbody>
-        <tr><td>실행 가능한 사람</td><td class="before">터미널 접근 가능한 QA 1인</td><td class="after">브라우저 주소 하나로 누구나 <span class="nb">(현재 주 사용자는 QA)</span></td></tr>
-        <tr><td>실행 준비</td><td class="before">클론 · 의존성 설치 · 환경 변수 · 명령어 숙지</td><td class="after">설치 0단계 · 명령어 0줄</td></tr>
-        <tr><td>동시 실행 사고</td><td class="before">공유 계정 충돌로 양쪽 모두 실패</td><td class="after">단독 실행 보장 + 실행자·경과 시간 노출</td></tr>
-        <tr><td>선행 조건</td><td class="before">사용자가 의존 관계를 알고 직접 선택</td><td class="after">러너가 자동 선택 · 포함 사유 표시</td></tr>
-        <tr><td>실행 중 이탈</td><td class="before">세션이 끊기면 진행 상황 유실</td><td class="after">재접속 시 로그·진행률 복원 (타인 실행 포함)</td></tr>
-        <tr><td>결과 회수</td><td class="before">서버에 남고 개인 PC로 가져올 경로 없음</td><td class="after">리포트 · 스크린샷 zip 원클릭 다운로드</td></tr>
+        <tr><td>실행 가능한 사람</td><td data-label="Before" class="before">터미널 접근 가능한 QA 1인</td><td data-label="After" class="after">브라우저 주소 하나로 누구나 <span class="nb">(현재 주 사용자는 QA)</span></td></tr>
+        <tr><td>실행 준비</td><td data-label="Before" class="before">클론 · 의존성 설치 · 환경 변수 · 명령어 숙지</td><td data-label="After" class="after">설치 0단계 · 명령어 0줄</td></tr>
+        <tr><td>동시 실행 사고</td><td data-label="Before" class="before">공유 계정 충돌로 양쪽 모두 실패</td><td data-label="After" class="after">단독 실행 보장 + 실행자·경과 시간 노출</td></tr>
+        <tr><td>선행 조건</td><td data-label="Before" class="before">사용자가 의존 관계를 알고 직접 선택</td><td data-label="After" class="after">러너가 자동 선택 · 포함 사유 표시</td></tr>
+        <tr><td>실행 중 이탈</td><td data-label="Before" class="before">세션이 끊기면 진행 상황 유실</td><td data-label="After" class="after">재접속 시 로그·진행률 복원 (타인 실행 포함)</td></tr>
+        <tr><td>결과 회수</td><td data-label="Before" class="before">서버에 남고 개인 PC로 가져올 경로 없음</td><td data-label="After" class="after">리포트 · 스크린샷 zip 원클릭 다운로드</td></tr>
       </tbody>
     </table></div>
     <div class="note">
