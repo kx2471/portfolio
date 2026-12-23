@@ -81,6 +81,12 @@
   .car__go::before { content: ""; position: absolute; inset: 0; }
   .car > li:hover .car__who { color: var(--accent); }
   .car > li:hover .car__go { text-decoration: underline; text-underline-offset: 3px; }
+  .co-logo { flex: none; display: inline-flex; align-items: center; width: 76px; height: 32px; }
+  .co-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .car__who:has(.co-logo) { display: flex; align-items: baseline; gap: var(--s-3); }
+  .car__who .co-logo { align-self: center; margin-block: -4px; }
+  .co-logo + span { min-width: 0; max-width: 100%; }
+  .co-logo + span .car__role { display: inline-block; }
   #career .t-small { margin-top: var(--s-6); }
   @media (max-width: 1023px) { .car__when, .car__who, .car__what { grid-column: 1 / -1; } .car__go { grid-column: 1 / -1; justify-self: start; } }
   /* the close: the statement, then a card that is plainly a link to the long read */
@@ -186,9 +192,9 @@
     <div class="wrap">
       <div class="section-head"><h2 id="career-h">경력 세 곳, 도메인 세 개</h2><p>자동차 임베디드에서 공공·교육 웹을 거쳐 산업 AI로 왔습니다. 들어가서 한 일의 순서는 같았습니다.</p></div>
       <ul class="car">
-        <li><span class="car__when">2026.02 – 현재</span><h3 class="car__who">아하랩스 <span class="car__role">· QA Engineer</span></h3><p class="car__what">Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p><a class="car__go" href="about.html#ahalabs">프로젝트 6건 →</a></li>
-        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who">소디스 기술연구소 <span class="car__role">· 주임연구원</span></h3><p class="car__what">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p><a class="car__go" href="about.html#sodis">프로젝트 3건 →</a></li>
-        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who">와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></h3><p class="car__what">TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p><a class="car__go" href="about.html#widenet">프로젝트 1건 →</a></li>
+        <li><span class="car__when">2026.02 – 현재</span><h3 class="car__who"><span class="co-logo"><img src="assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>아하랩스 <span class="car__role">· QA Engineer</span></span></h3><p class="car__what">Daisy AI Ops Platform 품질 총괄과 고객사 AI 과제 5건 검증</p><a class="car__go" href="about.html#ahalabs">프로젝트 6건 →</a></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who"><span class="co-logo"><img src="assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>소디스 기술연구소 <span class="car__role">· 주임연구원</span></span></h3><p class="car__what">QA 조직이 없던 곳에 스크럼, Git 브랜치 전략, Jenkins CI/CD를 세움</p><a class="car__go" href="about.html#sodis">프로젝트 3건 →</a></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who"><span class="co-logo"><img src="assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>와이드넷 엔지니어링 <span class="car__role">· 모빌리티 검증</span></span></h3><p class="car__what">TMAP AUTO for Mercedes-Benz 검증, ASPICE Level 1 SWE.6 인증에 기여</p><a class="car__go" href="about.html#widenet">프로젝트 1건 →</a></li>
       </ul>
       <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">프로젝트별 경력 읽기</a></p>
     </div>

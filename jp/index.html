@@ -83,6 +83,12 @@
   .car__go::before { content: ""; position: absolute; inset: 0; }
   .car > li:hover .car__who { color: var(--accent); }
   .car > li:hover .car__go { text-decoration: underline; text-underline-offset: 3px; }
+  .co-logo { flex: none; display: inline-flex; align-items: center; width: 76px; height: 32px; }
+  .co-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .car__who:has(.co-logo) { display: flex; align-items: baseline; gap: var(--s-3); }
+  .car__who .co-logo { align-self: center; margin-block: -4px; }
+  .co-logo + span { min-width: 0; max-width: 100%; }
+  .co-logo + span .car__role { display: inline-block; }
   #career .t-small { margin-top: var(--s-6); }
   @media (max-width: 1023px) { .car__when, .car__who, .car__what { grid-column: 1 / -1; } .car__go { grid-column: 1 / -1; justify-self: start; } }
   /* the close: the statement, then a card that is plainly a link to the long read */
@@ -188,9 +194,9 @@
     <div class="wrap">
       <div class="section-head"><h2 id="career-h">3社、3つのドメイン</h2><p>自動車の組み込みから公共・教育のWebを経て、産業AIに来ました。入ってから取り組んだ順序は同じでした。</p></div>
       <ul class="car">
-        <li><span class="car__when">2026.02 – 現在</span><h3 class="car__who">AHHA Labs <span class="car__role">· QA Engineer</span></h3><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p><a class="car__go" href="about.html#ahalabs">プロジェクト6件 →</a></li>
-        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who">ソディス 技術研究所 <span class="car__role">· 主任研究員</span></h3><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p><a class="car__go" href="about.html#sodis">プロジェクト3件 →</a></li>
-        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who">ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></h3><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p><a class="car__go" href="about.html#widenet">プロジェクト1件 →</a></li>
+        <li><span class="car__when">2026.02 – 現在</span><h3 class="car__who"><span class="co-logo"><img src="../assets/img/logo-ahalabs.png" alt="" width="160" height="139"></span><span>AHHA Labs <span class="car__role">· QA Engineer</span></span></h3><p class="car__what">Daisy AI Ops Platformの品質全般と、顧客向けAI案件5件の検証</p><a class="car__go" href="about.html#ahalabs">プロジェクト6件 →</a></li>
+        <li><span class="car__when">2025.06 – 2026.01</span><h3 class="car__who"><span class="co-logo"><img src="../assets/img/logo-sothis.png" alt="" width="113" height="35"></span><span>ソディス 技術研究所 <span class="car__role">· 主任研究員</span></span></h3><p class="car__what">QA組織のない環境にスクラム、Gitブランチ戦略、Jenkins CI/CDを導入</p><a class="car__go" href="about.html#sodis">プロジェクト3件 →</a></li>
+        <li><span class="car__when">2023.02 – 2025.06</span><h3 class="car__who"><span class="co-logo"><img src="../assets/img/logo-widenet.png" alt="" width="200" height="124"></span><span>ワイドネットエンジニアリング <span class="car__role">· モビリティ検証</span></span></h3><p class="car__what">TMAP AUTO for Mercedes-Benzの検証、ASPICE Level 1 SWE.6認証に貢献</p><a class="car__go" href="about.html#widenet">プロジェクト1件 →</a></li>
       </ul>
       <p class="t-small" style="margin-top: var(--s-6)"><a class="link" href="about.html">プロジェクト別の経歴を読む</a></p>
     </div>
